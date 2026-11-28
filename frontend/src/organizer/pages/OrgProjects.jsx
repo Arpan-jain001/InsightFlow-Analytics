@@ -6,12 +6,15 @@ import {
   Key, Trash2, Check, Pencil, ChevronDown, ChevronUp,
   Terminal, Code2, Globe, Download, AlertTriangle, FileCode2
 } from "lucide-react";
+import EmptyRobot from "../components/EmptyRobot";
 import OrgLayout from "../components/OrgLayout";
 import ApiKeySetupModal from "../components/ApiKeySetupModal";
 import SdkSetupDrawer from "../components/SdkSetupDrawer";
 import { useOrgApi } from "../hooks/useOrgApi";
 import { useAuth } from "../../hooks/useAuth";
 import TypedDeleteModal from "../../components/TypedDeleteModal";
+import RefreshButton from "../../components/ui/RefreshButton";
+import { OrbitSpinner } from "../../components/ui/InsightLoader";
 
 const BASE_URL = import.meta.env.VITE_BACKEND_API_URL;
 
@@ -59,21 +62,21 @@ const validateDomainsInput = (value = "") => {
   };
 };
 
-const DomainHelper = ({ value, accent = "#00e5ff" }) => {
+const DomainHelper = ({ value, accent = "#3b2fa8" }) => {
   const { normalized, invalid } = validateDomainsInput(value);
   const hasDomains = normalized.length > 0;
 
   return (
-    <div className="mt-2 rounded-xl border border-[#1a2a4a] bg-[#04080f] p-3">
-      <p className="text-[10px] leading-relaxed text-[#8ab4d4]" style={{ fontFamily: "var(--font-mono)" }}>
+    <div className="mt-2 rounded-xl border border-[#ececf3] bg-[#f7f6fb] p-3">
+      <p className="text-[12.5px] leading-relaxed text-[#4b4b66]" style={{ fontFamily: "var(--font-sans)" }}>
         Leave blank to allow events from any client domain. Use exact hosts like `app.example.com`
         or wildcards like `*.example.com`. Protocols and paths are removed automatically.
       </p>
 
       {invalid.length > 0 && (
         <p
-          className="mt-2 text-[10px] leading-relaxed text-[#f43f8e]"
-          style={{ fontFamily: "var(--font-mono)" }}
+          className="mt-2 text-[12.5px] leading-relaxed text-[#e5484d]"
+          style={{ fontFamily: "var(--font-sans)" }}
         >
           Invalid entries: {invalid.join(", ")}
         </p>
@@ -84,12 +87,12 @@ const DomainHelper = ({ value, accent = "#00e5ff" }) => {
           normalized.map((domain) => (
             <span
               key={domain}
-              className="rounded-full border px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider"
+              className="rounded-full border px-2.5 py-1 text-[12px] font-bold"
               style={{
                 borderColor: `${accent}30`,
                 background: `${accent}12`,
                 color: accent,
-                fontFamily: "var(--font-mono)",
+                fontFamily: "var(--font-sans)",
               }}
             >
               {domain}
@@ -97,12 +100,12 @@ const DomainHelper = ({ value, accent = "#00e5ff" }) => {
           ))
         ) : (
           <span
-            className="rounded-full border px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider"
+            className="rounded-full border px-2.5 py-1 text-[12px] font-bold"
             style={{
-              borderColor: "#10d99030",
-              background: "#10d99012",
-              color: "#10d990",
-              fontFamily: "var(--font-mono)",
+              borderColor: "#f6796330",
+              background: "#f6796312",
+              color: "#e5604a",
+              fontFamily: "var(--font-sans)",
             }}
           >
             Allow All Domains
@@ -117,9 +120,9 @@ const DomainHelper = ({ value, accent = "#00e5ff" }) => {
 const Toast = ({ toast }) => {
   if (!toast) return null;
   return (
-    <motion.div className="fixed top-20 right-6 z-[10000] px-4 py-3 rounded-xl border text-xs font-bold uppercase tracking-widest"
+    <motion.div className="fixed top-20 right-6 z-[10000] px-4 py-3 rounded-xl border text-xs font-bold"
       initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-      style={{ fontFamily: "var(--font-mono)", background: toast.type === "success" ? "#10d99015" : "#f43f8e15", borderColor: toast.type === "success" ? "#10d99030" : "#f43f8e30", color: toast.type === "success" ? "#10d990" : "#f43f8e" }}>
+      style={{ fontFamily: "var(--font-sans)", background: toast.type === "success" ? "#f6796315" : "#e5484d15", borderColor: toast.type === "success" ? "#f6796330" : "#e5484d30", color: toast.type === "success" ? "#f67963" : "#e5484d" }}>
       {toast.type === "success" ? "✅" : "❌"} {toast.msg}
     </motion.div>
   );
@@ -141,9 +144,9 @@ const CopyBtn = ({ text, label = "Copy" }) => {
   return (
     <motion.button type="button" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} onClick={handleCopy}
       className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg border transition-all flex-shrink-0"
-      style={{ color: copied ? "#10d990" : "#3d6080", borderColor: copied ? "#10d99030" : "#1a2a4a", background: copied ? "#10d99015" : "transparent", fontFamily: "var(--font-mono)" }}>
+      style={{ color: copied ? "#f67963" : "#64647d", borderColor: copied ? "#f6796330" : "#ececf3", background: copied ? "#f6796315" : "transparent", fontFamily: "var(--font-sans)" }}>
       {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
-      <span className="text-[9px] uppercase tracking-wider">{copied ? "Copied!" : label}</span>
+      <span className="text-[12px]">{copied ? "Copied!" : label}</span>
     </motion.button>
   );
 };
@@ -337,28 +340,28 @@ export function identify(userId) {
   return (
     <motion.div className="fixed inset-0 z-[9999] flex items-center justify-center px-4 py-6"
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-      <div className="absolute inset-0 bg-black/85 backdrop-blur-md" />
+      <div className="absolute inset-0 bg-[#16132e]/45" />
       <motion.div className="relative w-full max-w-2xl rounded-2xl overflow-hidden"
-        style={{ background: "linear-gradient(135deg,#0a0f1a 0%,#060d18 100%)", border: "1px solid #f59e0b33", boxShadow: "0 0 80px #f59e0b08, 0 20px 80px #00000099", maxHeight: "92vh", overflowY: "auto" }}
+        style={{ background: "linear-gradient(135deg,#ffffff 0%,#ffffff 100%)", border: "1px solid #e8912d33", boxShadow: "0 0 80px #e8912d08, 0 20px 80px #16132e2b", maxHeight: "92vh", overflowY: "auto" }}
         initial={{ scale: 0.92, y: 24 }} animate={{ scale: 1, y: 0 }}>
 
         {/* Rainbow top bar */}
-        <div className="h-[3px] w-full" style={{ background: "linear-gradient(90deg,#f59e0b,#f43f8e,#a855f7,#00e5ff,#10d990)" }} />
+        <div className="h-[3px] w-full" style={{ background: "linear-gradient(90deg,#e8912d,#e5484d,#7b72d4,#3b2fa8,#f67963)" }} />
 
         <div className="p-6">
 
           {/* Header */}
           <div className="flex items-start gap-4 mb-5">
-            <div className="w-12 h-12 rounded-2xl bg-[#f59e0b15] border border-[#f59e0b30] flex items-center justify-center flex-shrink-0">
-              <Key className="w-6 h-6 text-[#f59e0b]" />
+            <div className="w-12 h-12 rounded-2xl bg-[#e8912d15] border border-[#e8912d30] flex items-center justify-center flex-shrink-0">
+              <Key className="w-6 h-6 text-[#e8912d]" />
             </div>
             <div className="flex-1">
-              <h3 className="text-base font-black text-[#e8f4ff] uppercase mb-1" style={{ fontFamily: "var(--font-display)" }}>
+              <h3 className="text-base font-extrabold text-[#16132e] mb-1" style={{ fontFamily: "var(--font-display)" }}>
                 API Key Generated — {projectName}
               </h3>
-              <div className="flex items-center gap-2 p-2 rounded-xl border border-[#f43f8e30] bg-[#f43f8e08]">
-                <AlertTriangle className="w-3.5 h-3.5 text-[#f43f8e] flex-shrink-0" />
-                <p className="text-[10px] text-[#f43f8e]" style={{ fontFamily: "var(--font-mono)" }}>
+              <div className="flex items-center gap-2 p-2 rounded-xl border border-[#e5484d30] bg-[#e5484d08]">
+                <AlertTriangle className="w-3.5 h-3.5 text-[#e5484d] flex-shrink-0" />
+                <p className="text-[12.5px] text-[#e5484d]" style={{ fontFamily: "var(--font-sans)" }}>
                   This key is shown ONLY ONCE. Copy it now or download the .env file.
                 </p>
               </div>
@@ -366,33 +369,33 @@ export function identify(userId) {
           </div>
 
           {/* API Key box */}
-          <div className="p-4 rounded-2xl bg-[#04080f] border border-[#f59e0b22] mb-4">
+          <div className="p-4 rounded-2xl bg-[#f7f6fb] border border-[#e8912d22] mb-4">
             <div className="flex items-center justify-between gap-2 mb-3">
-              <p className="text-[10px] text-[#f59e0b] uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
+              <p className="text-[12.5px] text-[#e8912d]" style={{ fontFamily: "var(--font-sans)" }}>
                 API Key
               </p>
               <div className="flex items-center gap-2">
-                <button onClick={() => setShow(s => !s)} className="w-7 h-7 rounded-lg border border-[#1a2a4a] flex items-center justify-center text-[#3d6080] hover:text-[#8ab4d4] transition-colors">
+                <button onClick={() => setShow(s => !s)} className="w-7 h-7 rounded-lg border border-[#ececf3] flex items-center justify-center text-[#64647d] hover:text-[#4b4b66] transition-colors">
                   {show ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                 </button>
                 <CopyBtn text={apiKey} label="Copy Key" />
               </div>
             </div>
             <code className="block text-[12px] break-all select-all leading-relaxed"
-              style={{ color: show ? "#10d990" : "#3d6080", fontFamily: "var(--font-mono)" }}>
+              style={{ color: show ? "#f67963" : "#64647d", fontFamily: "var(--font-sans)" }}>
               {show ? apiKey : "•".repeat(apiKey.length)}
             </code>
 
             {/* Credentials grid */}
-            <div className="grid grid-cols-1 gap-2 mt-4 pt-4 border-t border-[#1a2a4a]">
+            <div className="grid grid-cols-1 gap-2 mt-4 pt-4 border-t border-[#ececf3]">
               {[
                 { label: "Project ID",   value: projectId },
                 { label: "Endpoint",     value: `${BASE_URL}/api/ingest/event` },
               ].map(({ label, value }) => (
-                <div key={label} className="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-[#060d18] border border-[#1a2a4a]">
+                <div key={label} className="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-[#ffffff] border border-[#ececf3]">
                   <div className="min-w-0 flex-1">
-                    <p className="text-[9px] text-[#3d6080] uppercase tracking-widest mb-0.5" style={{ fontFamily: "var(--font-mono)" }}>{label}</p>
-                    <code className="text-[10px] text-[#8ab4d4] truncate block" style={{ fontFamily: "var(--font-mono)" }}>{value}</code>
+                    <p className="text-[12px] text-[#64647d] mb-0.5" style={{ fontFamily: "var(--font-sans)" }}>{label}</p>
+                    <code className="text-[12.5px] text-[#4b4b66] truncate block" style={{ fontFamily: "var(--font-sans)" }}>{value}</code>
                   </div>
                   <CopyBtn text={value} />
                 </div>
@@ -403,49 +406,49 @@ export function identify(userId) {
           {/* Download buttons */}
           <div className="grid grid-cols-2 gap-3 mb-5">
             <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} onClick={downloadEnv}
-              className="flex items-center justify-center gap-2 py-3 rounded-xl border border-[#10d99030] bg-[#10d99010] text-[#10d990] font-bold text-[11px] uppercase tracking-widest transition-all hover:bg-[#10d99018]"
-              style={{ fontFamily: "var(--font-mono)" }}>
+              className="flex items-center justify-center gap-2 py-3 rounded-xl border border-[#f6796330] bg-[#f6796310] text-[#e5604a] font-bold text-[12px] transition-all hover:bg-[#f6796318]"
+              style={{ fontFamily: "var(--font-sans)" }}>
               <Download className="w-3.5 h-3.5" /> Download .env
             </motion.button>
             <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} onClick={() => downloadSetup(activeTab)}
-              className="flex items-center justify-center gap-2 py-3 rounded-xl border border-[#00e5ff30] bg-[#00e5ff10] text-[#00e5ff] font-bold text-[11px] uppercase tracking-widest transition-all hover:bg-[#00e5ff18]"
-              style={{ fontFamily: "var(--font-mono)" }}>
+              className="flex items-center justify-center gap-2 py-3 rounded-xl border border-[#3b2fa830] bg-[#3b2fa810] text-[#3b2fa8] font-bold text-[12px] transition-all hover:bg-[#3b2fa818]"
+              style={{ fontFamily: "var(--font-sans)" }}>
               <Download className="w-3.5 h-3.5" /> Download insightflow.js
             </motion.button>
           </div>
 
           {/* Setup Guide Tabs */}
           <div className="mb-4">
-            <p className="text-[10px] text-[#3d6080] uppercase tracking-widest mb-3" style={{ fontFamily: "var(--font-mono)" }}>
+            <p className="text-[12.5px] text-[#64647d] mb-3" style={{ fontFamily: "var(--font-sans)" }}>
               Setup Guide — choose your stack:
             </p>
             <div className="flex gap-2 mb-3">
               {TABS.map(({ id, label, icon: Icon }) => (
                 <button key={id} onClick={() => setActiveTab(id)}
-                  className="flex items-center gap-2 px-4 py-2 rounded-xl text-[11px] uppercase tracking-wider font-bold border transition-all"
-                  style={{ borderColor: activeTab === id ? "#00e5ff50" : "#1a2a4a", background: activeTab === id ? "#00e5ff15" : "transparent", color: activeTab === id ? "#00e5ff" : "#3d6080", fontFamily: "var(--font-mono)" }}>
+                  className="flex items-center gap-2 px-4 py-2 rounded-xl text-[12px] font-bold border transition-all"
+                  style={{ borderColor: activeTab === id ? "#3b2fa850" : "#ececf3", background: activeTab === id ? "#3b2fa815" : "transparent", color: activeTab === id ? "#3b2fa8" : "#64647d", fontFamily: "var(--font-sans)" }}>
                   <Icon className="w-3.5 h-3.5" /> {label}
                 </button>
               ))}
             </div>
 
             {/* Code block */}
-            <div className="relative rounded-xl bg-[#04080f] border border-[#1a2a4a] overflow-hidden">
-              <div className="flex items-center justify-between px-4 py-2.5 border-b border-[#1a2a4a]">
+            <div className="relative rounded-xl bg-[#f7f6fb] border border-[#ececf3] overflow-hidden">
+              <div className="flex items-center justify-between px-4 py-2.5 border-b border-[#ececf3]">
                 <div className="flex items-center gap-2">
                   <div className="flex gap-1.5">
-                    <div className="w-2.5 h-2.5 rounded-full bg-[#f43f8e]" />
-                    <div className="w-2.5 h-2.5 rounded-full bg-[#f59e0b]" />
-                    <div className="w-2.5 h-2.5 rounded-full bg-[#10d990]" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-[#e5484d]" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-[#e8912d]" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-[#f67963]" />
                   </div>
-                  <span className="text-[10px] text-[#3d6080]" style={{ fontFamily: "var(--font-mono)" }}>
+                  <span className="text-[12.5px] text-[#64647d]" style={{ fontFamily: "var(--font-sans)" }}>
                     {activeTab === "html" ? "insightflow.js" : "src/lib/insightflow.js"}
                   </span>
                 </div>
                 <CopyBtn text={activeTab === "html" ? htmlSnippet : reactSnippet} label="Copy Code" />
               </div>
-              <pre className="p-4 text-[10px] text-[#8ab4d4] overflow-x-auto leading-relaxed max-h-56"
-                style={{ fontFamily: "var(--font-mono)" }}>
+              <pre className="p-4 text-[12.5px] text-[#4b4b66] overflow-x-auto leading-relaxed max-h-56"
+                style={{ fontFamily: "var(--font-sans)" }}>
                 {activeTab === "html" ? htmlSnippet : reactSnippet}
               </pre>
             </div>
@@ -465,19 +468,19 @@ export function identify(userId) {
               "Call track('page_view') in useEffect on app start",
             ]).map((step, i) => (
               <div key={i} className="flex items-start gap-3">
-                <span className="w-5 h-5 rounded-full flex items-center justify-center text-[9px] font-black text-[#020408] flex-shrink-0 mt-0.5"
-                  style={{ background: ["#f59e0b","#00e5ff","#a855f7","#10d990"][i], fontFamily: "var(--font-display)" }}>
+                <span className="w-5 h-5 rounded-full flex items-center justify-center text-[12px] font-extrabold text-white flex-shrink-0 mt-0.5"
+                  style={{ background: ["#e8912d","#3b2fa8","#7b72d4","#f67963"][i], fontFamily: "var(--font-display)" }}>
                   {i + 1}
                 </span>
-                <p className="text-[11px] text-[#8ab4d4] leading-relaxed" style={{ fontFamily: "var(--font-mono)" }}>{step}</p>
+                <p className="text-[12px] text-[#4b4b66] leading-relaxed" style={{ fontFamily: "var(--font-sans)" }}>{step}</p>
               </div>
             ))}
           </div>
 
           {/* Confirm button */}
-          <motion.button whileHover={{ scale: 1.02, boxShadow: "0 0 20px #10d99033" }} whileTap={{ scale: 0.98 }} onClick={onClose}
-            className="w-full py-3 rounded-xl font-black text-sm uppercase tracking-widest text-[#020408]"
-            style={{ background: "linear-gradient(135deg,#10d990,#00e5ff)", fontFamily: "var(--font-display)" }}>
+          <motion.button whileHover={{ scale: 1.02, boxShadow: "0 0 20px #f6796333" }} whileTap={{ scale: 0.98 }} onClick={onClose}
+            className="w-full py-3 rounded-xl font-extrabold text-sm text-white"
+            style={{ background: "linear-gradient(135deg,#f67963,#3b2fa8)", fontFamily: "var(--font-display)" }}>
             ✅ I've Saved My API Key — Continue
           </motion.button>
         </div>
@@ -510,47 +513,47 @@ const CreateProjectModal = ({ workspaces, onClose, onCreate }) => {
   return (
     <motion.div className="fixed inset-0 z-[9999] flex items-center justify-center px-4"
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-      <div className="absolute inset-0 bg-black/75 backdrop-blur-sm" onClick={onClose} />
+      <div className="absolute inset-0 bg-[#16132e]/45" onClick={onClose} />
       <motion.div className="relative w-full max-w-md rounded-2xl overflow-hidden"
         initial={{ scale: 0.9, y: 20 }} animate={{ scale: 1, y: 0 }}
-        style={{ background: "linear-gradient(135deg,#0d1117,#161b22)", border: "1px solid #00e5ff22", boxShadow: "0 0 60px #00e5ff08, 0 20px 60px #00000099" }}>
-        <div className="h-[2px] bg-gradient-to-r from-[#00e5ff] via-[#10d990] to-transparent" />
+        style={{ background: "linear-gradient(135deg,#f7f6fb,#ffffff)", border: "1px solid #3b2fa822", boxShadow: "0 0 60px #3b2fa808, 0 20px 60px #16132e2b" }}>
+        <div className="h-[2px] bg-gradient-to-r from-[#3b2fa8] via-[#f67963] to-transparent" />
         <div className="p-6">
           <div className="flex items-center justify-between mb-5">
-            <h3 className="text-base font-black text-[#e8f4ff] uppercase" style={{ fontFamily: "var(--font-display)" }}>New Project</h3>
-            <button onClick={onClose} className="w-8 h-8 rounded-xl border border-[#1a2a4a] flex items-center justify-center text-[#3d6080] hover:text-[#8ab4d4]"><X className="w-4 h-4" /></button>
+            <h3 className="text-base font-extrabold text-[#16132e]" style={{ fontFamily: "var(--font-display)" }}>New Project</h3>
+            <button onClick={onClose} className="w-8 h-8 rounded-xl border border-[#ececf3] flex items-center justify-center text-[#64647d] hover:text-[#4b4b66]"><X className="w-4 h-4" /></button>
           </div>
-          {err && <div className="mb-4 px-3 py-2.5 rounded-xl border border-[#f43f8e30] bg-[#f43f8e08] text-[11px] text-[#f43f8e]" style={{ fontFamily: "var(--font-mono)" }}>❌ {err}</div>}
+          {err && <div className="mb-4 px-3 py-2.5 rounded-xl border border-[#e5484d30] bg-[#e5484d08] text-[12px] text-[#e5484d]" style={{ fontFamily: "var(--font-sans)" }}>❌ {err}</div>}
           <div className="space-y-4">
             <div>
-              <label className="block text-[10px] text-[#3d6080] uppercase tracking-widest mb-2" style={{ fontFamily: "var(--font-mono)" }}>Workspace</label>
-              <select className="w-full bg-[#04080f] border border-[#1a2a4a] rounded-xl px-4 py-3 text-[#e8f4ff] focus:outline-none focus:border-[#00e5ff44] text-sm"
-                style={{ fontFamily: "var(--font-mono)" }} value={form.workspaceId}
+              <label className="block text-[12.5px] text-[#64647d] mb-2" style={{ fontFamily: "var(--font-sans)" }}>Workspace</label>
+              <select className="w-full bg-[#f7f6fb] border border-[#ececf3] rounded-xl px-4 py-3 text-[#16132e] focus:outline-none focus:border-[#3b2fa844] text-sm"
+                style={{ fontFamily: "var(--font-sans)" }} value={form.workspaceId}
                 onChange={e => setForm(f => ({ ...f, workspaceId: e.target.value }))}>
-                {workspaces.map(ws => <option key={ws._id} value={ws._id} style={{ background: "#0d1117" }}>{ws.name}</option>)}
+                {workspaces.map(ws => <option key={ws._id} value={ws._id} style={{ background: "#f7f6fb" }}>{ws.name}</option>)}
               </select>
             </div>
             <div>
-              <label className="block text-[10px] text-[#3d6080] uppercase tracking-widest mb-2" style={{ fontFamily: "var(--font-mono)" }}>Project Name</label>
-              <input className="w-full bg-[#04080f] border border-[#1a2a4a] rounded-xl px-4 py-3 text-[#e8f4ff] placeholder:text-[#1a3a6b] focus:outline-none focus:border-[#00e5ff44] text-sm"
-                style={{ fontFamily: "var(--font-mono)" }} placeholder="My Web App" value={form.name}
+              <label className="block text-[12.5px] text-[#64647d] mb-2" style={{ fontFamily: "var(--font-sans)" }}>Project Name</label>
+              <input className="w-full bg-[#f7f6fb] border border-[#ececf3] rounded-xl px-4 py-3 text-[#16132e] placeholder:text-[#8d8da6] focus:outline-none focus:border-[#3b2fa844] text-sm"
+                style={{ fontFamily: "var(--font-sans)" }} placeholder="My Web App" value={form.name}
                 onChange={e => { setForm(f => ({ ...f, name: e.target.value })); setErr(""); }} autoFocus />
             </div>
             <div>
-              <label className="block text-[10px] text-[#3d6080] uppercase tracking-widest mb-2" style={{ fontFamily: "var(--font-mono)" }}>
-                Allowed Domains <span className="font-normal text-[#1a3a6b]">(optional, comma separated)</span>
+              <label className="block text-[12.5px] text-[#64647d] mb-2" style={{ fontFamily: "var(--font-sans)" }}>
+                Allowed Domains <span className="font-normal text-[#8d8da6]">(optional, comma separated)</span>
               </label>
-              <input className="w-full bg-[#04080f] border border-[#1a2a4a] rounded-xl px-4 py-3 text-[#e8f4ff] placeholder:text-[#1a3a6b] focus:outline-none focus:border-[#00e5ff44] text-sm"
-                style={{ fontFamily: "var(--font-mono)" }} placeholder="app.example.com, *.client.com"
+              <input className="w-full bg-[#f7f6fb] border border-[#ececf3] rounded-xl px-4 py-3 text-[#16132e] placeholder:text-[#8d8da6] focus:outline-none focus:border-[#3b2fa844] text-sm"
+                style={{ fontFamily: "var(--font-sans)" }} placeholder="app.example.com, *.client.com"
                 value={form.domains} onChange={e => { setForm(f => ({ ...f, domains: e.target.value })); setErr(""); }} />
-              <DomainHelper value={form.domains} accent="#00e5ff" />
+              <DomainHelper value={form.domains} accent="#3b2fa8" />
             </div>
           </div>
           <div className="flex gap-3 mt-5">
-            <button onClick={onClose} className="flex-1 py-2.5 rounded-xl border border-[#1a2a4a] text-[#8ab4d4] text-xs uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>Cancel</button>
+            <button onClick={onClose} className="flex-1 py-2.5 rounded-xl border border-[#ececf3] text-[#4b4b66] text-xs" style={{ fontFamily: "var(--font-sans)" }}>Cancel</button>
             <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} onClick={handleCreate} disabled={saving}
-              className="flex-1 py-2.5 rounded-xl font-bold text-xs uppercase tracking-widest text-[#020408] disabled:opacity-50"
-              style={{ background: "#00e5ff", fontFamily: "var(--font-mono)" }}>
+              className="flex-1 py-2.5 rounded-xl font-bold text-xs text-white disabled:opacity-50"
+              style={{ background: "#f67963", fontFamily: "var(--font-sans)" }}>
               {saving ? "Creating..." : "Create Project"}
             </motion.button>
           </div>
@@ -585,39 +588,39 @@ const EditProjectModal = ({ project, onClose, onSave }) => {
   return (
     <motion.div className="fixed inset-0 z-[9999] flex items-center justify-center px-4"
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-      <div className="absolute inset-0 bg-black/75 backdrop-blur-sm" onClick={onClose} />
+      <div className="absolute inset-0 bg-[#16132e]/45" onClick={onClose} />
       <motion.div className="relative w-full max-w-md rounded-2xl overflow-hidden"
         initial={{ scale: 0.9, y: 20 }} animate={{ scale: 1, y: 0 }}
-        style={{ background: "linear-gradient(135deg,#0d1117,#161b22)", border: "1px solid #a855f722", boxShadow: "0 0 60px #a855f708, 0 20px 60px #00000099" }}>
-        <div className="h-[2px] bg-gradient-to-r from-[#a855f7] via-[#00e5ff] to-transparent" />
+        style={{ background: "linear-gradient(135deg,#f7f6fb,#ffffff)", border: "1px solid #7b72d422", boxShadow: "0 0 60px #7b72d408, 0 20px 60px #16132e2b" }}>
+        <div className="h-[2px] bg-gradient-to-r from-[#7b72d4] via-[#3b2fa8] to-transparent" />
         <div className="p-6">
           <div className="flex items-center justify-between mb-5">
-            <h3 className="text-base font-black text-[#e8f4ff] uppercase" style={{ fontFamily: "var(--font-display)" }}>Edit Project</h3>
-            <button onClick={onClose} className="w-8 h-8 rounded-xl border border-[#1a2a4a] flex items-center justify-center text-[#3d6080] hover:text-[#8ab4d4]"><X className="w-4 h-4" /></button>
+            <h3 className="text-base font-extrabold text-[#16132e]" style={{ fontFamily: "var(--font-display)" }}>Edit Project</h3>
+            <button onClick={onClose} className="w-8 h-8 rounded-xl border border-[#ececf3] flex items-center justify-center text-[#64647d] hover:text-[#4b4b66]"><X className="w-4 h-4" /></button>
           </div>
-          {err && <div className="mb-4 px-3 py-2.5 rounded-xl border border-[#f43f8e30] bg-[#f43f8e08] text-[11px] text-[#f43f8e]" style={{ fontFamily: "var(--font-mono)" }}>❌ {err}</div>}
+          {err && <div className="mb-4 px-3 py-2.5 rounded-xl border border-[#e5484d30] bg-[#e5484d08] text-[12px] text-[#e5484d]" style={{ fontFamily: "var(--font-sans)" }}>❌ {err}</div>}
           <div className="space-y-4">
             <div>
-              <label className="block text-[10px] text-[#3d6080] uppercase tracking-widest mb-2" style={{ fontFamily: "var(--font-mono)" }}>Project Name</label>
-              <input className="w-full bg-[#04080f] border border-[#1a2a4a] rounded-xl px-4 py-3 text-[#e8f4ff] placeholder:text-[#1a3a6b] focus:outline-none focus:border-[#a855f744] text-sm"
-                style={{ fontFamily: "var(--font-mono)" }} value={name}
+              <label className="block text-[12.5px] text-[#64647d] mb-2" style={{ fontFamily: "var(--font-sans)" }}>Project Name</label>
+              <input className="w-full bg-[#f7f6fb] border border-[#ececf3] rounded-xl px-4 py-3 text-[#16132e] placeholder:text-[#8d8da6] focus:outline-none focus:border-[#7b72d444] text-sm"
+                style={{ fontFamily: "var(--font-sans)" }} value={name}
                 onChange={e => { setName(e.target.value); setErr(""); }} autoFocus />
             </div>
             <div>
-              <label className="block text-[10px] text-[#3d6080] uppercase tracking-widest mb-2" style={{ fontFamily: "var(--font-mono)" }}>
-                Allowed Domains <span className="font-normal text-[#1a3a6b]">(optional, comma separated)</span>
+              <label className="block text-[12.5px] text-[#64647d] mb-2" style={{ fontFamily: "var(--font-sans)" }}>
+                Allowed Domains <span className="font-normal text-[#8d8da6]">(optional, comma separated)</span>
               </label>
-              <input className="w-full bg-[#04080f] border border-[#1a2a4a] rounded-xl px-4 py-3 text-[#e8f4ff] placeholder:text-[#1a3a6b] focus:outline-none focus:border-[#a855f744] text-sm"
-                style={{ fontFamily: "var(--font-mono)" }} placeholder="app.example.com, *.client.com"
+              <input className="w-full bg-[#f7f6fb] border border-[#ececf3] rounded-xl px-4 py-3 text-[#16132e] placeholder:text-[#8d8da6] focus:outline-none focus:border-[#7b72d444] text-sm"
+                style={{ fontFamily: "var(--font-sans)" }} placeholder="app.example.com, *.client.com"
                 value={domains} onChange={e => { setDomains(e.target.value); setErr(""); }} />
-              <DomainHelper value={domains} accent="#a855f7" />
+              <DomainHelper value={domains} accent="#7b72d4" />
             </div>
           </div>
           <div className="flex gap-3 mt-5">
-            <button onClick={onClose} className="flex-1 py-2.5 rounded-xl border border-[#1a2a4a] text-[#8ab4d4] text-xs uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>Cancel</button>
+            <button onClick={onClose} className="flex-1 py-2.5 rounded-xl border border-[#ececf3] text-[#4b4b66] text-xs" style={{ fontFamily: "var(--font-sans)" }}>Cancel</button>
             <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} onClick={handleSave} disabled={saving}
-              className="flex-1 py-2.5 rounded-xl font-bold text-xs uppercase tracking-widest text-[#020408] disabled:opacity-50"
-              style={{ background: "#a855f7", fontFamily: "var(--font-mono)" }}>
+              className="flex-1 py-2.5 rounded-xl font-bold text-xs text-white disabled:opacity-50"
+              style={{ background: "#7b72d4", fontFamily: "var(--font-sans)" }}>
               {saving ? "Saving..." : "Save Changes"}
             </motion.button>
           </div>
@@ -643,29 +646,29 @@ useEffect(() => { track("page_view"); }, []);
 identify(user.id); // after login`;
 
   return (
-    <div className="mt-3 rounded-xl border border-[#1a2a4a] overflow-hidden">
+    <div className="mt-3 rounded-xl border border-[#ececf3] overflow-hidden">
       <button onClick={() => setOpen(o => !o)}
-        className="w-full flex items-center justify-between px-3 py-2.5 hover:bg-[#ffffff04] transition-colors">
+        className="w-full flex items-center justify-between px-3 py-2.5 hover:bg-[#16132e04] transition-colors">
         <div className="flex items-center gap-2">
-          <Terminal className="w-3.5 h-3.5 text-[#00e5ff]" />
-          <span className="text-[10px] text-[#8ab4d4] uppercase tracking-wider font-bold" style={{ fontFamily: "var(--font-mono)" }}>
+          <Terminal className="w-3.5 h-3.5 text-[#3b2fa8]" />
+          <span className="text-[12.5px] text-[#4b4b66] font-bold" style={{ fontFamily: "var(--font-sans)" }}>
             Integration Guide
           </span>
         </div>
-        {open ? <ChevronUp className="w-3.5 h-3.5 text-[#3d6080]" /> : <ChevronDown className="w-3.5 h-3.5 text-[#3d6080]" />}
+        {open ? <ChevronUp className="w-3.5 h-3.5 text-[#64647d]" /> : <ChevronDown className="w-3.5 h-3.5 text-[#64647d]" />}
       </button>
 
       <AnimatePresence>
         {open && (
           <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }}
-            className="overflow-hidden border-t border-[#1a2a4a]">
+            className="overflow-hidden border-t border-[#ececf3]">
             <div className="p-3 space-y-3">
               {/* Tabs */}
               <div className="flex gap-2">
                 {[{ id: "html", label: "HTML" }, { id: "react", label: "React" }].map(t => (
                   <button key={t.id} onClick={() => setActiveTab(t.id)}
-                    className="px-3 py-1.5 rounded-lg text-[10px] uppercase tracking-wider font-bold border transition-all"
-                    style={{ borderColor: activeTab === t.id ? "#00e5ff50" : "#1a2a4a", background: activeTab === t.id ? "#00e5ff15" : "transparent", color: activeTab === t.id ? "#00e5ff" : "#3d6080", fontFamily: "var(--font-mono)" }}>
+                    className="px-3 py-1.5 rounded-lg text-[12.5px] font-bold border transition-all"
+                    style={{ borderColor: activeTab === t.id ? "#3b2fa850" : "#ececf3", background: activeTab === t.id ? "#3b2fa815" : "transparent", color: activeTab === t.id ? "#3b2fa8" : "#64647d", fontFamily: "var(--font-sans)" }}>
                     {t.label}
                   </button>
                 ))}
@@ -676,24 +679,24 @@ identify(user.id); // after login`;
                 { label: "Project ID", value: project._id },
                 { label: "Endpoint",   value: `${BASE_URL}/api/ingest/event` },
               ].map(({ label, value }) => (
-                <div key={label} className="flex items-center justify-between p-2.5 bg-[#04080f] rounded-xl border border-[#1a2a4a]">
+                <div key={label} className="flex items-center justify-between p-2.5 bg-[#f7f6fb] rounded-xl border border-[#ececf3]">
                   <div className="min-w-0 flex-1">
-                    <p className="text-[9px] text-[#3d6080] uppercase tracking-widest mb-0.5" style={{ fontFamily: "var(--font-mono)" }}>{label}</p>
-                    <code className="text-[10px] text-[#10d990] truncate block" style={{ fontFamily: "var(--font-mono)" }}>{value}</code>
+                    <p className="text-[12px] text-[#64647d] mb-0.5" style={{ fontFamily: "var(--font-sans)" }}>{label}</p>
+                    <code className="text-[12.5px] text-[#e5604a] truncate block" style={{ fontFamily: "var(--font-sans)" }}>{value}</code>
                   </div>
                   <CopyBtn text={value} />
                 </div>
               ))}
 
               {/* Code snippet */}
-              <div className="bg-[#04080f] rounded-xl border border-[#1a2a4a] overflow-hidden">
-                <div className="flex items-center justify-between px-3 py-2 border-b border-[#1a2a4a]">
-                  <span className="text-[9px] text-[#3d6080] uppercase tracking-wider" style={{ fontFamily: "var(--font-mono)" }}>
+              <div className="bg-[#f7f6fb] rounded-xl border border-[#ececf3] overflow-hidden">
+                <div className="flex items-center justify-between px-3 py-2 border-b border-[#ececf3]">
+                  <span className="text-[12px] text-[#64647d]" style={{ fontFamily: "var(--font-sans)" }}>
                     {activeTab === "html" ? "Usage" : "React Usage"}
                   </span>
                   <CopyBtn text={activeTab === "html" ? htmlSnippet : reactSnippet} />
                 </div>
-                <pre className="p-3 text-[10px] text-[#a855f7] overflow-x-auto leading-relaxed" style={{ fontFamily: "var(--font-mono)" }}>
+                <pre className="p-3 text-[12.5px] text-[#7b72d4] overflow-x-auto leading-relaxed" style={{ fontFamily: "var(--font-sans)" }}>
                   {activeTab === "html" ? htmlSnippet : reactSnippet}
                 </pre>
               </div>
@@ -712,6 +715,7 @@ const OrgProjects = () => {
   const [projects, setProjects]       = useState([]);
   const [workspaces, setWorkspaces]   = useState([]);
   const [showCreate, setShowCreate]   = useState(false);
+  useEffect(() => { if (new URLSearchParams(window.location.search).get("new")) setShowCreate(true); }, []);
   const [editModal, setEditModal]     = useState(null);
   const [deleteModal, setDeleteModal] = useState(null);
   const [sdkDrawer, setSdkDrawer]     = useState(null); // project object
@@ -772,18 +776,15 @@ const OrgProjects = () => {
 
       <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 py-8">
         <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-6">
-          <p className="text-[10px] text-[#10d990] uppercase tracking-[0.3em] mb-1" style={{ fontFamily: "var(--font-mono)" }}>Organizer / Projects</p>
+          <p className="text-[12.5px] text-[#e5604a] mb-1" style={{ fontFamily: "var(--font-sans)" }}>Organizer / Projects</p>
           <div className="flex items-center justify-between">
-            <h1 className="text-2xl font-black text-[#e8f4ff] uppercase" style={{ fontFamily: "var(--font-display)" }}>Projects</h1>
+            <h1 className="text-2xl font-extrabold text-[#16132e]" style={{ fontFamily: "var(--font-display)" }}>Projects</h1>
             <div className="flex gap-2">
-              <motion.button whileTap={{ scale: 0.95 }} onClick={load}
-                className="px-3 py-2 rounded-xl border border-[#1a2a4a] text-[#3d6080] hover:text-[#10d990] hover:border-[#10d99033] transition-all">
-                <RefreshCw className="w-4 h-4" />
-              </motion.button>
+              <RefreshButton onClick={load} loading={loading} />
               {isVerified && workspaces.length > 0 && (
                 <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }} onClick={() => setShowCreate(true)}
-                  className="flex items-center gap-2 px-4 py-2 rounded-xl font-bold text-xs uppercase tracking-widest text-[#020408]"
-                  style={{ background: "#00e5ff", fontFamily: "var(--font-mono)" }}>
+                  className="flex items-center gap-2 px-4 py-2 rounded-xl font-bold text-xs text-white"
+                  style={{ background: "#f67963", fontFamily: "var(--font-sans)" }}>
                   <Plus className="w-3.5 h-3.5" /> New Project
                 </motion.button>
               )}
@@ -792,85 +793,80 @@ const OrgProjects = () => {
         </motion.div>
 
         {!isVerified && (
-          <div className="mb-6 p-4 rounded-xl border border-[#f59e0b30] bg-[#f59e0b08] flex items-center gap-3">
-            <span className="text-[#f59e0b]">⚠️</span>
-            <p className="text-[11px] text-[#8ab4d4]" style={{ fontFamily: "var(--font-mono)" }}>Verification required to create projects.</p>
+          <div className="mb-6 p-4 rounded-xl border border-[#e8912d30] bg-[#e8912d08] flex items-center gap-3">
+            <span className="text-[#e8912d]">⚠️</span>
+            <p className="text-[12px] text-[#4b4b66]" style={{ fontFamily: "var(--font-sans)" }}>Verification required to create projects.</p>
           </div>
         )}
 
         {loading && projects.length === 0 ? (
           <div className="flex justify-center py-20">
-            <motion.div className="w-10 h-10 rounded-full border-2 border-[#00e5ff33] border-t-[#00e5ff]"
-              animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 0.9, ease: "linear" }} />
+            <OrbitSpinner size={44} />
           </div>
         ) : projects.length === 0 ? (
-          <div className="text-center py-20">
-            <FolderKanban className="w-12 h-12 text-[#1a3a6b] mx-auto mb-4" />
-            <p className="text-sm text-[#3d6080] mb-2" style={{ fontFamily: "var(--font-mono)" }}>No projects yet</p>
-            {isVerified && workspaces.length > 0 && (
+          <EmptyRobot title="No projects yet" text="A project is one website or app. Create one to get your API key and tracking script." action={<>{isVerified && workspaces.length > 0 && (
               <motion.button whileHover={{ scale: 1.02 }} onClick={() => setShowCreate(true)}
-                className="mt-2 px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-[#020408]"
-                style={{ background: "#00e5ff", fontFamily: "var(--font-mono)" }}>
+                className="mt-2 px-5 py-2.5 rounded-xl font-bold text-xs text-white"
+                style={{ background: "#f67963", fontFamily: "var(--font-sans)" }}>
                 Create First Project
               </motion.button>
-            )}
-          </div>
+            )}</>} className="py-16" />
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
             {projects.map((proj, i) => (
               <motion.div key={proj._id}
                 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.06 }}
-                className="rounded-2xl border border-[#1a2a4a] bg-[#060d18] overflow-hidden hover:border-[#00e5ff22] transition-all"
-                style={{ boxShadow: "0 4px 24px #00000055" }}>
-                <div className="h-[2px]" style={{ background: "linear-gradient(90deg,#00e5ff,#10d990,transparent)" }} />
+                className="rounded-2xl border border-[#ececf3] bg-[#ffffff] overflow-hidden hover:border-[#3b2fa822] transition-all"
+                style={{ boxShadow: "0 4px 24px #16132e18" }}>
+                <div className="h-[2px]" style={{ background: "linear-gradient(90deg,#3b2fa8,#f67963,transparent)" }} />
                 <div className="p-5">
                   {/* Header */}
                   <div className="flex items-start justify-between mb-3">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#00e5ff] to-[#10d990] flex items-center justify-center text-sm font-black text-[#020408] flex-shrink-0"
+                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#3b2fa8] to-[#f67963] flex items-center justify-center text-sm font-extrabold text-white flex-shrink-0"
                         style={{ fontFamily: "var(--font-display)" }}>{proj.name?.charAt(0)}</div>
                       <div>
-                        <p className="text-sm font-black text-[#e8f4ff]">{proj.name}</p>
-                        <p className="text-[10px] text-[#3d6080]" style={{ fontFamily: "var(--font-mono)" }}>
+                        <p className="text-sm font-extrabold text-[#16132e]">{proj.name}</p>
+                        <p className="text-[12.5px] text-[#64647d]" style={{ fontFamily: "var(--font-sans)" }}>
                           {proj.createdAt ? new Date(proj.createdAt).toLocaleDateString() : "—"}
                         </p>
                       </div>
                     </div>
-                    <span className="text-[9px] px-2 py-0.5 rounded-full border uppercase tracking-wider font-bold flex-shrink-0"
-                      style={{ color: proj.status === "ACTIVE" ? "#10d990" : "#f59e0b", borderColor: proj.status === "ACTIVE" ? "#10d99030" : "#f59e0b30", background: proj.status === "ACTIVE" ? "#10d99010" : "#f59e0b10", fontFamily: "var(--font-mono)" }}>
+                    <span className="text-[12px] px-2 py-0.5 rounded-full border font-bold flex-shrink-0"
+                      style={{ color: proj.status === "ACTIVE" ? "#f67963" : "#e8912d", borderColor: proj.status === "ACTIVE" ? "#f6796330" : "#e8912d30", background: proj.status === "ACTIVE" ? "#f6796310" : "#e8912d10", fontFamily: "var(--font-sans)" }}>
                       {proj.status || "ACTIVE"}
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-[#04080f] border border-[#1a2a4a] mb-3">
+                  <div className="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-[#f7f6fb] border border-[#ececf3] mb-3">
                     <div>
-                      <p className="text-[9px] text-[#3d6080] uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
+                      <p className="text-[12px] text-[#64647d]" style={{ fontFamily: "var(--font-sans)" }}>
                         Detected Category
                       </p>
-                      <p className="text-[11px] text-[#8ab4d4]" style={{ fontFamily: "var(--font-mono)" }}>
+                      <p className="text-[12px] text-[#4b4b66]" style={{ fontFamily: "var(--font-sans)" }}>
                         {proj.categoryLabel || "General Web App"}
                       </p>
                     </div>
-                    <span className="text-[9px] px-2 py-1 rounded-full border border-[#00e5ff20] bg-[#00e5ff08] text-[#00e5ff]" style={{ fontFamily: "var(--font-mono)" }}>
+                    <span className="text-[12px] px-2 py-1 rounded-full border border-[#3b2fa820] bg-[#3b2fa808] text-[#3b2fa8]" style={{ fontFamily: "var(--font-sans)" }}>
                       {proj.categoryConfidence || 0}% confidence
                     </span>
                   </div>
 
                   {typeof proj.recentHealthScore === "number" && (
-                    <div className="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-[#04080f] border border-[#1a2a4a] mb-3">
+                    <div className="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-[#f7f6fb] border border-[#ececf3] mb-3">
                       <div>
-                        <p className="text-[9px] text-[#3d6080] uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
+                        <p className="text-[12px] text-[#64647d]" style={{ fontFamily: "var(--font-sans)" }}>
                           Health Score
                         </p>
-                        <p className="text-[10px] text-[#8ab4d4]" style={{ fontFamily: "var(--font-mono)" }}>
+                        <p className="text-[12.5px] text-[#4b4b66]" style={{ fontFamily: "var(--font-sans)" }}>
                           {proj.recentHealthLabel || "Live pulse"}
                         </p>
                       </div>
-                      <div className="px-3 py-1 rounded-xl border text-[11px] font-black"
+                      <div className="px-3 py-1 rounded-xl border text-[12px] font-extrabold"
                         style={{
-                          color: proj.recentHealthScore >= 70 ? "#10d990" : proj.recentHealthScore >= 40 ? "#f59e0b" : "#f43f8e",
-                          borderColor: proj.recentHealthScore >= 70 ? "#10d99030" : proj.recentHealthScore >= 40 ? "#f59e0b30" : "#f43f8e30",
-                          background: proj.recentHealthScore >= 70 ? "#10d99010" : proj.recentHealthScore >= 40 ? "#f59e0b10" : "#f43f8e10",
+                          color: proj.recentHealthScore >= 70 ? "#f67963" : proj.recentHealthScore >= 40 ? "#e8912d" : "#e5484d",
+                          borderColor: proj.recentHealthScore >= 70 ? "#f6796330" : proj.recentHealthScore >= 40 ? "#e8912d30" : "#e5484d30",
+                          background: proj.recentHealthScore >= 70 ? "#f6796310" : proj.recentHealthScore >= 40 ? "#e8912d10" : "#e5484d10",
                           fontFamily: "var(--font-display)"
                         }}>
                         {proj.recentHealthScore}/100
@@ -879,9 +875,9 @@ const OrgProjects = () => {
                   )}
 
                   {/* Project ID */}
-                  <div className="flex items-center gap-2 p-2.5 rounded-xl bg-[#04080f] border border-[#1a2a4a] mb-3">
-                    <FolderKanban className="w-3 h-3 text-[#3d6080] flex-shrink-0" />
-                    <p className="text-[10px] text-[#3d6080] flex-1 truncate select-all" style={{ fontFamily: "var(--font-mono)" }}>{proj._id}</p>
+                  <div className="flex items-center gap-2 p-2.5 rounded-xl bg-[#f7f6fb] border border-[#ececf3] mb-3">
+                    <FolderKanban className="w-3 h-3 text-[#64647d] flex-shrink-0" />
+                    <p className="text-[12.5px] text-[#64647d] flex-1 truncate select-all" style={{ fontFamily: "var(--font-sans)" }}>{proj._id}</p>
                     <CopyBtn text={proj._id} />
                   </div>
 
@@ -889,15 +885,15 @@ const OrgProjects = () => {
                   {proj.allowedDomains?.length > 0 && (
                     <div className="flex flex-wrap gap-1.5 mb-3">
                       {proj.allowedDomains.map(d => (
-                        <span key={d} className="text-[9px] px-2 py-0.5 rounded-full border border-[#00e5ff20] bg-[#00e5ff08] text-[#00e5ff]"
-                          style={{ fontFamily: "var(--font-mono)" }}>{d}</span>
+                        <span key={d} className="text-[12px] px-2 py-0.5 rounded-full border border-[#3b2fa820] bg-[#3b2fa808] text-[#3b2fa8]"
+                          style={{ fontFamily: "var(--font-sans)" }}>{d}</span>
                       ))}
                     </div>
                   )}
 
                   {proj.recentHealthSummary && (
-                    <div className="mb-3 p-2.5 rounded-xl border border-[#1a2a4a] bg-[#07111d]">
-                      <p className="text-[10px] text-[#8ab4d4] leading-relaxed" style={{ fontFamily: "var(--font-mono)" }}>
+                    <div className="mb-3 p-2.5 rounded-xl border border-[#ececf3] bg-[#ffffff]">
+                      <p className="text-[12.5px] text-[#4b4b66] leading-relaxed" style={{ fontFamily: "var(--font-sans)" }}>
                         {proj.recentHealthSummary}
                       </p>
                     </div>
@@ -907,14 +903,14 @@ const OrgProjects = () => {
                   <div className="flex gap-2 mb-3">
                     <motion.button whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
                       onClick={() => setEditModal(proj)}
-                      className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl border border-[#a855f730] text-[#a855f7] hover:bg-[#a855f710] transition-all text-[10px] uppercase tracking-wider font-bold"
-                      style={{ fontFamily: "var(--font-mono)" }}>
+                      className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl border border-[#7b72d430] text-[#7b72d4] hover:bg-[#7b72d410] transition-all text-[12.5px] font-bold"
+                      style={{ fontFamily: "var(--font-sans)" }}>
                       <Pencil className="w-3 h-3" /> Edit
                     </motion.button>
                     <motion.button whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
                       onClick={() => setDeleteModal(proj)}
-                      className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl border border-[#f43f8e30] text-[#f43f8e] hover:bg-[#f43f8e10] transition-all text-[10px] uppercase tracking-wider font-bold"
-                      style={{ fontFamily: "var(--font-mono)" }}>
+                      className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl border border-[#e5484d30] text-[#e5484d] hover:bg-[#e5484d10] transition-all text-[12.5px] font-bold"
+                      style={{ fontFamily: "var(--font-sans)" }}>
                       <Trash2 className="w-3 h-3" /> Delete
                     </motion.button>
                   </div>
@@ -922,8 +918,8 @@ const OrgProjects = () => {
                   {/* SDK Setup button */}
                   <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}
                     onClick={() => setSdkDrawer(proj)}
-                    className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border border-[#10d99030] text-[#10d990] hover:bg-[#10d99010] transition-all text-[10px] uppercase tracking-widest font-bold"
-                    style={{ fontFamily: "var(--font-mono)" }}>
+                    className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border border-[#f6796330] text-[#e5604a] hover:bg-[#f6796310] transition-all text-[12.5px] font-bold"
+                    style={{ fontFamily: "var(--font-sans)" }}>
                     <Terminal className="w-3.5 h-3.5" /> SDK Setup & Integration
                   </motion.button>
                 </div>

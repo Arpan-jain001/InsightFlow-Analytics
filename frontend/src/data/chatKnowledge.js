@@ -26,7 +26,7 @@ export const KB = [
     a: `**User (Personal)**: ${U.summary}\n\n**A User can:**\n${list(U.can)}\n\n**A User cannot:**\n${list(U.cannot)}\n\nTypical case: an employee or teammate who is invited by their company's Organizer.`,
     follow: ["What can an Organizer do?", "How do invitations work?"], links: [ROLE_LINK] },
   { id: "role-org", keys: ["organizer", "organiser", "organization role", "organisation role", "organization wala", "organisation wala", "company role", "company account", "org role", "organization account", "organizer kya", "organizer ka kaam", "what can an organizer", "who can create project", "who can add project", "kaun project add", "company ke liye", "team / org account", "who creates workspace"],
-    a: `**Organizer (Team / Org)**: ${O.summary}\n\n**An Organizer can:**\n${list(O.can)}\n\nOrganizer accounts go through a verification step before full access.`,
+    a: `**Organizer (Team / Org)**: ${O.summary}\n\n**An Organizer can:**\n${list(O.can)}\n\nOrganizer accounts must verify their email and then be **approved by the platform team** before they can sign in and create workspaces or projects.`,
     follow: ["How does it work?", "How do I invite my team?", "Is my API key secure?"], links: [ROLE_LINK, { label: "Create organization account", to: "/signup" }] },
   { id: "role-admin", keys: ["super admin", "superadmin", "super_admin", "platform admin", "admin panel", "admin dashboard", "who approves", "approval", "approve", "verification", "verify organization", "organizer verification"],
     a: `**Super Admin**: ${S.summary}\n\n**Super Admin can:**\n${list(S.can)}\n\nThis role is for the platform team and cannot be chosen at public signup.`,

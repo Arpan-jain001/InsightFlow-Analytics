@@ -1,49 +1,30 @@
-// src/organizer/components/OrgNavbar.jsx
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { LayoutDashboard, Building2, FolderKanban, BarChart3, Users, Bell, Settings, LogOut, Menu, X, Zap } from "lucide-react";
+import { LayoutDashboard, Building2, FolderKanban, BarChart3, Users, Bell, Settings, LogOut, Menu, X, BadgeCheck, Clock, ChevronDown } from "lucide-react";
 import { useAuth } from "../../hooks/useAuth";
 
 const NAV = [
-  { icon: LayoutDashboard, label: "Overview",   path: "/organizer-dashboard" },
-  { icon: Building2,       label: "Workspaces", path: "/organizer-dashboard/workspaces" },
-  { icon: FolderKanban,    label: "Projects",   path: "/organizer-dashboard/projects" },
-  { icon: BarChart3,       label: "Analytics",  path: "/organizer-dashboard/analytics" },
-  { icon: Users,           label: "Members",    path: "/organizer-dashboard/members" },
-  { icon: Bell,            label: "Inbox",      path: "/organizer-dashboard/notifications" },
-  { icon: Settings,        label: "Settings",   path: "/organizer-dashboard/settings" },
+  { icon: LayoutDashboard, label: "Overview", path: "/organizer-dashboard" },
+  { icon: Building2, label: "Workspaces", path: "/organizer-dashboard/workspaces" },
+  { icon: FolderKanban, label: "Projects", path: "/organizer-dashboard/projects" },
+  { icon: BarChart3, label: "Analytics", path: "/organizer-dashboard/analytics" },
+  { icon: Users, label: "Members", path: "/organizer-dashboard/members" },
+  { icon: Bell, label: "Inbox", path: "/organizer-dashboard/notifications" },
+  { icon: Settings, label: "Settings", path: "/organizer-dashboard/settings" },
 ];
 
-// Logout Modal
 const LogoutModal = ({ onConfirm, onCancel }) => (
-  <motion.div className="fixed inset-0 z-[9999] flex items-center justify-center px-4"
-    initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-    <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onCancel} />
-    <motion.div className="relative w-full max-w-sm rounded-2xl overflow-hidden"
-      initial={{ scale: 0.85, y: 20 }} animate={{ scale: 1, y: 0 }}
-      style={{ background: "linear-gradient(135deg,#0d1117 0%,#161b22 100%)", border: "1px solid #10d99022", boxShadow: "0 0 60px #10d99008, 0 20px 60px #00000099" }}>
-      <div className="h-[2px] w-full bg-gradient-to-r from-[#10d990] via-[#00e5ff] to-transparent" />
-      <div className="p-7 text-center">
-        <motion.div className="w-14 h-14 rounded-2xl mx-auto mb-5 flex items-center justify-center border border-[#10d99030] bg-[#10d99008]"
-          initial={{ rotate: -10, scale: 0.8 }} animate={{ rotate: 0, scale: 1 }}>
-          <LogOut className="w-6 h-6 text-[#10d990]" />
-        </motion.div>
-        <p className="text-[10px] text-[#10d990] uppercase tracking-[0.2em] mb-2" style={{ fontFamily: "var(--font-mono)" }}>
-          Organizer / Session
-        </p>
-        <h3 className="text-lg font-black text-[#e8f4ff] mb-2 uppercase" style={{ fontFamily: "var(--font-display)" }}>Sign Out?</h3>
-        <p className="text-xs text-[#3d6080] mb-7" style={{ fontFamily: "var(--font-mono)" }}>
-          End your organizer session?
-        </p>
-        <div className="flex gap-3">
-          <motion.button whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} onClick={onCancel}
-            className="flex-1 py-2.5 rounded-xl border border-[#1a2a4a] text-[#8ab4d4] hover:text-[#10d990] text-xs uppercase tracking-widest transition-colors"
-            style={{ fontFamily: "var(--font-mono)" }}>Cancel</motion.button>
-          <motion.button whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} onClick={onConfirm}
-            className="flex-1 py-2.5 rounded-xl font-bold text-xs uppercase tracking-widest text-[#020408]"
-            style={{ background: "#10d990", fontFamily: "var(--font-mono)" }}>Sign Out</motion.button>
-        </div>
+  <motion.div className="fixed inset-0 z-[9999] grid place-items-center px-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+    <div className="absolute inset-0 bg-black/60 backdrop-blur-md" onClick={onCancel} />
+    <motion.div initial={{ scale: 0.9, y: 20 }} animate={{ scale: 1, y: 0 }} className="relative w-full max-w-sm overflow-hidden rounded-[28px] border border-white/10 bg-[#18153a]/90 p-7 text-center shadow-[0_40px_100px_-20px_rgba(0,0,0,.8)] backdrop-blur-2xl">
+      <span className="absolute -top-16 left-1/2 h-40 w-40 -translate-x-1/2 rounded-full bg-[#f67963]/30 blur-3xl" />
+      <motion.div className="relative mx-auto mb-5 grid h-16 w-16 place-items-center rounded-2xl bg-[#f67963]/15 text-[#f67963]" initial={{ rotate: -12, scale: 0.8 }} animate={{ rotate: 0, scale: 1 }}><LogOut className="h-7 w-7" /></motion.div>
+      <h3 className="relative text-xl font-extrabold text-white">Sign out?</h3>
+      <p className="relative mt-1.5 text-sm text-[#b3b1d3]">You will need to sign in again to reach the console.</p>
+      <div className="relative mt-7 flex gap-3">
+        <button onClick={onCancel} className="flex-1 rounded-2xl border border-white/10 py-3 text-sm font-bold text-[#b3b1d3] transition hover:border-white/30 hover:text-white">Stay</button>
+        <button onClick={onConfirm} className="flex-1 rounded-2xl bg-[#f67963] py-3 text-sm font-bold text-white shadow-[0_14px_30px_-10px_#f67963] transition hover:bg-[#e5604a]">Sign out</button>
       </div>
     </motion.div>
   </motion.div>
@@ -51,140 +32,89 @@ const LogoutModal = ({ onConfirm, onCancel }) => (
 
 const OrgNavbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [menu, setMenu] = useState(false);
   const [showLogout, setShowLogout] = useState(false);
+  const [hover, setHover] = useState(null);
+  const [scrolled, setScrolled] = useState(false);
   const { user, logout } = useAuth();
-  const location = useLocation();
-  const initials = user?.name?.split(" ").map(n => n[0]).join("").toUpperCase().slice(0, 2) || "O";
+  const { pathname } = useLocation();
+  const menuRef = useRef(null);
+  const initials = user?.name?.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2) || "O";
+  const verified = user?.verificationStatus === "VERIFIED";
+  const isActive = (p) => (p === "/organizer-dashboard" ? pathname === p : pathname.startsWith(p));
+
+  useEffect(() => { const f = () => setScrolled(window.scrollY > 12); f(); window.addEventListener("scroll", f, { passive: true }); return () => window.removeEventListener("scroll", f); }, []);
+  useEffect(() => { const c = (e) => menuRef.current && !menuRef.current.contains(e.target) && setMenu(false); document.addEventListener("mousedown", c); return () => document.removeEventListener("mousedown", c); }, []);
+  useEffect(() => { setMobileOpen(false); setMenu(false); }, [pathname]);
 
   return (
     <>
-      <nav className="fixed top-0 left-0 right-0 z-50 border-b border-[#10d99018] bg-[#060d18]/92 backdrop-blur-xl"
-        style={{ boxShadow: "0 4px 30px #00000066" }}>
-        {/* Top accent — green for organizer */}
-        <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#10d990] via-[#00e5ff] to-[#a855f7]" />
-
-        <div className="max-w-screen-2xl mx-auto px-4 sm:px-6">
-          <div className="flex items-center justify-between h-16">
-
-            {/* Logo */}
-            <Link to="/organizer-dashboard" className="flex items-center gap-3 group select-none">
-              <div className="relative w-9 h-9">
-                <motion.div className="absolute inset-0" animate={{ rotate: 360 }}
-                  transition={{ duration: 20, repeat: Infinity, ease: "linear" }}>
-                  <svg viewBox="0 0 36 36" fill="none">
-                    <path d="M18 2 L32 10 L32 26 L18 34 L4 26 L4 10 Z"
-                      stroke="#10d990" strokeWidth="1.5" fill="none" opacity="0.6" />
-                  </svg>
-                </motion.div>
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <Zap className="w-4 h-4 text-[#10d990]" fill="#10d990" />
-                </div>
-                <div className="absolute inset-0 rounded-full bg-[#10d990] blur-xl opacity-20 group-hover:opacity-35 transition-opacity" />
-              </div>
-              <div className="flex flex-col leading-none">
-                <span className="text-sm font-black tracking-[0.2em] text-[#10d990] uppercase"
-                  style={{ fontFamily: "var(--font-display)" }}>InsightFlow</span>
-                <span className="text-[10px] font-light tracking-[0.3em] text-[#8ab4d4] uppercase"
-                  style={{ fontFamily: "var(--font-mono)" }}>Organizer Platform</span>
-              </div>
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
+        <motion.div initial={{ y: -40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.6, ease: "easeOut" }}
+          className={`pointer-events-auto relative mx-auto max-w-[1280px] rounded-full border backdrop-blur-2xl backdrop-saturate-150 transition-all duration-300 ${scrolled ? "border-white/15 bg-[#18153a]/80 shadow-[0_20px_60px_-20px_rgba(0,0,0,.8)]" : "border-white/10 bg-[#18153a]/55"}`}>
+          <span className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent" />
+          <div className="flex h-14 items-center justify-between gap-3 pl-4 pr-2 sm:h-[62px] sm:pl-5">
+            <Link to="/organizer-dashboard" className="group flex shrink-0 items-center gap-2.5 select-none">
+              <img src="/logo-mark.png" alt="" className="h-8 w-auto transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3" draggable="false" />
+              <span className="hidden flex-col leading-none sm:flex">
+                <span className="text-[19px] font-extrabold tracking-tight"><span className="text-white">Insight</span><span className="bg-gradient-to-r from-[#4aa8ff] to-[#b07bff] bg-clip-text text-transparent">Flow</span></span>
+                <span className="mt-1 text-[10px] font-bold uppercase tracking-[0.22em] text-[#f67963]">Organizer</span>
+              </span>
             </Link>
 
-            {/* Desktop nav */}
-            <div className="hidden lg:flex items-center gap-0.5">
+            <nav className="hidden items-center gap-0.5 lg:flex">
               {NAV.map(({ icon: Icon, label, path }) => {
-                const active = path === "/organizer-dashboard"
-                  ? location.pathname === path
-                  : location.pathname.startsWith(path);
+                const on = hover ? hover === path : isActive(path);
                 return (
-                  <Link key={path} to={path}>
-                    <motion.div whileHover={{ scale: 1.03 }}
-                      className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[11px] uppercase tracking-wider font-bold transition-all ${
-                        active
-                          ? "bg-[#10d99015] border border-[#10d99030] text-[#10d990]"
-                          : "text-[#3d6080] hover:text-[#8ab4d4] hover:bg-[#ffffff08]"
-                      }`}
-                      style={{ fontFamily: "var(--font-mono)" }}>
-                      <Icon className="w-3.5 h-3.5" />{label}
-                    </motion.div>
+                  <Link key={path} to={path} onMouseEnter={() => setHover(path)} onMouseLeave={() => setHover(null)}
+                    className={`relative flex items-center gap-2 rounded-full px-3.5 py-2 text-[13px] font-semibold transition-colors ${isActive(path) ? "text-white" : "text-[#b3b1d3] hover:text-white"}`}>
+                    {on && <motion.span layoutId="org-pill" transition={{ type: "spring", stiffness: 420, damping: 34 }} className={`absolute inset-0 rounded-full ${isActive(path) && !hover ? "bg-[#f67963]/20 ring-1 ring-[#f67963]/40" : "bg-white/10"}`} />}
+                    <Icon className={`relative h-4 w-4 ${isActive(path) ? "text-[#f67963]" : ""}`} /><span className="relative">{label}</span>
                   </Link>
                 );
               })}
-            </div>
+            </nav>
 
-            {/* Right */}
-            <div className="flex items-center gap-3">
-              {/* Verification status badge */}
-              <div className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full border"
-                style={{
-                  borderColor: user?.verificationStatus === "VERIFIED" ? "#10d99030" : "#f59e0b30",
-                  background: user?.verificationStatus === "VERIFIED" ? "#10d99008" : "#f59e0b08",
-                }}>
-                <span className="w-1.5 h-1.5 rounded-full animate-pulse"
-                  style={{ background: user?.verificationStatus === "VERIFIED" ? "#10d990" : "#f59e0b" }} />
-                <span className="text-[10px] uppercase tracking-widest font-bold"
-                  style={{ color: user?.verificationStatus === "VERIFIED" ? "#10d990" : "#f59e0b", fontFamily: "var(--font-mono)" }}>
-                  {user?.verificationStatus === "VERIFIED" ? "Verified Org" : "Pending Verify"}
-                </span>
+            <div className="flex items-center gap-2">
+              <span className={`hidden items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-bold md:flex ${verified ? "border-[#2bb89a]/30 bg-[#2bb89a]/10 text-[#2bb89a]" : "border-[#ffc46b]/30 bg-[#ffc46b]/10 text-[#ffc46b]"}`}>
+                {verified ? <BadgeCheck className="h-3.5 w-3.5" /> : <Clock className="h-3.5 w-3.5" />}{verified ? "Verified org" : "Pending approval"}
+              </span>
+              <div ref={menuRef} className="relative">
+                <button onClick={() => setMenu((m) => !m)} className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 py-1 pl-1 pr-2.5 transition hover:border-[#f67963]/50">
+                  <span className="grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-[#f67963] to-[#f5a25d] text-[11px] font-extrabold text-white shadow-[0_0_18px_#f6796366]">{initials}</span>
+                  <span className="hidden text-[13px] font-semibold text-white sm:block">{user?.name?.split(" ")[0]}</span>
+                  <ChevronDown className={`h-3.5 w-3.5 text-[#b3b1d3] transition-transform ${menu ? "rotate-180" : ""}`} />
+                </button>
+                <AnimatePresence>
+                  {menu && (
+                    <motion.div initial={{ opacity: 0, y: -8, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -8, scale: 0.96 }}
+                      className="absolute right-0 top-[calc(100%+10px)] w-64 overflow-hidden rounded-2xl border border-white/10 bg-[#18153a]/95 p-2 shadow-[0_30px_80px_-20px_rgba(0,0,0,.9)] backdrop-blur-2xl">
+                      <div className="px-3 py-2.5"><p className="truncate text-[14px] font-bold text-white">{user?.name}</p><p className="truncate text-[12px] text-[#b3b1d3]">{user?.email}</p></div>
+                      <Link to="/organizer-dashboard/settings" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold text-[#b3b1d3] hover:bg-white/5 hover:text-white"><Settings className="h-4 w-4" />Settings</Link>
+                      <button onClick={() => { setMenu(false); setShowLogout(true); }} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold text-[#f67963] hover:bg-[#f67963]/10"><LogOut className="h-4 w-4" />Sign out</button>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
-
-              {/* Avatar */}
-              <motion.button whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}
-                onClick={() => setShowLogout(true)}
-                className="flex items-center gap-2 px-2.5 py-1.5 rounded-full border border-[#1a2a4a] bg-[#04080f] hover:border-[#10d99033] transition-all">
-                <div className="w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-black text-[#020408]"
-                  style={{ background: "linear-gradient(135deg,#10d990,#00e5ff)", fontFamily: "var(--font-display)", boxShadow: "0 0 14px #10d99055" }}>
-                  {initials}
-                </div>
-                <span className="hidden sm:block text-[10px] text-[#8ab4d4] uppercase tracking-wider"
-                  style={{ fontFamily: "var(--font-mono)" }}>{user?.name?.split(" ")[0]}</span>
-                <LogOut className="w-3 h-3 text-[#3d6080]" />
-              </motion.button>
-
-              {/* Mobile */}
-              <button onClick={() => setMobileOpen(!mobileOpen)} className="lg:hidden text-[#10d990] p-2">
-                {mobileOpen ? <X size={18} /> : <Menu size={18} />}
-              </button>
+              <button onClick={() => setMobileOpen(!mobileOpen)} aria-label="Menu" className="grid h-10 w-10 place-items-center rounded-full text-white hover:bg-white/10 lg:hidden">{mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button>
             </div>
           </div>
-        </div>
-      </nav>
+        </motion.div>
 
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}
-            className="fixed top-16 left-4 right-4 z-40 rounded-2xl border border-[#10d99018] bg-[#060d18] p-3 lg:hidden"
-            style={{ boxShadow: "0 20px 60px #00000099" }}>
-            {NAV.map(({ icon: Icon, label, path }) => (
-              <Link key={path} to={path} onClick={() => setMobileOpen(false)}>
-                <div className={`flex items-center gap-3 px-4 py-3 rounded-xl text-[11px] uppercase tracking-wider font-bold mb-0.5 transition-all ${
-                  location.pathname === path ? "bg-[#10d99015] text-[#10d990]" : "text-[#3d6080] hover:text-[#8ab4d4]"
-                }`} style={{ fontFamily: "var(--font-mono)" }}>
-                  <Icon className="w-4 h-4" />{label}
-                </div>
-              </Link>
-            ))}
-            <div className="border-t border-[#1a2a4a] mt-2 pt-2">
-              <button onClick={() => { setMobileOpen(false); setShowLogout(true); }}
-                className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-[11px] text-[#10d990] uppercase tracking-wider font-bold"
-                style={{ fontFamily: "var(--font-mono)" }}>
-                <LogOut className="w-4 h-4" />Sign Out
-              </button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+        <AnimatePresence>
+          {mobileOpen && (
+            <motion.div initial={{ opacity: 0, y: -10, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -10 }}
+              className="pointer-events-auto mx-auto mt-2 max-w-[1280px] rounded-3xl border border-white/10 bg-[#18153a]/95 p-3 shadow-2xl backdrop-blur-2xl lg:hidden">
+              {NAV.map(({ icon: Icon, label, path }) => (
+                <Link key={path} to={path} className={`flex items-center gap-3 rounded-2xl px-4 py-3 text-[14px] font-semibold ${isActive(path) ? "bg-[#f67963]/15 text-[#f67963]" : "text-[#b3b1d3] hover:bg-white/5"}`}><Icon className="h-4 w-4" />{label}</Link>
+              ))}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </header>
 
-      <AnimatePresence>
-        {showLogout && (
-          <LogoutModal
-            onConfirm={() => { setShowLogout(false); logout(); }}
-            onCancel={() => setShowLogout(false)}
-          />
-        )}
-      </AnimatePresence>
+      <AnimatePresence>{showLogout && <LogoutModal onConfirm={() => { setShowLogout(false); logout(); }} onCancel={() => setShowLogout(false)} />}</AnimatePresence>
     </>
   );
 };
-
 export default OrgNavbar;

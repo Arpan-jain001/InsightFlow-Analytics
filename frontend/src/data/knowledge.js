@@ -20,7 +20,7 @@ export const ROLES = [
     id: "ORGANIZER", label: "Organizer", signup: "Team / Org", short: "For organizations",
     forWho: "Companies, institutes and teams that want to track their own website or app. A company name is required at signup.",
     summary: "An Organizer account is for the company side. Organizers create workspaces, add projects, generate API keys, set up the SDK, invite team members and read the full analytics.",
-    can: ["Register the organization (company name required)", "Create workspaces (one per company or team)", "Add projects (one per website or app) and get a hashed API key", "Use the SDK guide and click Verify SDK", "Open analytics: page views, DAU, MAU, funnels, retention, AI insights, ML predictions", "Invite members by email and assign roles such as Viewer or Admin"],
+    can: ["Register the organization (company name required). The account is reviewed and approved by the platform team before login", "Create workspaces (one per company or team)", "Add projects (one per website or app) and get a hashed API key", "Use the SDK guide and click Verify SDK", "Open analytics: page views, DAU, MAU, funnels, retention, AI insights, ML predictions", "Invite members by email and assign roles such as Viewer or Admin"],
     cannot: ["Manage the whole platform (that belongs to Super Admin)"],
     dashboard: "/organizer-dashboard", color: "#f67963",
   },
@@ -35,8 +35,9 @@ export const ROLES = [
 ];
 
 export const WORKSPACE_ROLES = [
-  { name: "Admin", text: "Can manage the project and its members, and see all analytics." },
-  { name: "Team Member", text: "Works with the project and its analytics as allowed by the workspace." },
+  { name: "Owner", text: "The creator of the workspace. Full control of projects, members and settings." },
+  { name: "Admin", text: "Can manage projects and members, and see all analytics." },
+  { name: "Member", text: "Works with the project analytics allowed by the workspace." },
   { name: "Viewer", text: "Read-only access to dashboards and reports." },
 ];
 

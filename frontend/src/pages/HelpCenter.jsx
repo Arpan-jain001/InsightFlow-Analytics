@@ -7,7 +7,7 @@ import Navbar from "../components/Navbar";
 import CodeBlock, { buildPrompt } from "../components/ui/CodeBlock";
 import TiltCard from "../components/ui/TiltCard";
 import { Reveal } from "../components/ui/motion";
-import { SDK_PLATFORMS, getSdkGuide, getMinimalHtmlSnippet } from "../lib/sdkGuides";
+import { SDK_PLATFORMS, getSdkGuide, getSdkAiPrompt, getMinimalHtmlSnippet } from "../lib/sdkGuides";
 import { SUPPORT_EMAIL } from "../lib/runtimeConfig";
 import { ABOUT, TAGLINE, ROLES, WORKSPACE_ROLES, WORKFLOW, INVITE_FLOW, PIPELINE, EVENT_EXAMPLE, LAYERS, ML, USE_CASES } from "../data/knowledge";
 
@@ -340,7 +340,7 @@ const HelpCenter = () => {
               <div className="mt-6 inline-flex rounded-full bg-slate-100 p-1">
                 {[["script", "Ready-to-use script"], ["prompt", "AI prompt"]].map(([id, t]) => <button key={id} onClick={() => setTab(id)} className={`rounded-full px-5 py-2 text-[13px] font-bold transition ${tab === id ? "bg-white text-ink shadow" : "text-muted"}`}>{id === "prompt" && <Sparkles className="mr-1.5 inline h-3.5 w-3.5 text-coral" />}{t}</button>)}
               </div>
-              <div className="mt-4"><CodeBlock code={tab === "script" ? code : buildPrompt(label, code, ENDPOINT)} label={tab === "script" ? `${label} · tracking snippet` : `${label} · prompt for your AI assistant`} /></div>
+              <div className="mt-4"><CodeBlock code={tab === "script" ? code : (() => { try { return getSdkAiPrompt({ platform, apiKey: "YOUR_API_KEY", projectId: "YOUR_PROJECT_ID", endpoint: ENDPOINT }); } catch { return buildPrompt(label, code, ENDPOINT); } })()} label={tab === "script" ? `${label} · tracking snippet` : `${label} · prompt for your AI assistant`} /></div>
               <div className="mt-5 grid gap-3 sm:grid-cols-3">
                 {[["Hashed, one-time key", "Stored only as a hash and shown once.", Key], ["Go live, then verify", "Deploy, then click Verify SDK in InsightFlow.", BadgeCheck], ["Analytics opens", "We check your key and incoming events.", Rocket]].map(([t, d, I], i) => (
                   <Reveal key={t} delay={i * 0.08}><div className="h-full rounded-2xl border border-line bg-white p-5 transition hover:-translate-y-1 hover:shadow-[0_20px_44px_-26px_rgba(22,19,46,.35)]"><I className="h-5 w-5 text-coral" /><p className="mt-2 text-[14.5px] font-bold text-ink">{t}</p><p className="mt-1 text-[13.5px] leading-6 text-muted">{d}</p></div></Reveal>

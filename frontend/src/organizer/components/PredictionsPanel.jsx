@@ -3,10 +3,11 @@
 import { useEffect, useState, useCallback } from "react";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from "recharts";
 import { AlertTriangle, RefreshCw, BrainCircuit } from "lucide-react";
+import RefreshButton from "../../components/ui/RefreshButton";
 
 const BASE = import.meta.env.VITE_BACKEND_API_URL;
 const hdr = () => ({ Authorization: `Bearer ${localStorage.getItem("accessToken")}` });
-const BUCKET_COLORS = { low: "#f43f8e", medium: "#f59e0b", high: "#10d990" };
+const BUCKET_COLORS = { low: "#e5484d", medium: "#e8912d", high: "#f67963" };
 
 const PredictionsPanel = ({ projectId }) => {
   const [data, setData] = useState(null);
@@ -26,7 +27,7 @@ const PredictionsPanel = ({ projectId }) => {
 
   useEffect(() => { load(); }, [load]);
 
-  if (err) return <div className="p-4 text-sm text-[#f43f8e]">{err}</div>;
+  if (err) return <div className="p-4 text-sm text-[#e5484d]">{err}</div>;
   if (!data) return <div className="p-4 text-sm text-[#8aa4c0]">{loading ? "Scoring visitors..." : "No data"}</div>;
 
   const buckets = data.buckets ? Object.entries(data.buckets).map(([k, v]) => ({ name: k, visitors: v })) : [];
@@ -35,17 +36,17 @@ const PredictionsPanel = ({ projectId }) => {
   return (
     <div className="space-y-5">
       <div className="flex items-center justify-between flex-wrap gap-3">
-        <h2 className="text-lg font-black text-[#e8f4ff] flex items-center gap-2"><BrainCircuit size={18} /> Retention Prediction</h2>
-        <button onClick={() => load(true)} className="text-xs text-[#00e5ff] flex items-center gap-1"><RefreshCw size={12} /> Refresh</button>
+        <h2 className="text-lg font-extrabold text-[#16132e] flex items-center gap-2"><BrainCircuit size={18} /> Retention Prediction</h2>
+        <RefreshButton onClick={() => load(true)} loading={loading} label="Refresh" />
       </div>
 
       {data.model.is_synthetic && (
-        <div className="flex gap-2 p-3 rounded border border-[#f59e0b]/40 text-xs text-[#f59e0b]">
+        <div className="flex gap-2 p-3 rounded border border-[#e8912d]/40 text-xs text-[#e8912d]">
           <AlertTriangle size={14} /> Model was trained on synthetic data. Predictions are illustrative only.
         </div>
       )}
       {!data.model.beats_baseline && (
-        <div className="p-3 rounded border border-[#f59e0b]/40 text-xs text-[#f59e0b]">
+        <div className="p-3 rounded border border-[#e8912d]/40 text-xs text-[#e8912d]">
           This model does not beat a simple "more page views = more likely to return" rule. Treat as low confidence.
         </div>
       )}
@@ -55,9 +56,9 @@ const PredictionsPanel = ({ projectId }) => {
       ) : (
         <>
           {data.counts.pending_scored < 30 && (
-            <p className="text-xs text-[#f59e0b]">Only {data.counts.pending_scored} recent visitors scored. Averages on so few visitors are not reliable; more traffic gives a meaningful result.</p>
+            <p className="text-xs text-[#e8912d]">Only {data.counts.pending_scored} recent visitors scored. Averages on so few visitors are not reliable; more traffic gives a meaningful result.</p>
           )}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-[#e8f4ff]">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-[#16132e]">
             <Stat label="Recent visitors scored" value={data.counts.pending_scored} />
             <Stat label="Avg. chance of returning (7d)" value={`${Math.round(data.avg_return_probability * 100)}%`} />
             <Stat label="Observed return rate (older)" value={data.observed_return_rate_7d == null ? "n/a" : `${Math.round(data.observed_return_rate_7d * 100)}%`} />
@@ -67,15 +68,15 @@ const PredictionsPanel = ({ projectId }) => {
           <div className="grid md:grid-cols-2 gap-5">
             <Card title="Return likelihood">
               <ResponsiveContainer width="100%" height={180}>
-                <BarChart data={buckets}><XAxis dataKey="name" stroke="#8aa4c0" /><YAxis stroke="#8aa4c0" /><Tooltip contentStyle={{ background:"#0a1224", border:"1px solid #1a2a4a", borderRadius:6, color:"#e8f4ff", fontSize:12 }} labelStyle={{ color:"#e8f4ff" }} itemStyle={{ color:"#e8f4ff" }} cursor={{ fill:"rgba(255,255,255,0.05)" }} formatter={(v) => (typeof v === "number" ? Number(v.toFixed(4)) : v)} />
+                <BarChart data={buckets}><XAxis dataKey="name" stroke="#8aa4c0" /><YAxis stroke="#8aa4c0" /><Tooltip contentStyle={{ background:"#ffffff", border:"1px solid #ececf3", borderRadius:6, color:"#16132e", fontSize:12 }} labelStyle={{ color:"#16132e" }} itemStyle={{ color:"#16132e" }} cursor={{ fill:"rgba(255,255,255,0.05)" }} formatter={(v) => (typeof v === "number" ? Number(v.toFixed(4)) : v)} />
                   <Bar dataKey="visitors">{buckets.map((b) => <Cell key={b.name} fill={BUCKET_COLORS[b.name]} />)}</Bar>
                 </BarChart>
               </ResponsiveContainer>
             </Card>
             <Card title="What drives retention (permutation importance)">
               <ResponsiveContainer width="100%" height={230}>
-                <BarChart data={drivers} layout="vertical" margin={{ left: 10, right: 10 }}><XAxis type="number" stroke="#8aa4c0" /><YAxis type="category" dataKey="name" width={150} interval={0} tick={{ fontSize: 11 }} stroke="#8aa4c0" /><Tooltip contentStyle={{ background:"#0a1224", border:"1px solid #1a2a4a", borderRadius:6, color:"#e8f4ff", fontSize:12 }} labelStyle={{ color:"#e8f4ff" }} itemStyle={{ color:"#e8f4ff" }} cursor={{ fill:"rgba(255,255,255,0.05)" }} formatter={(v) => (typeof v === "number" ? Number(v.toFixed(4)) : v)} />
-                  <Bar dataKey="value" fill="#a855f7" />
+                <BarChart data={drivers} layout="vertical" margin={{ left: 10, right: 10 }}><XAxis type="number" stroke="#8aa4c0" /><YAxis type="category" dataKey="name" width={150} interval={0} tick={{ fontSize: 11 }} stroke="#8aa4c0" /><Tooltip contentStyle={{ background:"#ffffff", border:"1px solid #ececf3", borderRadius:6, color:"#16132e", fontSize:12 }} labelStyle={{ color:"#16132e" }} itemStyle={{ color:"#16132e" }} cursor={{ fill:"rgba(255,255,255,0.05)" }} formatter={(v) => (typeof v === "number" ? Number(v.toFixed(4)) : v)} />
+                  <Bar dataKey="value" fill="#7b72d4" />
                 </BarChart>
               </ResponsiveContainer>
             </Card>
@@ -86,14 +87,14 @@ const PredictionsPanel = ({ projectId }) => {
               <p className="text-xs text-[#8aa4c0]">Needs at least 5 recent visitors per traffic source to show segments.</p>
             )}
             {(data.segments?.referrer_type || []).map((s) => (
-              <div key={s.segment} className="flex justify-between text-xs py-1 text-[#e8f4ff]">
+              <div key={s.segment} className="flex justify-between text-xs py-1 text-[#16132e]">
                 <span>{s.segment} ({s.visitors})</span><span>{Math.round(s.avg_return_probability * 100)}%</span>
               </div>
             ))}
           </Card>
         </>
       )}
-      <p className="text-[10px] text-[#8aa4c0]">
+      <p className="text-[12.5px] text-[#8aa4c0]">
         {data.model.name} trained on {data.model.trained_on}. Label: {data.model.label}.
       </p>
     </div>
@@ -101,7 +102,7 @@ const PredictionsPanel = ({ projectId }) => {
 };
 
 const Stat = ({ label, value }) => (
-  <div className="p-3 rounded border border-white/10"><p className="text-[10px] text-[#8aa4c0]">{label}</p><p className="text-xl font-black">{value}</p></div>
+  <div className="p-3 rounded border border-white/10"><p className="text-[12.5px] text-[#8aa4c0]">{label}</p><p className="text-xl font-extrabold">{value}</p></div>
 );
 const Card = ({ title, children }) => (
   <div className="p-4 rounded border border-white/10"><p className="text-xs text-[#8aa4c0] mb-2">{title}</p>{children}</div>

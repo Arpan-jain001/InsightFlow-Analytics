@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, CheckCircle2, AlertCircle, Info, X, Eye, EyeOff, ShieldCheck, Sparkles, Activity, TrendingUp, Brain } from "lucide-react";
 import { Logo } from "../Navbar";
 import { OrbitSpinner } from "../ui/InsightLoader";
+import AnalyticsCore3D from "../ui/AnalyticsCore3D";
 
 /* ───────── Toast ───────── */
 export const Toast = ({ type = "info", message, onClose }) => {
@@ -113,32 +114,25 @@ const Side = ({ headline, sub }) => {
   const [k, setK] = useState(0);
   useEffect(() => { const t = setInterval(() => setK((v) => (v + 1) % SLIDES.length), 3200); return () => clearInterval(t); }, []);
   return (
-    <aside className="relative hidden overflow-hidden bg-ink lg:flex lg:flex-col lg:justify-between lg:p-12">
+    <aside className="relative hidden overflow-hidden bg-ink lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:self-start lg:p-12">
       <span className="if-blob absolute -left-20 -top-16 h-96 w-96 rounded-full bg-coral/40" />
       <span className="if-blob absolute -bottom-24 -right-16 h-[26rem] w-[26rem] rounded-full bg-[#5a4fc4]/55" style={{ animationDelay: "-4s" }} />
       <span className="absolute inset-0 opacity-[0.16]" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.15) 1px,transparent 1px)", backgroundSize: "52px 52px", maskImage: "radial-gradient(ellipse at center,#000 30%,transparent 80%)", WebkitMaskImage: "radial-gradient(ellipse at center,#000 30%,transparent 80%)" }} />
       <div className="relative"><Logo dark /></div>
 
-      <div className="relative">
-        <motion.h2 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-md text-[42px] font-extrabold leading-[1.05] text-white">{headline}</motion.h2>
+      <div className="pointer-events-none absolute inset-x-0 bottom-[13%] top-[36%]"><AnalyticsCore3D className="pointer-events-auto h-full w-full" /></div>
+      <div className="relative mt-12">
+        <motion.h2 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-md text-[40px] font-extrabold leading-[1.05] text-white">{headline}</motion.h2>
         <p className="mt-4 max-w-sm text-[15.5px] leading-relaxed text-white/60">{sub}</p>
-
-        <div className="relative mt-10 h-[210px]">
-          <motion.div animate={{ y: [0, -8, 0] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }} className="absolute left-0 top-0 w-[300px] rounded-3xl border border-white/15 bg-white/10 p-5 backdrop-blur-xl shadow-[0_30px_70px_-20px_rgba(0,0,0,.6)]">
-            <div className="flex items-center justify-between"><p className="text-[12px] font-semibold text-white/60">Retained visitors</p><span className="rounded-md bg-mint px-1.5 py-0.5 text-[10px] font-bold text-[#0b6b58]">▲ 12.4%</span></div>
-            <p className="mt-1 text-[30px] font-extrabold text-white">140,948</p>
-            <svg viewBox="0 0 240 60" className="mt-1 w-full"><defs><linearGradient id="as" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#f67963" stopOpacity=".45" /><stop offset="1" stopColor="#f67963" stopOpacity="0" /></linearGradient></defs>
-              <path d="M0 48 C25 42 35 30 55 34 S90 8 115 10 S150 38 175 30 S215 14 240 20 V60 H0Z" fill="url(#as)" />
-              <motion.path d="M0 48 C25 42 35 30 55 34 S90 8 115 10 S150 38 175 30 S215 14 240 20" fill="none" stroke="#f67963" strokeWidth="2.5" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 2, ease: "easeOut" }} /></svg>
-          </motion.div>
-          <motion.div animate={{ y: [0, 10, 0] }} transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 1 }} className="absolute bottom-0 right-0 w-[250px] rounded-3xl border border-white/15 bg-white/[0.12] p-4 backdrop-blur-xl shadow-[0_30px_70px_-20px_rgba(0,0,0,.6)]">
-            <p className="flex items-center gap-2 text-[11px] font-bold text-coral"><Sparkles className="h-3.5 w-3.5" />AI insight</p>
-            <p className="mt-1.5 text-[12.5px] leading-5 text-white/80">Checkout drop-off rises on mobile after the shipping step. Shorten the form.</p>
-          </motion.div>
-        </div>
       </div>
+      <motion.div animate={{ y: [0, -8, 0] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }} className="absolute left-10 top-[46%] hidden rounded-2xl border border-white/15 bg-white/10 px-4 py-3 backdrop-blur-xl xl:block">
+        <p className="text-[11px] font-semibold text-white/60">Retention</p><p className="text-[20px] font-extrabold text-white">87.3% <span className="text-[11px] font-bold text-[#2bb89a]">▲ 12.4%</span></p>
+      </motion.div>
+      <motion.div animate={{ y: [0, 10, 0] }} transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 1 }} className="absolute right-10 top-[56%] hidden max-w-[210px] rounded-2xl border border-white/15 bg-white/10 px-4 py-3 backdrop-blur-xl xl:block">
+        <p className="flex items-center gap-1.5 text-[11px] font-bold text-coral"><Sparkles className="h-3.5 w-3.5" />AI insight</p><p className="mt-1 text-[12px] leading-5 text-white/80">Shorten the mobile checkout form.</p>
+      </motion.div>
 
-      <div className="relative">
+      <div className="relative z-10 mt-auto">
         <AnimatePresence mode="wait">
           <motion.div key={k} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="flex items-center gap-4">
             {(() => { const I = SLIDES[k].icon; return <span className="grid h-11 w-11 place-items-center rounded-2xl bg-white/10 text-coral"><I className="h-5 w-5" /></span>; })()}
@@ -160,7 +154,7 @@ export const AuthShell = ({ children, headline, sub }) => (
         <Link to="/" className="ml-auto inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-[13px] font-semibold text-ink-2 transition hover:border-coral hover:text-coral"><ArrowLeft className="h-4 w-4" />Back to home</Link>
       </div>
       <div className="flex flex-1 items-center justify-center px-6 py-10 sm:px-10">
-        <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }} className="w-full max-w-[460px]">{children}</motion.div>
+        <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }} className="w-full max-w-[480px] rounded-[32px] border border-white bg-white/85 p-7 shadow-[0_40px_100px_-30px_rgba(22,19,46,.35)] backdrop-blur-xl sm:p-9">{children}</motion.div>
       </div>
       <p className="flex items-center justify-center gap-2 pb-6 text-[12px] text-slate-400"><ShieldCheck className="h-3.5 w-3.5 text-[#2bb89a]" />Encrypted connection · Your data stays isolated per workspace</p>
     </div>
