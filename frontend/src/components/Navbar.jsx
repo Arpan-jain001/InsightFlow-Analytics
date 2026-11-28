@@ -67,7 +67,7 @@ const Navbar = ({ overlay = false }) => {
       <header className="fixed inset-x-0 top-0 z-50 px-3 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
         <motion.div initial={{ y: -40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.6, ease: "easeOut" }}
           className={`pointer-events-auto relative mx-auto max-w-[1120px] rounded-full border backdrop-blur-2xl backdrop-saturate-150 transition-all duration-300 overflow-hidden
-            ${scrolled ? "bg-white/70 border-white/80 shadow-[0_18px_50px_-18px_rgba(22,19,46,.35)]" : "bg-white/40 border-white/60 shadow-[0_8px_30px_-16px_rgba(22,19,46,.2)]"}`}>
+            ${scrolled ? "bg-white/70 border-white/80 shadow-[0_18px_50px_-18px_rgba(22,19,46,.35)]" : "bg-white/75 border-white/70 shadow-[0_8px_30px_-16px_rgba(22,19,46,.25)]"}`}>
           <span className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent" />
           <div className="h-14 sm:h-[62px] pl-4 sm:pl-5 pr-2 lg:grid lg:grid-cols-[1fr_auto_1fr] flex items-center justify-between gap-4">
             <Logo />

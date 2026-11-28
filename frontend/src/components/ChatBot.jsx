@@ -33,14 +33,16 @@ export const RobotFace = ({ className = "" }) => (
 
 const GREETING = { role: "bot", text: "Hi, I’m **Flo**, your InsightFlow assistant. Ask me what InsightFlow does, which **role** to register as (User or Organizer), how setup works, or how retention is predicted.", links: [] };
 
-const ChatBot = () => {
+const ChatBot = ({ chips = CHIPS, greeting }) => {
   const [open, setOpen] = useState(false);
-  const [msgs, setMsgs] = useState([GREETING]);
+  const FIRST = greeting ? { ...GREETING, text: greeting } : GREETING;
+  const [msgs, setMsgs] = useState([FIRST]);
   const [input, setInput] = useState("");
   const [typing, setTyping] = useState(false);
   const [nudge, setNudge] = useState(false);
   const end = useRef(null);
 
+  useEffect(() => { const f = () => { setOpen(true); setNudge(false); }; window.addEventListener("flo:open", f); return () => window.removeEventListener("flo:open", f); }, []);
   useEffect(() => { const t = setTimeout(() => setNudge(true), 4000); return () => clearTimeout(t); }, []);
   useEffect(() => { end.current?.scrollIntoView({ behavior: "smooth", block: "end" }); }, [msgs, typing, open]);
 
@@ -57,7 +59,7 @@ const ChatBot = () => {
         {open && (
           <motion.div initial={{ opacity: 0, y: 24, scale: 0.94 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 24, scale: 0.94 }}
             transition={{ type: "spring", stiffness: 300, damping: 26 }} style={{ transformOrigin: "bottom right" }}
-            className="absolute bottom-[76px] right-0 w-[min(400px,calc(100vw-2rem))] h-[min(620px,calc(100vh-8rem))] flex flex-col overflow-hidden rounded-[28px] bg-white/80 backdrop-blur-2xl border border-white shadow-[0_40px_90px_-24px_rgba(22,19,46,.55)]">
+            className="absolute bottom-[76px] right-0 w-[min(400px,calc(100vw-2rem))] h-[min(620px,calc(100vh-8rem))] flex flex-col overflow-hidden rounded-[28px] bg-white border border-[#ececf3] shadow-[0_40px_90px_-24px_rgba(22,19,46,.55)]">
             <div className="relative flex items-center gap-3 px-5 py-4 bg-gradient-to-r from-ink to-[#2b2850] text-white">
               <span className="absolute -top-10 -right-6 w-32 h-32 rounded-full bg-coral/40 blur-2xl" />
               <span className="relative grid place-items-center w-11 h-11 rounded-2xl bg-white p-1.5"><RobotFace className="w-full h-full" /></span>
@@ -65,7 +67,7 @@ const ChatBot = () => {
                 <p className="font-extrabold leading-tight">Flo · InsightFlow assistant</p>
                 <p className="flex items-center gap-1.5 text-[12px] text-white/70"><span className="w-1.5 h-1.5 rounded-full bg-[#4ade80] animate-pulse" />Online</p>
               </div>
-              <button onClick={() => setMsgs([GREETING])} aria-label="Restart" className="relative ml-auto p-2 rounded-full hover:bg-white/10"><RotateCcw className="w-4 h-4" /></button>
+              <button onClick={() => setMsgs([FIRST])} aria-label="Restart" className="relative ml-auto p-2 rounded-full hover:bg-white/10"><RotateCcw className="w-4 h-4" /></button>
               <button onClick={() => setOpen(false)} aria-label="Close chat" className="relative p-2 rounded-full hover:bg-white/10"><X className="w-4 h-4" /></button>
             </div>
 
@@ -98,13 +100,13 @@ const ChatBot = () => {
               )}
               {msgs.length === 1 && !typing && (
                 <div className="flex flex-wrap gap-2 pt-1">
-                  {CHIPS.map((c) => <button key={c} onClick={() => send(c)} className="rounded-full border border-line bg-white px-3.5 py-2 text-[12.5px] font-semibold text-ink-2 hover:border-coral hover:text-coral transition">{c}</button>)}
+                  {chips.map((c) => <button key={c} onClick={() => send(c)} className="rounded-full border border-line bg-white px-3.5 py-2 text-[12.5px] font-semibold text-ink-2 hover:border-coral hover:text-coral transition">{c}</button>)}
                 </div>
               )}
               <div ref={end} />
             </div>
 
-            <form onSubmit={(e) => { e.preventDefault(); send(); }} className="p-3 border-t border-line bg-white/70">
+            <form onSubmit={(e) => { e.preventDefault(); send(); }} className="p-3 border-t border-line bg-white">
               <div className="flex items-center gap-2 rounded-full bg-white border border-line pl-4 pr-1.5 py-1.5 focus-within:border-coral/60 focus-within:ring-4 focus-within:ring-coral/15 transition">
                 <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Ask about InsightFlow…" aria-label="Message" className="flex-1 min-w-0 bg-transparent text-[14px] text-ink placeholder:text-slate-400 outline-none" />
                 <button type="submit" disabled={!input.trim() || typing} aria-label="Send" className="grid place-items-center w-10 h-10 rounded-full bg-ink text-white disabled:opacity-40 hover:bg-coral transition"><Send className="w-4 h-4" /></button>
@@ -117,14 +119,14 @@ const ChatBot = () => {
       <AnimatePresence>
         {nudge && !open && (
           <motion.div initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} onClick={() => setOpen(true)}
-            className="hidden sm:block absolute bottom-3 right-[76px] cursor-pointer whitespace-nowrap rounded-2xl rounded-br-sm bg-white/90 backdrop-blur-xl border border-white px-4 py-2.5 text-[13px] font-semibold text-ink-2 shadow-[0_18px_44px_-16px_rgba(22,19,46,.45)]">
+            className="hidden sm:block absolute bottom-3 right-[76px] cursor-pointer whitespace-nowrap rounded-2xl rounded-br-sm bg-white border border-[#ececf3] px-4 py-2.5 text-[13px] font-semibold text-ink-2 shadow-[0_18px_44px_-16px_rgba(22,19,46,.45)]">
             Ask me anything about InsightFlow
           </motion.div>
         )}
       </AnimatePresence>
 
       <motion.button onClick={() => { setOpen((o) => !o); setNudge(false); }} whileHover={{ scale: 1.08, rotate: open ? 0 : -4 }} whileTap={{ scale: 0.94 }} aria-label={open ? "Close chat" : "Open chat"}
-        className={`relative w-16 h-16 rounded-full bg-white/85 backdrop-blur-xl border border-white shadow-[0_18px_44px_-12px_rgba(22,19,46,.5)] p-2.5 ${open ? "" : "if-float"}`}>
+        className={`relative w-16 h-16 rounded-full bg-white border border-[#ececf3] shadow-[0_18px_44px_-12px_rgba(22,19,46,.5)] p-2.5 ${open ? "" : "if-float"}`}>
         {!open && <span className="absolute inset-0 rounded-full border-2 border-coral/40 animate-ping" />}
         {open ? <X className="w-full h-full p-3 text-ink" /> : <RobotFace className="w-full h-full" />}
         {!open && nudge && <span className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-coral border-2 border-white" />}

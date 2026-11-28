@@ -1,0 +1,30 @@
+.org-console {
+  font-family: var(--font-sans);
+  background-image: radial-gradient(ellipse at top right, #dfebff, transparent 38rem);
+}
+
+.org-console :where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid #5278ea;
+  outline-offset: 3px;
+}
+
+.org-console ::selection {
+  background: #cfe0ff;
+  color: #10203c;
+}
+
+.org-overview-hero {
+  background-color: #10203c;
+  background-image: radial-gradient(ellipse at 95% 0%, #3159d8 0%, transparent 65%),
+    radial-gradient(ellipse at 80% 115%, #087f70 0%, transparent 55%);
+}
+
+.org-console .org-hero-refresh:hover {
+  border-color: #b9ccff;
+  background: #ebf1ff;
+  color: #2446b8;
+}
+
+.org-console :where(input, select, textarea)::placeholder {
+  color: #697b95;
+}

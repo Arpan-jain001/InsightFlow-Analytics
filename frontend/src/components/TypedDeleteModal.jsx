@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { AlertTriangle, Trash2 } from "lucide-react";
 
@@ -13,6 +13,7 @@ const TypedDeleteModal = ({
   onConfirm,
 }) => {
   const [value, setValue] = useState("");
+  const confirmationId = useId();
   const normalizedWord = useMemo(() => confirmationWord.trim().toLowerCase(), [confirmationWord]);
   const isValid = value.trim().toLowerCase() === normalizedWord;
 
@@ -65,18 +66,23 @@ const TypedDeleteModal = ({
 
           <div className="mb-5">
             <label
+              htmlFor={confirmationId}
               className="block text-[10px] text-[#7c7aa3] uppercase tracking-widest mb-2"
               style={{ fontFamily: "var(--font-mono)" }}
             >
               Type <span className="text-[#f67963]">{confirmationWord}</span> to confirm
             </label>
             <input
+              id={confirmationId}
+              type="text"
               autoFocus
+              autoComplete="off"
+              spellCheck={false}
               value={value}
               onChange={(e) => setValue(e.target.value)}
               placeholder={confirmationWord}
-              className="w-full bg-[#14112e] border border-[#2b2850] rounded-xl px-4 py-3 text-[#f4f3ff] placeholder:text-[#3d3970] focus:outline-none focus:border-[#f6796344] text-sm"
-              style={{ fontFamily: "var(--font-mono)" }}
+              className="w-full bg-[#14112e] border border-[#2b2850] rounded-xl px-4 py-3 placeholder:text-[#8d89b1] focus:outline-none focus:border-[#f6796344] text-sm"
+              style={{ fontFamily: "var(--font-mono)", color: "#f4f3ff" }}
             />
           </div>
 

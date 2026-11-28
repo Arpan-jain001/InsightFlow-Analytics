@@ -14,7 +14,7 @@ export const protect = async (req, res, next) => {
       return res.status(401).json({ success: false, message: "Not authorized" });
     }
 
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const decoded = jwt.verify(token, process.env.JWT_SECRET, { algorithms: ["HS256"] });
     const user = await User.findById(decoded.id).select("-password -refreshToken");
 
     if (!user) {
@@ -23,6 +23,11 @@ export const protect = async (req, res, next) => {
 
     if (user.status !== "ACTIVE") {
       return res.status(403).json({ success: false, message: "Account not active" });
+    }
+
+    // Registration hands out tokens before the email is confirmed, so enforce it here as well.
+    if (!user.emailVerified && user.role !== "SUPER_ADMIN") {
+      return res.status(403).json({ success: false, message: "Please verify your email first" });
     }
 
     req.user = user;

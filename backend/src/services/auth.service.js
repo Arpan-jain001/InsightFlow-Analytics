@@ -30,19 +30,41 @@ const generateRefreshToken = (id) =>
    REGISTER
 ═══════════════════════════════════════════ */
 
+/* SECURITY: the client may only ever choose between these two account types.
+   SUPER_ADMIN can never be created through public registration. */
+const SIGNUP_ROLES = ["USER", "ORGANIZER"];
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const DUMMY_HASH = bcrypt.hashSync("insightflow-dummy-password", 12); // equalises timing for unknown emails
+
 export const registerUser = async ({ name, email, password, role, companyName }) => {
+  if ([name, email, password].some((v) => typeof v !== "string")) {
+    throw { statusCode: 400, message: "Name, email and password are required" };
+  }
+  name = name.trim();
+  email = email.trim().toLowerCase();
+  if (!name || name.length > 80) throw { statusCode: 400, message: "Please enter a valid name" };
+  if (!EMAIL_RE.test(email) || email.length > 254) throw { statusCode: 400, message: "Please enter a valid email" };
+  if (password.length < 8 || password.length > 128) {
+    throw { statusCode: 400, message: "Password must be 8 to 128 characters" };
+  }
+  const finalRole = SIGNUP_ROLES.includes(role) ? role : "USER";
+  const company = typeof companyName === "string" ? companyName.trim().slice(0, 120) : "";
+  if (finalRole === "ORGANIZER" && !company) {
+    throw { statusCode: 400, message: "Company name is required for organization accounts" };
+  }
+
   const exists = await User.findOne({ email });
   if (exists) throw { statusCode: 409, message: "Email already exists" };
 
   const token = crypto.randomBytes(32).toString("hex");
-  const otp = Math.floor(100000 + Math.random() * 900000).toString();
+  const otp = crypto.randomInt(100000, 1000000).toString(); // CSPRNG, not Math.random
 
   const user = await User.create({
     name,
     email,
     password,
-    role: role || "USER",
-    companyName: companyName || null,           // ✅ companyName support added
+    role: finalRole,
+    companyName: company || null,
     emailVerificationToken: token,
     emailVerificationOTP: await bcrypt.hash(otp, 10),
     emailVerificationExpire: Date.now() + 10 * 60 * 1000, // 10 min
@@ -64,20 +86,23 @@ export const registerUser = async ({ name, email, password, role, companyName })
    LOGIN
 ═══════════════════════════════════════════ */
 
-export const loginUser = async ({ email, password, role, ip, userAgent }) => {
-  // ✅ FIX: .select("+refreshToken") — refreshToken has select:false in schema
-  const user = await User.findOne({ email }).select("+refreshToken");
-
-  if (!user) throw { statusCode: 401, message: "Invalid credentials" };
-
-  // Role check first
-  if (!role || user.role !== role) {
-    throw { statusCode: 403, message: "Your role is not correct for this account" };
+export const loginUser = async ({ email, password, ip, userAgent }) => {
+  // The client NEVER tells us which role it wants. The role comes from the database only.
+  if (typeof email !== "string" || typeof password !== "string" || !email || !password) {
+    throw { statusCode: 400, message: "Email and password are required" };
   }
 
-  // Password check
+  const user = await User.findOne({ email: email.trim().toLowerCase() }).select("+refreshToken");
+
+  // Same response and similar timing for "no such user", "Google-only account" and "wrong password"
+  if (!user || !user.password) {
+    await bcrypt.compare(password, DUMMY_HASH);
+    throw { statusCode: 401, message: "Invalid email or password" };
+  }
+
+  // Password check FIRST (previously the role was checked first, which leaked which accounts exist)
   const isMatch = await user.matchPassword(password);
-  if (!isMatch) throw { statusCode: 401, message: "Invalid credentials" };
+  if (!isMatch) throw { statusCode: 401, message: "Invalid email or password" };
   const parser = new UAParser(userAgent);
 
 const deviceInfo = `${
@@ -162,7 +187,29 @@ return { user, accessToken, refreshToken };
 
 export const googleLogin = async ({ googleId, email, name, avatar, emailVerified }) => {
   // Find by googleId OR email (handles existing users who signup via Google)
+  if (!email || emailVerified === false) {
+    throw { statusCode: 403, message: "Your Google email is not verified" };
+  }
+  email = String(email).trim().toLowerCase();
+
   let user = await User.findOne({ $or: [{ googleId }, { email }] }).select("+refreshToken");
+
+  if (user) {
+    // Privileged accounts must use password login (with login alerts)
+    if (user.role === "SUPER_ADMIN") {
+      throw { statusCode: 403, message: "Please sign in with your email and password" };
+    }
+    // Organizer approval must not be bypassable through Google
+    if (user.role === "ORGANIZER" && user.verificationStatus !== "VERIFIED") {
+      throw { statusCode: 403, message: "Organizer account not approved yet. Please wait for admin review." };
+    }
+    // Pre-account-takeover protection: an unverified password account that gets claimed by the real
+    // owner through Google must lose its old password (an attacker may have set it).
+    if (user.password && !user.emailVerified) {
+      user.password = undefined;
+      user.refreshToken = "";
+    }
+  }
 
   if (!user) {
     // New Google user — auto-verified, no password needed

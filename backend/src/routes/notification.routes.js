@@ -1,6 +1,7 @@
 import express from "express";
 import Notification from "../models/Notification.js";
 import { protect } from "../middleware/auth.middleware.js";
+import { clearInbox, getMyNotifications, markInboxRead } from "../services/notification.service.js";
 
 const router = express.Router();
 
@@ -12,28 +13,24 @@ const router = express.Router();
  */
 router.get("/", protect, async (req, res, next) => {
   try {
-    const uid = req.user._id;
     const { workspaceId } = req.query;
-
     const limit = Math.min(parseInt(req.query.limit || "50", 10), 200);
-
-    const orConditions = [
-      { type: "GLOBAL" },
-      { type: "USER", targetUser: uid },
-    ];
-
-    if (workspaceId) {
-      orConditions.push({ type: "WORKSPACE", targetWorkspace: workspaceId });
-    }
-
-    const list = await Notification.find({ $or: orConditions })
-      .sort({ createdAt: -1 })
-      .limit(limit);
+    const list = await getMyNotifications({ userId: req.user._id, workspaceId, limit });
 
     res.json({ success: true, data: list });
   } catch (e) {
     next(e);
   }
+});
+
+router.patch("/read-all", protect, async (req, res) => {
+  await markInboxRead(req.user._id);
+  res.json({ success: true, message: "Inbox marked as read" });
+});
+
+router.delete("/", protect, async (req, res) => {
+  await clearInbox(req.user._id);
+  res.json({ success: true, message: "Inbox cleared" });
 });
 
 /**

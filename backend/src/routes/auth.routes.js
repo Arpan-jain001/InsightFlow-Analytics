@@ -64,7 +64,7 @@ router.post("/register", authLimiter, async (req, res) => {
 /* ================= LOGIN ================= */
 router.post("/login", authLimiter, async (req, res) => {
   try {
-    const { email, password, role } = req.body;
+    const { email, password } = req.body || {};
 
     const ip =
   req.headers["x-forwarded-for"]?.split(",")[0] ||
@@ -76,7 +76,6 @@ const userAgent = req.headers["user-agent"];
 const { user, accessToken, refreshToken } = await loginUser({
   email,
   password,
-  role,
   ip,
   userAgent,
 });

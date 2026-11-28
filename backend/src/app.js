@@ -39,19 +39,32 @@ app.use(
 );
 
 app.use(morgan("combined"));
+
+/* CORS
+   - /api/ingest must stay open: it is called from your customers' websites (protected by API key + allowed domains).
+   - Everything else (login, dashboards, admin) only answers your own frontend(s).
+   Set CORS_ORIGINS="https://app.example.com,https://www.example.com" (falls back to FRONTEND_URL / CLIENT_URL). */
+const allowedOrigins = (process.env.CORS_ORIGINS || [process.env.FRONTEND_URL, process.env.CLIENT_URL].filter(Boolean).join(","))
+  .split(",").map((o) => o.trim().replace(/\/$/, "")).filter(Boolean);
+if (!allowedOrigins.length) console.warn("[security] CORS_ORIGINS / FRONTEND_URL not set: allowing all origins (dev only)");
+
+const appCors = cors({
+  origin: (origin, cb) => {
+    if (!origin || !allowedOrigins.length) return cb(null, true);
+    return cb(null, allowedOrigins.includes(origin.replace(/\/$/, "")));
+  },
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization", "x-api-key"],
+  credentials: true,
+});
+const ingestCors = cors({ origin: true, methods: ["POST", "OPTIONS"], allowedHeaders: ["Content-Type", "x-api-key"], credentials: false });
+
+app.use("/api/ingest", ingestCors);
+app.use((req, res, next) => (req.path.startsWith("/api/ingest") ? next() : appCors(req, res, next)));
 app.use(rateLimiter);
 app.use(express.json({ limit: "10kb" }));
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
-
-app.use(
-  cors({
-    origin: true,
-    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization", "x-api-key"],
-    credentials: true,
-  })
-);
 
 app.get("/", (req, res) => {
   res.send("InsightFlow API Running");

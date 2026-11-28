@@ -8,7 +8,7 @@ import Navbar from "../components/Navbar";
 import { CountUp } from "../components/ui/motion";
 import { ROLES, INVITE_FLOW, WORKSPACE_ROLES } from "../data/knowledge";
 import CodeBlock, { buildPrompt } from "../components/ui/CodeBlock";
-import { SDK_PLATFORMS, getSdkGuide } from "../lib/sdkGuides";
+import { SDK_PLATFORMS, getSdkGuide, getSdkAiPrompt } from "../lib/sdkGuides";
 
 const CORAL = "#f67963", INDIGO = "#3b2fa8", MINT = "#2bb89a", AMBER = "#f5a25d", INK = "#16132e";
 
@@ -191,7 +191,7 @@ const Sdk = () => {
       <div className="mb-3 inline-flex rounded-full bg-slate-100 p-1">
         {[["script", "Script"], ["prompt", "AI prompt"]].map(([id, t]) => <button key={id} onClick={() => setTab(id)} className={`rounded-full px-4 py-1.5 text-[12.5px] font-bold ${tab === id ? "bg-white text-ink shadow" : "text-muted"}`}>{t}</button>)}
       </div>
-      <CodeBlock maxH="max-h-[300px]" label={`${label} · ${tab === "script" ? "snippet" : "prompt for your AI assistant"}`} code={tab === "script" ? code : buildPrompt(label, code)} />
+      <CodeBlock maxH="max-h-[300px]" label={`${label} · ${tab === "script" ? "snippet" : "prompt for your AI assistant"}`} code={tab === "script" ? code : (() => { try { return getSdkAiPrompt({ platform, apiKey: "YOUR_API_KEY", projectId: "YOUR_PROJECT_ID", endpoint: "https://your-backend.onrender.com" }); } catch { return buildPrompt(label, code); } })()} />
       <p className="mt-3 flex items-center gap-2 text-[12.5px] text-muted"><Key className="h-4 w-4 text-coral" />Your real key appears once after you create a project, and is stored only as a hash.</p>
     </div>
   );

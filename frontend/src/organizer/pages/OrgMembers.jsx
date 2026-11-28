@@ -4,6 +4,7 @@ import { Users, UserPlus, RefreshCw, X, Building2, Mail, Trash2 } from "lucide-r
 import OrgLayout from "../components/OrgLayout";
 import { useOrgApi } from "../hooks/useOrgApi";
 import TypedDeleteModal from "../../components/TypedDeleteModal";
+import { OrbitSpinner } from "../../components/ui/InsightLoader";
 
 const AddMemberModal = ({ workspaces, onClose, onAdd }) => {
   const [form, setForm] = useState({ workspaceId: workspaces[0]?._id || "", email: "", role: "MEMBER" });
@@ -29,43 +30,43 @@ const AddMemberModal = ({ workspaces, onClose, onAdd }) => {
 
   return (
     <motion.div className="fixed inset-0 z-[9999] flex items-center justify-center px-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-      <div className="absolute inset-0 bg-black/75 backdrop-blur-sm" onClick={onClose} />
+      <div className="absolute inset-0 bg-[#16132e]/45" onClick={onClose} />
       <motion.div
         className="relative w-full max-w-md rounded-2xl overflow-hidden"
         initial={{ scale: 0.9, y: 20 }}
         animate={{ scale: 1, y: 0 }}
-        style={{ background: "linear-gradient(135deg,#0d1117,#161b22)", border: "1px solid #a855f722", boxShadow: "0 0 60px #a855f708, 0 20px 60px #00000099" }}
+        style={{ background: "linear-gradient(135deg,#f7f6fb,#ffffff)", border: "1px solid #7b72d422", boxShadow: "0 0 60px #7b72d408, 0 20px 60px #16132e2b" }}
       >
-        <div className="h-[2px] bg-gradient-to-r from-[#a855f7] via-[#10d990] to-transparent" />
+        <div className="h-[2px] bg-gradient-to-r from-[#7b72d4] via-[#f67963] to-transparent" />
         <div className="p-6">
           <div className="flex items-center justify-between mb-5">
-            <h3 className="text-base font-black text-[#e8f4ff] uppercase" style={{ fontFamily: "var(--font-display)" }}>
+            <h3 className="text-base font-extrabold text-[#16132e]" style={{ fontFamily: "var(--font-display)" }}>
               Invite Member
             </h3>
-            <button onClick={onClose} className="w-8 h-8 rounded-xl border border-[#1a2a4a] flex items-center justify-center text-[#3d6080] hover:text-[#8ab4d4]">
+            <button onClick={onClose} className="w-8 h-8 rounded-xl border border-[#ececf3] flex items-center justify-center text-[#64647d] hover:text-[#4b4b66]">
               <X className="w-4 h-4" />
             </button>
           </div>
 
           {err && (
-            <div className="mb-4 px-3 py-2.5 rounded-xl border border-[#f43f8e30] bg-[#f43f8e08] text-[11px] text-[#f43f8e]" style={{ fontFamily: "var(--font-mono)" }}>
+            <div className="mb-4 px-3 py-2.5 rounded-xl border border-[#e5484d30] bg-[#e5484d08] text-[12px] text-[#e5484d]" style={{ fontFamily: "var(--font-sans)" }}>
               {err}
             </div>
           )}
 
           <div className="space-y-4">
             <div>
-              <label className="block text-[10px] text-[#3d6080] uppercase tracking-widest mb-2" style={{ fontFamily: "var(--font-mono)" }}>
+              <label className="block text-[12.5px] text-[#64647d] mb-2" style={{ fontFamily: "var(--font-sans)" }}>
                 Workspace
               </label>
               <select
-                className="w-full bg-[#04080f] border border-[#1a2a4a] rounded-xl px-4 py-3 text-[#e8f4ff] focus:outline-none focus:border-[#a855f744] text-sm"
-                style={{ fontFamily: "var(--font-mono)" }}
+                className="w-full bg-[#f7f6fb] border border-[#ececf3] rounded-xl px-4 py-3 text-[#16132e] focus:outline-none focus:border-[#7b72d444] text-sm"
+                style={{ fontFamily: "var(--font-sans)" }}
                 value={form.workspaceId}
                 onChange={(e) => setForm((current) => ({ ...current, workspaceId: e.target.value }))}
               >
                 {workspaces.map((workspace) => (
-                  <option key={workspace._id} value={workspace._id} style={{ background: "#0d1117" }}>
+                  <option key={workspace._id} value={workspace._id} style={{ background: "#f7f6fb" }}>
                     {workspace.name}
                   </option>
                 ))}
@@ -73,12 +74,12 @@ const AddMemberModal = ({ workspaces, onClose, onAdd }) => {
             </div>
 
             <div>
-              <label className="block text-[10px] text-[#3d6080] uppercase tracking-widest mb-2" style={{ fontFamily: "var(--font-mono)" }}>
+              <label className="block text-[12.5px] text-[#64647d] mb-2" style={{ fontFamily: "var(--font-sans)" }}>
                 Member Email
               </label>
               <input
-                className="w-full bg-[#04080f] border border-[#1a2a4a] rounded-xl px-4 py-3 text-[#e8f4ff] placeholder:text-[#1a3a6b] focus:outline-none focus:border-[#a855f744] text-sm"
-                style={{ fontFamily: "var(--font-mono)" }}
+                className="w-full bg-[#f7f6fb] border border-[#ececf3] rounded-xl px-4 py-3 text-[#16132e] placeholder:text-[#8d8da6] focus:outline-none focus:border-[#7b72d444] text-sm"
+                style={{ fontFamily: "var(--font-sans)" }}
                 placeholder="member@example.com"
                 value={form.email}
                 onChange={(e) => {
@@ -89,7 +90,7 @@ const AddMemberModal = ({ workspaces, onClose, onAdd }) => {
             </div>
 
             <div>
-              <label className="block text-[10px] text-[#3d6080] uppercase tracking-widest mb-2" style={{ fontFamily: "var(--font-mono)" }}>
+              <label className="block text-[12.5px] text-[#64647d] mb-2" style={{ fontFamily: "var(--font-sans)" }}>
                 Role
               </label>
               <div className="flex gap-2">
@@ -97,12 +98,12 @@ const AddMemberModal = ({ workspaces, onClose, onAdd }) => {
                   <button
                     key={role}
                     onClick={() => setForm((current) => ({ ...current, role }))}
-                    className="flex-1 py-2.5 rounded-xl text-[10px] uppercase tracking-wider font-bold border transition-all"
+                    className="flex-1 py-2.5 rounded-xl text-[12.5px] font-bold border transition-all"
                     style={{
-                      borderColor: form.role === role ? "#a855f750" : "#1a2a4a",
-                      background: form.role === role ? "#a855f715" : "transparent",
-                      color: form.role === role ? "#a855f7" : "#3d6080",
-                      fontFamily: "var(--font-mono)",
+                      borderColor: form.role === role ? "#7b72d450" : "#ececf3",
+                      background: form.role === role ? "#7b72d415" : "transparent",
+                      color: form.role === role ? "#7b72d4" : "#64647d",
+                      fontFamily: "var(--font-sans)",
                     }}
                   >
                     {role}
@@ -112,20 +113,20 @@ const AddMemberModal = ({ workspaces, onClose, onAdd }) => {
             </div>
           </div>
 
-          <div className="mt-4 rounded-xl border border-[#10d99020] bg-[#10d99008] p-3">
-            <p className="text-[10px] text-[#10d990] uppercase tracking-widest mb-1" style={{ fontFamily: "var(--font-mono)" }}>
+          <div className="mt-4 rounded-xl border border-[#f6796320] bg-[#f6796308] p-3">
+            <p className="text-[12.5px] text-[#e5604a] mb-1" style={{ fontFamily: "var(--font-sans)" }}>
               Invite flow
             </p>
-            <p className="text-[11px] text-[#8ab4d4] leading-relaxed" style={{ fontFamily: "var(--font-mono)" }}>
+            <p className="text-[12px] text-[#4b4b66] leading-relaxed" style={{ fontFamily: "var(--font-sans)" }}>
               InsightFlow will send a collaboration email with an accept-invitation button. The member becomes active after accepting the invite.
             </p>
           </div>
 
           <div className="flex gap-3 mt-5">
-            <button onClick={onClose} className="flex-1 py-2.5 rounded-xl border border-[#1a2a4a] text-[#8ab4d4] text-xs uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
+            <button onClick={onClose} className="flex-1 py-2.5 rounded-xl border border-[#ececf3] text-[#4b4b66] text-xs" style={{ fontFamily: "var(--font-sans)" }}>
               Cancel
             </button>
-            <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} onClick={handleAdd} disabled={saving} className="flex-1 py-2.5 rounded-xl font-bold text-xs uppercase tracking-widest text-[#020408] disabled:opacity-50" style={{ background: "#a855f7", fontFamily: "var(--font-mono)" }}>
+            <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} onClick={handleAdd} disabled={saving} className="flex-1 py-2.5 rounded-xl font-bold text-xs text-white disabled:opacity-50" style={{ background: "#7b72d4", fontFamily: "var(--font-sans)" }}>
               {saving ? "Sending..." : "Send Invite"}
             </motion.button>
           </div>
@@ -200,22 +201,22 @@ const OrgMembers = () => {
     }
   };
 
-  const roleColors = { OWNER: "#f43f8e", ADMIN: "#a855f7", MEMBER: "#00e5ff", VIEWER: "#10d990" };
+  const roleColors = { OWNER: "#e5484d", ADMIN: "#7b72d4", MEMBER: "#3b2fa8", VIEWER: "#f67963" };
 
   return (
     <OrgLayout>
       <AnimatePresence>
         {toast && (
           <motion.div
-            className="fixed top-20 right-6 z-[10000] px-4 py-3 rounded-xl border text-xs font-bold uppercase tracking-widest"
+            className="fixed top-20 right-6 z-[10000] px-4 py-3 rounded-xl border text-xs font-bold"
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
             style={{
-              fontFamily: "var(--font-mono)",
-              background: toast.type === "success" ? "#10d99015" : "#f43f8e15",
-              borderColor: toast.type === "success" ? "#10d99030" : "#f43f8e30",
-              color: toast.type === "success" ? "#10d990" : "#f43f8e",
+              fontFamily: "var(--font-sans)",
+              background: toast.type === "success" ? "#f6796315" : "#e5484d15",
+              borderColor: toast.type === "success" ? "#f6796330" : "#e5484d30",
+              color: toast.type === "success" ? "#f67963" : "#e5484d",
             }}
           >
             {toast.msg}
@@ -225,24 +226,24 @@ const OrgMembers = () => {
 
       <div className="max-w-screen-xl mx-auto px-4 sm:px-6 py-8">
         <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-6">
-          <p className="text-[10px] text-[#10d990] uppercase tracking-[0.3em] mb-1" style={{ fontFamily: "var(--font-mono)" }}>
+          <p className="text-[12.5px] text-[#e5604a] mb-1" style={{ fontFamily: "var(--font-sans)" }}>
             Organizer / Members
           </p>
           <div className="flex items-center justify-between gap-4 flex-wrap">
             <div>
-              <h1 className="text-2xl font-black text-[#e8f4ff] uppercase" style={{ fontFamily: "var(--font-display)" }}>
+              <h1 className="text-2xl font-extrabold text-[#16132e]" style={{ fontFamily: "var(--font-display)" }}>
                 Team Members
               </h1>
-              <p className="text-[12px] text-[#3d6080] mt-1" style={{ fontFamily: "var(--font-mono)" }}>
+              <p className="text-[12px] text-[#64647d] mt-1" style={{ fontFamily: "var(--font-sans)" }}>
                 Invite teammates by email, track pending invites, and permanently remove access when needed.
               </p>
             </div>
             <div className="flex gap-2">
-              <motion.button whileTap={{ scale: 0.95 }} onClick={loadMembers} className="px-3 py-2 rounded-xl border border-[#1a2a4a] text-[#3d6080] hover:text-[#10d990] hover:border-[#10d99033] transition-all">
+              <motion.button whileTap={{ scale: 0.95 }} onClick={loadMembers} className="px-3 py-2 rounded-xl border border-[#ececf3] text-[#64647d] hover:text-[#e5604a] hover:border-[#f6796333] transition-all">
                 <RefreshCw className="w-4 h-4" />
               </motion.button>
               {workspaces.length > 0 && (
-                <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }} onClick={() => setShowAdd(true)} className="flex items-center gap-2 px-4 py-2 rounded-xl font-bold text-xs uppercase tracking-widest text-[#020408]" style={{ background: "#a855f7", fontFamily: "var(--font-mono)" }}>
+                <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }} onClick={() => setShowAdd(true)} className="flex items-center gap-2 px-4 py-2 rounded-xl font-bold text-xs text-white" style={{ background: "#7b72d4", fontFamily: "var(--font-sans)" }}>
                   <UserPlus className="w-3.5 h-3.5" /> Invite Member
                 </motion.button>
               )}
@@ -252,8 +253,8 @@ const OrgMembers = () => {
 
         {workspaces.length === 0 ? (
           <div className="text-center py-20">
-            <Building2 className="w-12 h-12 text-[#1a3a6b] mx-auto mb-4" />
-            <p className="text-sm text-[#3d6080]" style={{ fontFamily: "var(--font-mono)" }}>
+            <Building2 className="w-12 h-12 text-[#8d8da6] mx-auto mb-4" />
+            <p className="text-sm text-[#64647d]" style={{ fontFamily: "var(--font-sans)" }}>
               Create a workspace first to manage members
             </p>
           </div>
@@ -264,12 +265,12 @@ const OrgMembers = () => {
                 <button
                   key={workspace._id}
                   onClick={() => setSelectedWs(workspace)}
-                  className="px-4 py-2 rounded-xl text-[11px] uppercase tracking-wider font-bold border transition-all"
+                  className="px-4 py-2 rounded-xl text-[12px] font-bold border transition-all"
                   style={{
-                    borderColor: selectedWs?._id === workspace._id ? "#10d99050" : "#1a2a4a",
-                    background: selectedWs?._id === workspace._id ? "#10d99015" : "transparent",
-                    color: selectedWs?._id === workspace._id ? "#10d990" : "#3d6080",
-                    fontFamily: "var(--font-mono)",
+                    borderColor: selectedWs?._id === workspace._id ? "#f6796350" : "#ececf3",
+                    background: selectedWs?._id === workspace._id ? "#f6796315" : "transparent",
+                    color: selectedWs?._id === workspace._id ? "#f67963" : "#64647d",
+                    fontFamily: "var(--font-sans)",
                   }}
                 >
                   {workspace.name}
@@ -277,8 +278,8 @@ const OrgMembers = () => {
               ))}
             </div>
 
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="rounded-2xl border border-[#1a2a4a] bg-[#060d18] overflow-hidden" style={{ boxShadow: "0 4px 24px #00000055" }}>
-              <div className="grid grid-cols-[1.8fr_2fr_1fr_1fr_1fr] gap-4 px-5 py-3 border-b border-[#1a2a4a] text-[10px] text-[#3d6080] uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="rounded-2xl border border-[#ececf3] bg-[#ffffff] overflow-hidden" style={{ boxShadow: "0 4px 24px #16132e18" }}>
+              <div className="grid grid-cols-[1.8fr_2fr_1fr_1fr_1fr] gap-4 px-5 py-3 border-b border-[#ececf3] text-[12.5px] text-[#64647d]" style={{ fontFamily: "var(--font-sans)" }}>
                 <span>Member</span>
                 <span>Email</span>
                 <span>Role</span>
@@ -288,19 +289,19 @@ const OrgMembers = () => {
 
               {loading && members.length === 0 ? (
                 <div className="flex justify-center py-16">
-                  <motion.div className="w-8 h-8 rounded-full border-2 border-[#a855f733] border-t-[#a855f7]" animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 0.9, ease: "linear" }} />
+                  <OrbitSpinner size={44} />
                 </div>
               ) : members.length === 0 ? (
                 <div className="text-center py-16">
-                  <Users className="w-8 h-8 text-[#1a3a6b] mx-auto mb-3" />
-                  <p className="text-[11px] text-[#3d6080] uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
+                  <Users className="w-8 h-8 text-[#8d8da6] mx-auto mb-3" />
+                  <p className="text-[12px] text-[#64647d]" style={{ fontFamily: "var(--font-sans)" }}>
                     No members or pending invites in this workspace
                   </p>
                 </div>
               ) : (
                 members.map((member, index) => {
-                  const roleColor = roleColors[member.role] || "#8ab4d4";
-                  const statusColor = member.status === "ACTIVE" ? "#10d990" : "#f59e0b";
+                  const roleColor = roleColors[member.role] || "#4b4b66";
+                  const statusColor = member.status === "ACTIVE" ? "#f67963" : "#e8912d";
                   const displayName = member.userId?.name || member.userId?.email || "Pending Member";
                   const displayEmail = member.userId?.email || "Unavailable";
 
@@ -310,16 +311,16 @@ const OrgMembers = () => {
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       transition={{ delay: index * 0.04 }}
-                      className="grid grid-cols-[1.8fr_2fr_1fr_1fr_1fr] gap-4 items-center px-5 py-3.5 border-b border-[#1a2a4a]/50 last:border-0 hover:bg-[#ffffff04] transition-colors"
+                      className="grid grid-cols-[1.8fr_2fr_1fr_1fr_1fr] gap-4 items-center px-5 py-3.5 border-b border-[#ececf3]/50 last:border-0 hover:bg-[#16132e04] transition-colors"
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#a855f7] to-[#7c3aed] flex items-center justify-center text-[11px] font-black text-white flex-shrink-0" style={{ fontFamily: "var(--font-display)" }}>
+                        <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#7b72d4] to-[#5a4fc4] flex items-center justify-center text-[12px] font-extrabold text-white flex-shrink-0" style={{ fontFamily: "var(--font-display)" }}>
                           {displayName.charAt(0)}
                         </div>
                         <div className="min-w-0">
-                          <span className="block text-xs font-bold text-[#e8f4ff] truncate">{displayName}</span>
+                          <span className="block text-xs font-bold text-[#16132e] truncate">{displayName}</span>
                           {member.invitedBy?.name && member.status === "PENDING" && (
-                            <span className="block text-[10px] text-[#3d6080] truncate" style={{ fontFamily: "var(--font-mono)" }}>
+                            <span className="block text-[12.5px] text-[#64647d] truncate" style={{ fontFamily: "var(--font-sans)" }}>
                               Invited by {member.invitedBy.name}
                             </span>
                           )}
@@ -327,23 +328,23 @@ const OrgMembers = () => {
                       </div>
 
                       <div className="min-w-0">
-                        <span className="text-[11px] text-[#3d6080] truncate flex items-center gap-2" style={{ fontFamily: "var(--font-mono)" }}>
-                          <Mail className="w-3 h-3 text-[#1a3a6b]" />
+                        <span className="text-[12px] text-[#64647d] truncate flex items-center gap-2" style={{ fontFamily: "var(--font-sans)" }}>
+                          <Mail className="w-3 h-3 text-[#8d8da6]" />
                           {displayEmail}
                         </span>
                       </div>
 
-                      <span className="text-[9px] px-2 py-0.5 rounded-full border uppercase tracking-wider font-bold w-fit" style={{ color: roleColor, borderColor: `${roleColor}30`, background: `${roleColor}10`, fontFamily: "var(--font-mono)" }}>
+                      <span className="text-[12px] px-2 py-0.5 rounded-full border font-bold w-fit" style={{ color: roleColor, borderColor: `${roleColor}30`, background: `${roleColor}10`, fontFamily: "var(--font-sans)" }}>
                         {member.role}
                       </span>
 
-                      <span className="text-[9px] px-2 py-0.5 rounded-full border uppercase tracking-wider font-bold w-fit" style={{ color: statusColor, borderColor: `${statusColor}30`, background: `${statusColor}10`, fontFamily: "var(--font-mono)" }}>
+                      <span className="text-[12px] px-2 py-0.5 rounded-full border font-bold w-fit" style={{ color: statusColor, borderColor: `${statusColor}30`, background: `${statusColor}10`, fontFamily: "var(--font-sans)" }}>
                         {member.status}
                       </span>
 
                       <div>
                         {member.role === "OWNER" ? (
-                          <span className="text-[10px] text-[#1a3a6b]" style={{ fontFamily: "var(--font-mono)" }}>
+                          <span className="text-[12.5px] text-[#8d8da6]" style={{ fontFamily: "var(--font-sans)" }}>
                             Protected
                           </span>
                         ) : (
@@ -355,8 +356,8 @@ const OrgMembers = () => {
                                 name: member.userId?.name || member.userId?.email || "member",
                               })
                             }
-                            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#f43f8e20] bg-[#f43f8e08] text-[#f43f8e] hover:bg-[#f43f8e12] transition-colors text-[10px] uppercase tracking-widest"
-                            style={{ fontFamily: "var(--font-mono)" }}
+                            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#e5484d20] bg-[#e5484d08] text-[#e5484d] hover:bg-[#e5484d12] transition-colors text-[12.5px]"
+                            style={{ fontFamily: "var(--font-sans)" }}
                           >
                             <Trash2 className="w-3 h-3" />
                             Remove

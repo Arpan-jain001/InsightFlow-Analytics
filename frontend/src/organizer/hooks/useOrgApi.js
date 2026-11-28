@@ -3,21 +3,21 @@ import axios from "axios";
 
 const BASE = import.meta.env.VITE_BACKEND_API_URL;
 
-const headers = () => ({
+const headers = (data) => ({
   Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
-  "Content-Type": "application/json",
+  ...(data == null ? {} : { "Content-Type": "application/json" }),
 });
 
 export const useOrgApi = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  const req = useCallback(async (method, url, data = null) => {
+  const req = useCallback(async (method, url, data) => {
     setLoading(true);
     setError(null);
 
     try {
-      const res = await axios({ method, url: `${BASE}${url}`, data, headers: headers() });
+      const res = await axios({ method, url: `${BASE}${url}`, data, headers: headers(data) });
       return res.data;
     } catch (e) {
       const message = e.response?.data?.message || "Request failed";
@@ -89,6 +89,8 @@ export const useOrgApi = () => {
     };
 
     const markRead = (id) => req("PATCH", `/api/notifications/${id}/read`);
+    const markAllRead = () => req("PATCH", "/api/notifications/read-all");
+    const clearNotifications = () => req("DELETE", "/api/notifications");
 
     return {
       getProfile,
@@ -121,6 +123,8 @@ export const useOrgApi = () => {
       getFunnel,
       getNotifications,
       markRead,
+      markAllRead,
+      clearNotifications,
     };
   }, [req]);
 

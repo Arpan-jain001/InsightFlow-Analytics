@@ -29,6 +29,24 @@ function derivePagePath(properties = {}) {
   }
 }
 
+const clean = (v, max = 120) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+/* Drop keys MongoDB treats specially ($op, dotted paths) from client-supplied properties. */
+function sanitizeProps(obj) {
+  const out = {};
+  for (const [k, v] of Object.entries(obj || {})) {
+    if (k.startsWith("$") || k.includes(".") || k === "__proto__") continue;
+    out[k] = v;
+  }
+  return out;
+}
+/* Accept client timestamps only if plausible (prevents poisoned analytics and invalid dates). */
+function safeTimestamp(ts) {
+  if (!ts) return new Date();
+  const d = new Date(ts), now = Date.now();
+  if (Number.isNaN(d.getTime()) || d.getTime() > now + 5 * 60 * 1000 || d.getTime() < now - 7 * 24 * 3600 * 1000) return new Date();
+  return d;
+}
+
 function checkRateLimit(apiKey) {
   const now = Date.now();
   const staleBefore = now - RATE_WINDOW_MS * 2;
@@ -55,7 +73,7 @@ router.post("/event", async (req, res) => {
   try {
     const apiKey = req.headers["x-api-key"];
 
-    if (!apiKey) {
+    if (!apiKey || typeof apiKey !== "string" || apiKey.length > 200) {
       return res.status(401).json({ success: false, message: "Missing API key" });
     }
 
@@ -70,7 +88,9 @@ router.post("/event", async (req, res) => {
       return res.status(401).json({ success: false, message: "Invalid API key" });
     }
 
-    const { eventName, anonymousId, userId, properties, ts, sessionId } = req.body;
+    const body = req.body || {};
+    const { eventName, properties, ts } = body;
+    const anonymousId = clean(body.anonymousId), userId = clean(body.userId), sessionId = clean(body.sessionId);
 
     if (!eventName || typeof eventName !== "string" || eventName.length > 50) {
       return res.status(400).json({ success: false, message: "Invalid eventName" });
@@ -83,7 +103,7 @@ router.post("/event", async (req, res) => {
       });
     }
 
-    if (properties && typeof properties !== "object") {
+    if (properties && (typeof properties !== "object" || Array.isArray(properties))) {
       return res.status(400).json({ success: false, message: "Invalid properties" });
     }
 
@@ -107,7 +127,7 @@ router.post("/event", async (req, res) => {
     }
 
     const origin = req.headers.origin || "";
-    const normalizedProperties = { ...(properties || {}) };
+    const normalizedProperties = sanitizeProps(properties);
     const derivedPage = derivePagePath(normalizedProperties);
 
     if (derivedPage) {
@@ -126,12 +146,12 @@ router.post("/event", async (req, res) => {
         ...normalizedProperties,
         origin,
       },
-      ts: ts ? new Date(ts) : new Date(),
+      ts: safeTimestamp(ts),
       ip: req.ip || "",
       ua: req.headers["user-agent"] || "",
     });
 
-    if (!req.body.sessionId) {
+    if (!sessionId) {
       await createSession({
         userId: userId || anonymousId,
         ip: req.ip,

@@ -63,36 +63,36 @@ const CopyBtn = ({ text, label = "Copy" }) => {
       onClick={handleCopy}
       className="flex items-center gap-1.5 rounded-lg border px-2.5 py-1 transition-all"
       style={{
-        color: copied ? "#10d990" : "#3d6080",
-        borderColor: copied ? "#10d99030" : "#1a2a4a",
-        background: copied ? "#10d99015" : "transparent",
-        fontFamily: "var(--font-mono)",
+        color: copied ? "#f67963" : "#64647d",
+        borderColor: copied ? "#f6796330" : "#ececf3",
+        background: copied ? "#f6796315" : "transparent",
+        fontFamily: "var(--font-sans)",
       }}
     >
       {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
-      <span className="text-[9px] uppercase tracking-wider">{copied ? "Copied!" : label}</span>
+      <span className="text-[12px]">{copied ? "Copied!" : label}</span>
     </motion.button>
   );
 };
 
 const CodeBlock = ({ code, filename }) => (
-  <div className="overflow-hidden rounded-xl border border-[#1a2a4a] bg-[#020810]">
-    <div className="flex items-center justify-between border-b border-[#1a2a4a] px-4 py-2.5">
+  <div className="overflow-hidden rounded-xl border border-[#2b2850] bg-[#13112e]">
+    <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.04] px-4 py-2.5">
       <div className="flex items-center gap-2.5">
         <div className="flex gap-1.5">
-          <div className="h-2.5 w-2.5 rounded-full bg-[#f43f8e55]" />
-          <div className="h-2.5 w-2.5 rounded-full bg-[#f59e0b55]" />
-          <div className="h-2.5 w-2.5 rounded-full bg-[#10d99055]" />
+          <div className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+          <div className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+          <div className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
         </div>
-        <span className="text-[10px] text-[#3d6080]" style={{ fontFamily: "var(--font-mono)" }}>
+        <span className="text-[12.5px] font-semibold text-[#c9c7ee]" style={{ fontFamily: "var(--font-mono)" }}>
           {filename}
         </span>
       </div>
-      <CopyBtn text={code} label="Copy Code" />
+      <div className="[&_button]:!border-white/30 [&_button]:!text-[#e6e4ff] [&_button]:!bg-white/5 [&_button:hover]:!bg-white/15"><CopyBtn text={code} label="Copy Code" /></div>
     </div>
     <pre
-      className="max-h-72 overflow-x-auto p-4 text-[10px] leading-relaxed"
-      style={{ fontFamily: "var(--font-mono)", color: "#8ab4d4" }}
+      className="max-h-80 overflow-x-auto p-4 text-[12.5px] leading-relaxed"
+      style={{ fontFamily: "var(--font-mono)", color: "#e6e4ff" }}
     >
       {code}
     </pre>
@@ -198,32 +198,32 @@ const ApiKeySetupModal = ({ apiKey, projectId, projectName, onClose, onVerified,
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
     >
-      <div className="absolute inset-0 bg-black/90 backdrop-blur-md" />
+      <div className="absolute inset-0 bg-[#16132e]/45" />
 
       <motion.div
         className="relative flex max-h-[95vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl"
         style={{
-          background: "linear-gradient(160deg,#0a0f1a 0%,#060d18 100%)",
-          border: "1px solid #f59e0b33",
-          boxShadow: "0 0 100px #f59e0b06, 0 24px 80px #00000099",
+          background: "linear-gradient(160deg,#ffffff 0%,#ffffff 100%)",
+          border: "1px solid #e8912d33",
+          boxShadow: "0 0 100px #e8912d06, 0 24px 80px #16132e2b",
         }}
         initial={{ scale: 0.92, y: 20 }}
         animate={{ scale: 1, y: 0 }}
       >
-        <div className="h-[3px] w-full flex-shrink-0" style={{ background: "linear-gradient(90deg,#f59e0b,#f43f8e,#a855f7,#00e5ff,#10d990)" }} />
+        <div className="h-[3px] w-full flex-shrink-0" style={{ background: "linear-gradient(90deg,#e8912d,#e5484d,#7b72d4,#3b2fa8,#f67963)" }} />
 
-        <div className="flex items-center justify-between border-b border-[#1a2a4a] px-6 py-4">
+        <div className="flex items-center justify-between border-b border-[#ececf3] px-6 py-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#f59e0b30] bg-[#f59e0b15]">
-              <Key className="h-4.5 w-4.5 text-[#f59e0b]" />
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#e8912d30] bg-[#e8912d15]">
+              <Key className="h-4.5 w-4.5 text-[#e8912d]" />
             </div>
             <div>
-              <h3 className="text-sm font-black uppercase text-[#e8f4ff]" style={{ fontFamily: "var(--font-display)" }}>
+              <h3 className="text-sm font-extrabold text-[#16132e]" style={{ fontFamily: "var(--font-display)" }}>
                 SDK setup - {projectName}
               </h3>
               <div className="mt-0.5 flex items-center gap-1">
-                <AlertTriangle className="h-3 w-3 text-[#f43f8e]" />
-                <p className="text-[9px] text-[#f43f8e]" style={{ fontFamily: "var(--font-mono)" }}>
+                <AlertTriangle className="h-3 w-3 text-[#e5484d]" />
+                <p className="text-[12px] text-[#e5484d]" style={{ fontFamily: "var(--font-sans)" }}>
                   Save this API key now. It will not be shown again.
                 </p>
               </div>
@@ -231,41 +231,41 @@ const ApiKeySetupModal = ({ apiKey, projectId, projectName, onClose, onVerified,
           </div>
           <button
             onClick={onClose}
-            className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#1a2a4a] text-[#3d6080] transition-colors hover:text-[#e8f4ff]"
+            className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#ececf3] text-[#64647d] transition-colors hover:text-[#16132e]"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="flex items-center gap-0 border-b border-[#1a2a4a] px-6 py-3">
+        <div className="flex items-center gap-0 border-b border-[#ececf3] px-6 py-3">
           {STEPS.map((item, index) => (
             <div key={item.n} className="flex items-center">
               <button
                 onClick={() => setStep(item.n)}
                 className="flex items-center gap-2 rounded-xl px-3 py-1.5 transition-all"
-                style={{ background: step === item.n ? "#00e5ff15" : "transparent" }}
+                style={{ background: step === item.n ? "#3b2fa815" : "transparent" }}
               >
                 <span
-                  className="flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-black"
+                  className="flex h-5 w-5 items-center justify-center rounded-full text-[12.5px] font-extrabold"
                   style={{
-                    background: step === item.n ? "#00e5ff" : step > item.n ? "#10d990" : "#1a2a4a",
-                    color: step >= item.n ? "#020408" : "#3d6080",
+                    background: step === item.n ? "#3b2fa8" : step > item.n ? "#f67963" : "#ececf3",
+                    color: step >= item.n ? "#f7f6fb" : "#64647d",
                     fontFamily: "var(--font-display)",
                   }}
                 >
                   {step > item.n ? "OK" : item.n}
                 </span>
                 <span
-                  className="hidden text-[10px] font-bold uppercase tracking-wider sm:block"
+                  className="hidden text-[12.5px] font-bold sm:block"
                   style={{
-                    color: step === item.n ? "#00e5ff" : step > item.n ? "#10d990" : "#3d6080",
-                    fontFamily: "var(--font-mono)",
+                    color: step === item.n ? "#3b2fa8" : step > item.n ? "#f67963" : "#64647d",
+                    fontFamily: "var(--font-sans)",
                   }}
                 >
                   {item.label}
                 </span>
               </button>
-              {index < STEPS.length - 1 ? <div className="mx-1 h-px w-8 bg-[#1a2a4a]" /> : null}
+              {index < STEPS.length - 1 ? <div className="mx-1 h-px w-8 bg-[#ececf3]" /> : null}
             </div>
           ))}
         </div>
@@ -273,15 +273,15 @@ const ApiKeySetupModal = ({ apiKey, projectId, projectName, onClose, onVerified,
         <div className="flex-1 overflow-y-auto p-6">
           {step === 1 ? (
             <div className="space-y-4">
-              <div className="rounded-2xl border border-[#f59e0b22] bg-[#04080f] p-4">
+              <div className="rounded-2xl border border-[#e8912d22] bg-[#f7f6fb] p-4">
                 <div className="mb-3 flex items-center justify-between">
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-[#f59e0b]" style={{ fontFamily: "var(--font-mono)" }}>
+                  <p className="text-[12.5px] font-bold text-[#e8912d]" style={{ fontFamily: "var(--font-sans)" }}>
                     API key
                   </p>
                   <div className="flex gap-2">
                     <button
                       onClick={() => setShowKey((value) => !value)}
-                      className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#1a2a4a] text-[#3d6080] transition-colors hover:text-[#8ab4d4]"
+                      className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#ececf3] text-[#64647d] transition-colors hover:text-[#4b4b66]"
                     >
                       {showKey ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
                     </button>
@@ -289,23 +289,23 @@ const ApiKeySetupModal = ({ apiKey, projectId, projectName, onClose, onVerified,
                   </div>
                 </div>
                 <code
-                  className="block break-all rounded-xl border border-[#1a2a4a] bg-[#060d18] px-3 py-2 text-[11px] leading-relaxed"
-                  style={{ color: showKey ? "#10d990" : "#1a3a6b", fontFamily: "var(--font-mono)" }}
+                  className="block break-all rounded-xl border border-[#ececf3] bg-[#ffffff] px-3 py-2 text-[12px] leading-relaxed"
+                  style={{ color: showKey ? "#f67963" : "#dcdcea", fontFamily: "var(--font-sans)" }}
                 >
                   {showKey ? apiKey : "•".repeat(Math.min(apiKey.length, 48))}
                 </code>
               </div>
 
               {[
-                { label: "Project ID", value: projectId, color: "#a855f7" },
-                { label: "Ingest endpoint", value: buildIngestEndpoint(BASE_URL), color: "#00e5ff" },
+                { label: "Project ID", value: projectId, color: "#7b72d4" },
+                { label: "Ingest endpoint", value: buildIngestEndpoint(BASE_URL), color: "#3b2fa8" },
               ].map(({ label, value, color }) => (
-                <div key={label} className="flex items-center gap-3 rounded-xl border border-[#1a2a4a] bg-[#04080f] p-3">
+                <div key={label} className="flex items-center gap-3 rounded-xl border border-[#ececf3] bg-[#f7f6fb] p-3">
                   <div className="min-w-0 flex-1">
-                    <p className="mb-1 text-[9px] uppercase tracking-widest" style={{ color, fontFamily: "var(--font-mono)" }}>
+                    <p className="mb-1 text-[12px]" style={{ color, fontFamily: "var(--font-sans)" }}>
                       {label}
                     </p>
-                    <code className="block truncate text-[11px] text-[#8ab4d4]" style={{ fontFamily: "var(--font-mono)" }}>
+                    <code className="block truncate text-[12px] text-[#4b4b66]" style={{ fontFamily: "var(--font-sans)" }}>
                       {value}
                     </code>
                   </div>
@@ -315,12 +315,12 @@ const ApiKeySetupModal = ({ apiKey, projectId, projectName, onClose, onVerified,
 
               <div className="grid gap-4 md:grid-cols-3">
                 {quickSteps.map((item, index) => (
-                  <div key={item.id} className="rounded-xl border border-[#1a2a4a] bg-[#04080f] p-4">
-                    <p className="mb-2 text-3xl font-black text-[#1a3a6b]" style={{ fontFamily: "var(--font-display)" }}>
+                  <div key={item.id} className="rounded-xl border border-[#ececf3] bg-[#f7f6fb] p-4">
+                    <p className="mb-2 text-3xl font-extrabold text-[#8d8da6]" style={{ fontFamily: "var(--font-display)" }}>
                       0{index + 1}
                     </p>
-                    <p className="mb-1 text-xs font-bold text-[#e8f4ff]">{item.title}</p>
-                    <p className="text-[10px] leading-relaxed text-[#8ab4d4]" style={{ fontFamily: "var(--font-mono)" }}>
+                    <p className="mb-1 text-xs font-bold text-[#16132e]">{item.title}</p>
+                    <p className="text-[12.5px] leading-relaxed text-[#4b4b66]" style={{ fontFamily: "var(--font-sans)" }}>
                       {item.description}
                     </p>
                   </div>
@@ -332,8 +332,8 @@ const ApiKeySetupModal = ({ apiKey, projectId, projectName, onClose, onVerified,
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   onClick={downloadEnv}
-                  className="flex items-center justify-center gap-2 rounded-xl border border-[#10d99030] bg-[#10d99010] py-3 text-[11px] font-bold uppercase tracking-wider text-[#10d990]"
-                  style={{ fontFamily: "var(--font-mono)" }}
+                  className="flex items-center justify-center gap-2 rounded-xl border border-[#f6796330] bg-[#f6796310] py-3 text-[12px] font-bold text-[#e5604a]"
+                  style={{ fontFamily: "var(--font-sans)" }}
                 >
                   <Download className="h-3.5 w-3.5" /> Download .env
                 </motion.button>
@@ -341,8 +341,8 @@ const ApiKeySetupModal = ({ apiKey, projectId, projectName, onClose, onVerified,
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   onClick={downloadCode}
-                  className="flex items-center justify-center gap-2 rounded-xl border border-[#00e5ff30] bg-[#00e5ff10] py-3 text-[11px] font-bold uppercase tracking-wider text-[#00e5ff]"
-                  style={{ fontFamily: "var(--font-mono)" }}
+                  className="flex items-center justify-center gap-2 rounded-xl border border-[#3b2fa830] bg-[#3b2fa810] py-3 text-[12px] font-bold text-[#3b2fa8]"
+                  style={{ fontFamily: "var(--font-sans)" }}
                 >
                   <Download className="h-3.5 w-3.5" /> Download SDK
                 </motion.button>
@@ -357,12 +357,12 @@ const ApiKeySetupModal = ({ apiKey, projectId, projectName, onClose, onVerified,
                   <button
                     key={platform.id}
                     onClick={() => setActiveTab(platform.id)}
-                    className="flex items-center gap-1.5 rounded-xl border px-3 py-2 text-[10px] font-bold uppercase tracking-wider transition-all"
+                    className="flex items-center gap-1.5 rounded-xl border px-3 py-2 text-[12.5px] font-bold transition-all"
                     style={{
-                      borderColor: activeTab === platform.id ? "#00e5ff50" : "#1a2a4a",
-                      background: activeTab === platform.id ? "#00e5ff15" : "transparent",
-                      color: activeTab === platform.id ? "#00e5ff" : "#3d6080",
-                      fontFamily: "var(--font-mono)",
+                      borderColor: activeTab === platform.id ? "#3b2fa850" : "#ececf3",
+                      background: activeTab === platform.id ? "#3b2fa815" : "transparent",
+                      color: activeTab === platform.id ? "#3b2fa8" : "#64647d",
+                      fontFamily: "var(--font-sans)",
                     }}
                   >
                     <span className="rounded-full border border-current/20 px-1.5 py-0.5 text-[8px]">{platform.badge}</span>
@@ -371,17 +371,17 @@ const ApiKeySetupModal = ({ apiKey, projectId, projectName, onClose, onVerified,
                 ))}
               </div>
 
-              <div className="rounded-xl border border-[#10d99020] bg-[#10d99008] p-3">
+              <div className="rounded-xl border border-[#f6796320] bg-[#f6796308] p-3">
                 <div className="flex items-start gap-3">
-                  <Terminal className="mt-0.5 h-4 w-4 flex-shrink-0 text-[#10d990]" />
+                  <Terminal className="mt-0.5 h-4 w-4 flex-shrink-0 text-[#e5604a]" />
                   <div>
-                    <p className="text-[11px] font-bold text-[#10d990]" style={{ fontFamily: "var(--font-mono)" }}>
+                    <p className="text-[12px] font-bold text-[#e5604a]" style={{ fontFamily: "var(--font-sans)" }}>
                       {guide.paste}
                     </p>
-                    <p className="mt-1 text-[10px] text-[#8ab4d4]" style={{ fontFamily: "var(--font-mono)" }}>
+                    <p className="mt-1 text-[12.5px] text-[#4b4b66]" style={{ fontFamily: "var(--font-sans)" }}>
                       {guide.placement}
                     </p>
-                    <p className="mt-1 text-[10px] text-[#3d6080]" style={{ fontFamily: "var(--font-mono)" }}>
+                    <p className="mt-1 text-[12.5px] text-[#64647d]" style={{ fontFamily: "var(--font-sans)" }}>
                       File: {guide.filename}
                     </p>
                   </div>
@@ -390,8 +390,8 @@ const ApiKeySetupModal = ({ apiKey, projectId, projectName, onClose, onVerified,
 
               <div className="grid gap-2 md:grid-cols-3">
                 {guide.tips.map((tip) => (
-                  <div key={tip} className="rounded-xl border border-[#1a2a4a] bg-[#04080f] p-3">
-                    <p className="text-[10px] leading-relaxed text-[#8ab4d4]" style={{ fontFamily: "var(--font-mono)" }}>
+                  <div key={tip} className="rounded-xl border border-[#ececf3] bg-[#f7f6fb] p-3">
+                    <p className="text-[12.5px] leading-relaxed text-[#4b4b66]" style={{ fontFamily: "var(--font-sans)" }}>
                       {tip}
                     </p>
                   </div>
@@ -404,8 +404,8 @@ const ApiKeySetupModal = ({ apiKey, projectId, projectName, onClose, onVerified,
                 whileHover={{ scale: 1.01 }}
                 whileTap={{ scale: 0.99 }}
                 onClick={downloadCode}
-                className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#a855f730] bg-[#a855f710] py-3 text-[11px] font-bold uppercase tracking-wider text-[#a855f7]"
-                style={{ fontFamily: "var(--font-mono)" }}
+                className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#7b72d430] bg-[#7b72d410] py-3 text-[12px] font-bold text-[#7b72d4]"
+                style={{ fontFamily: "var(--font-sans)" }}
               >
                 <Download className="h-3.5 w-3.5" /> Download {guide.filename.split(" ")[0]}
               </motion.button>
@@ -414,8 +414,8 @@ const ApiKeySetupModal = ({ apiKey, projectId, projectName, onClose, onVerified,
 
           {step === 3 ? (
             <div className="space-y-4">
-              <div className="rounded-2xl border border-[#1a2a4a] bg-[#04080f] p-4">
-                <p className="mb-3 text-[10px] uppercase tracking-widest text-[#3d6080]" style={{ fontFamily: "var(--font-mono)" }}>
+              <div className="rounded-2xl border border-[#ececf3] bg-[#f7f6fb] p-4">
+                <p className="mb-3 text-[12.5px] text-[#64647d]" style={{ fontFamily: "var(--font-sans)" }}>
                   Verification checklist
                 </p>
                 {[
@@ -426,15 +426,15 @@ const ApiKeySetupModal = ({ apiKey, projectId, projectName, onClose, onVerified,
                 ].map((item, index) => (
                   <div key={item} className="mb-2.5 flex items-start gap-3 last:mb-0">
                     <span
-                      className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full text-[9px] font-black text-[#020408]"
+                      className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full text-[12px] font-extrabold text-white"
                       style={{
-                        background: ["#f59e0b", "#00e5ff", "#a855f7", "#10d990"][index],
+                        background: ["#e8912d", "#3b2fa8", "#7b72d4", "#f67963"][index],
                         fontFamily: "var(--font-display)",
                       }}
                     >
                       {index + 1}
                     </span>
-                    <p className="text-[11px] leading-relaxed text-[#8ab4d4]" style={{ fontFamily: "var(--font-mono)" }}>
+                    <p className="text-[12px] leading-relaxed text-[#4b4b66]" style={{ fontFamily: "var(--font-sans)" }}>
                       {item}
                     </p>
                   </div>
@@ -446,17 +446,17 @@ const ApiKeySetupModal = ({ apiKey, projectId, projectName, onClose, onVerified,
                   whileHover={{ scale: verifying ? 1 : 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   onClick={verifying ? stopVerify : startVerify}
-                  className="flex w-full items-center justify-center gap-3 rounded-2xl py-4 text-sm font-black uppercase tracking-widest transition-all"
+                  className="flex w-full items-center justify-center gap-3 rounded-2xl py-4 text-sm font-extrabold transition-all"
                   style={{
-                    background: verifying ? "#1a2a4a" : "linear-gradient(135deg,#00e5ff,#10d990)",
-                    color: verifying ? "#3d6080" : "#020408",
+                    background: verifying ? "#ececf3" : "linear-gradient(135deg,#3b2fa8,#f67963)",
+                    color: verifying ? "#64647d" : "#f7f6fb",
                     fontFamily: "var(--font-display)",
                   }}
                 >
                   {verifying ? (
                     <>
                       <motion.div
-                        className="h-5 w-5 rounded-full border-2 border-[#3d6080] border-t-[#00e5ff]"
+                        className="h-5 w-5 rounded-full border-2 border-[#64647d] border-t-[#3b2fa8]"
                         animate={{ rotate: 360 }}
                         transition={{ repeat: Infinity, duration: 0.9, ease: "linear" }}
                       />
@@ -477,35 +477,35 @@ const ApiKeySetupModal = ({ apiKey, projectId, projectName, onClose, onVerified,
                     animate={{ opacity: 1, y: 0 }}
                     className="rounded-2xl border p-5"
                     style={{
-                      background: verifyResult.success ? "#10d99010" : "#f43f8e10",
-                      borderColor: verifyResult.success ? "#10d99030" : "#f43f8e30",
+                      background: verifyResult.success ? "#f6796310" : "#e5484d10",
+                      borderColor: verifyResult.success ? "#f6796330" : "#e5484d30",
                     }}
                   >
                     <div className="mb-2 flex items-center gap-3">
                       {verifyResult.success ? (
-                        <CheckCircle2 className="h-6 w-6 text-[#10d990]" />
+                        <CheckCircle2 className="h-6 w-6 text-[#e5604a]" />
                       ) : (
-                        <AlertTriangle className="h-6 w-6 text-[#f43f8e]" />
+                        <AlertTriangle className="h-6 w-6 text-[#e5484d]" />
                       )}
                       <p
-                        className="text-sm font-black"
+                        className="text-sm font-extrabold"
                         style={{
-                          color: verifyResult.success ? "#10d990" : "#f43f8e",
+                          color: verifyResult.success ? "#f67963" : "#e5484d",
                           fontFamily: "var(--font-display)",
                         }}
                       >
                         {verifyResult.success ? "Verified" : "Not yet"}
                       </p>
                     </div>
-                    <p className="mb-3 text-[11px] text-[#8ab4d4]" style={{ fontFamily: "var(--font-mono)" }}>
+                    <p className="mb-3 text-[12px] text-[#4b4b66]" style={{ fontFamily: "var(--font-sans)" }}>
                       {verifyResult.msg}
                     </p>
                     {verifyResult.success && verifyResult.event ? (
-                      <div className="rounded-xl border border-[#10d99020] bg-[#04080f] p-2.5">
-                        <p className="mb-1 text-[10px] text-[#3d6080]" style={{ fontFamily: "var(--font-mono)" }}>
+                      <div className="rounded-xl border border-[#f6796320] bg-[#f7f6fb] p-2.5">
+                        <p className="mb-1 text-[12.5px] text-[#64647d]" style={{ fontFamily: "var(--font-sans)" }}>
                           Latest event received
                         </p>
-                        <p className="text-[11px] font-bold text-[#10d990]" style={{ fontFamily: "var(--font-mono)" }}>
+                        <p className="text-[12px] font-bold text-[#e5604a]" style={{ fontFamily: "var(--font-sans)" }}>
                           "{verifyResult.event.name}" at{" "}
                           {verifyResult.event.time ? new Date(verifyResult.event.time).toLocaleTimeString() : "just now"}
                         </p>
@@ -514,8 +514,8 @@ const ApiKeySetupModal = ({ apiKey, projectId, projectName, onClose, onVerified,
                       <motion.button
                         whileTap={{ scale: 0.97 }}
                         onClick={() => setVerifyResult(null)}
-                        className="flex items-center gap-2 text-[10px] text-[#3d6080] transition-colors hover:text-[#00e5ff]"
-                        style={{ fontFamily: "var(--font-mono)" }}
+                        className="flex items-center gap-2 text-[12.5px] text-[#64647d] transition-colors hover:text-[#3b2fa8]"
+                        style={{ fontFamily: "var(--font-sans)" }}
                       >
                         <RefreshCw className="h-3.5 w-3.5" /> Try again
                       </motion.button>
@@ -527,12 +527,12 @@ const ApiKeySetupModal = ({ apiKey, projectId, projectName, onClose, onVerified,
           ) : null}
         </div>
 
-        <div className="flex items-center justify-between gap-3 border-t border-[#1a2a4a] px-6 py-4">
+        <div className="flex items-center justify-between gap-3 border-t border-[#ececf3] px-6 py-4">
           <button
             onClick={() => (step > 1 ? setStep((value) => value - 1) : null)}
             disabled={step === 1}
-            className="rounded-xl border border-[#1a2a4a] px-4 py-2.5 text-xs uppercase tracking-widest text-[#3d6080] transition-colors hover:text-[#8ab4d4] disabled:opacity-30"
-            style={{ fontFamily: "var(--font-mono)" }}
+            className="rounded-xl border border-[#ececf3] px-4 py-2.5 text-xs text-[#64647d] transition-colors hover:text-[#4b4b66] disabled:opacity-30"
+            style={{ fontFamily: "var(--font-sans)" }}
           >
             Back
           </button>
@@ -542,7 +542,7 @@ const ApiKeySetupModal = ({ apiKey, projectId, projectName, onClose, onVerified,
               <div
                 key={value}
                 className="h-2 w-2 rounded-full transition-all"
-                style={{ background: step === value ? "#00e5ff" : step > value ? "#10d990" : "#1a2a4a" }}
+                style={{ background: step === value ? "#3b2fa8" : step > value ? "#f67963" : "#ececf3" }}
               />
             ))}
           </div>
@@ -552,8 +552,8 @@ const ApiKeySetupModal = ({ apiKey, projectId, projectName, onClose, onVerified,
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
               onClick={() => setStep((value) => value + 1)}
-              className="rounded-xl bg-[#00e5ff] px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-[#020408]"
-              style={{ fontFamily: "var(--font-mono)" }}
+              className="rounded-xl bg-[#f67963] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#e5604a]"
+              style={{ fontFamily: "var(--font-sans)" }}
             >
               Next
             </motion.button>
@@ -562,8 +562,8 @@ const ApiKeySetupModal = ({ apiKey, projectId, projectName, onClose, onVerified,
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
               onClick={onClose}
-              className="rounded-xl px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-[#020408]"
-              style={{ background: verifyResult?.success ? "#10d990" : "#3d6080", fontFamily: "var(--font-mono)" }}
+              className="rounded-xl px-5 py-2.5 text-xs font-bold text-white"
+              style={{ background: verifyResult?.success ? "#f67963" : "#64647d", fontFamily: "var(--font-sans)" }}
             >
               {verifyResult?.success ? "Open analytics" : "Close"}
             </motion.button>

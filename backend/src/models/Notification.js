@@ -11,6 +11,7 @@ const notificationSchema = new mongoose.Schema(
     targetWorkspace: { type: mongoose.Schema.Types.ObjectId, ref: "Workspace" },
 
     readBy: [{ type: mongoose.Schema.Types.ObjectId, ref: "User" }],
+    dismissedBy: { type: [{ type: mongoose.Schema.Types.ObjectId, ref: "User" }], select: false },
   },
   { timestamps: true }
 );

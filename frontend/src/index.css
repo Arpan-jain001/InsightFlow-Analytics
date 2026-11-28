@@ -243,3 +243,12 @@ h3,h4 { font-family:var(--font-sans); letter-spacing:-0.02em; }
   background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent); transition:transform .6s; }
 .btn-primary:hover::after { transform:translateX(120%) skewX(-20deg); }
 @media (prefers-reduced-motion: reduce) { .if-marquee { animation-duration: 90s; } }
+
+/* ═════════ Organizer console (light) ═════════ */
+.org-console { font-family: var(--font-sans); }
+.org-console [class*="rounded-2xl"][class*="bg-[#ffffff]"],
+.org-console [class*="rounded-xl"][class*="bg-[#ffffff]"][class*="border"] { box-shadow: 0 10px 34px -20px rgba(22,19,46,.22); transition: box-shadow .3s ease, border-color .3s ease; }
+.org-console [class*="rounded-2xl"][class*="bg-[#ffffff]"]:hover { box-shadow: 0 24px 54px -26px rgba(22,19,46,.32); }
+.org-console input, .org-console select, .org-console textarea { color: #16132e; }
+.org-console input::placeholder, .org-console textarea::placeholder { color: #b0b0c4; }
+.org-console ::selection { background: #f6796333; }

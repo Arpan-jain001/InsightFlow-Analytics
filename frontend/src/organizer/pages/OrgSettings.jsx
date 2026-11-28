@@ -7,9 +7,9 @@ import { useOrgApi } from "../hooks/useOrgApi";
 import { useAuth } from "../../hooks/useAuth";
 
 const VER_STATUS = {
-  VERIFIED: { color: "#10d990", icon: CheckCircle2, label: "Verified Organization" },
-  PENDING:  { color: "#f59e0b", icon: Clock,        label: "Verification Pending" },
-  REJECTED: { color: "#f43f8e", icon: XCircle,      label: "Verification Rejected" },
+  VERIFIED: { color: "#e5604a", icon: CheckCircle2, label: "Verified Organization" },
+  PENDING:  { color: "#e8912d", icon: Clock,        label: "Verification Pending" },
+  REJECTED: { color: "#e5484d", icon: XCircle,      label: "Verification Rejected" },
 };
 
 const OrgSettings = () => {
@@ -52,9 +52,9 @@ const OrgSettings = () => {
     <OrgLayout>
       <AnimatePresence>
         {toast && (
-          <motion.div className="fixed top-20 right-6 z-[10000] px-4 py-3 rounded-xl border text-xs font-bold uppercase tracking-widest"
+          <motion.div className="fixed top-20 right-6 z-[10000] px-4 py-3 rounded-xl border text-xs font-bold"
             initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-            style={{ fontFamily: "var(--font-mono)", background: toast.type === "success" ? "#10d99015" : "#f43f8e15", borderColor: toast.type === "success" ? "#10d99030" : "#f43f8e30", color: toast.type === "success" ? "#10d990" : "#f43f8e" }}>
+            style={{ fontFamily: "var(--font-sans)", background: toast.type === "success" ? "#f6796315" : "#e5484d15", borderColor: toast.type === "success" ? "#f6796330" : "#e5484d30", color: toast.type === "success" ? "#f67963" : "#e5484d" }}>
             {toast.type === "success" ? "✅" : "❌"} {toast.msg}
           </motion.div>
         )}
@@ -62,15 +62,15 @@ const OrgSettings = () => {
 
       <div className="max-w-2xl mx-auto px-4 sm:px-6 py-8">
         <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-6">
-          <p className="text-[10px] text-[#10d990] uppercase tracking-[0.3em] mb-1" style={{ fontFamily: "var(--font-mono)" }}>Organizer / Settings</p>
-          <h1 className="text-2xl font-black text-[#e8f4ff] uppercase" style={{ fontFamily: "var(--font-display)" }}>Settings</h1>
+          <p className="text-[12.5px] text-[#e5604a] mb-1" style={{ fontFamily: "var(--font-sans)" }}>Organizer / Settings</p>
+          <h1 className="text-2xl font-extrabold text-[#16132e]" style={{ fontFamily: "var(--font-display)" }}>Settings</h1>
         </motion.div>
 
         <div className="space-y-4">
           {/* Verification Status card */}
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
-            className="rounded-2xl border bg-[#060d18] overflow-hidden"
-            style={{ borderColor: `${verCfg.color}22`, boxShadow: "0 4px 24px #00000055" }}>
+            className="rounded-2xl border bg-[#ffffff] overflow-hidden"
+            style={{ borderColor: `${verCfg.color}22`, boxShadow: "0 4px 24px #16132e18" }}>
             <div className="h-[1.5px]" style={{ background: `linear-gradient(90deg,${verCfg.color},transparent)` }} />
             <div className="flex items-center gap-4 p-5">
               <div className="w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0"
@@ -79,7 +79,7 @@ const OrgSettings = () => {
               </div>
               <div>
                 <p className="text-xs font-bold mb-0.5" style={{ color: verCfg.color }}>{verCfg.label}</p>
-                <p className="text-[11px] text-[#3d6080]" style={{ fontFamily: "var(--font-mono)" }}>
+                <p className="text-[12px] text-[#64647d]" style={{ fontFamily: "var(--font-sans)" }}>
                   {profile?.verificationStatus === "VERIFIED"
                     ? "Full access to all platform features."
                     : profile?.verificationStatus === "REJECTED"
@@ -93,28 +93,28 @@ const OrgSettings = () => {
 
           {/* Profile Form */}
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
-            className="rounded-2xl border border-[#1a2a4a] bg-[#060d18] overflow-hidden"
-            style={{ boxShadow: "0 4px 24px #00000055" }}>
-            <div className="flex items-center gap-3 px-5 py-4 border-b border-[#1a2a4a]">
-              <div className="w-8 h-8 rounded-xl bg-[#10d99015] border border-[#10d99030] flex items-center justify-center">
-                <User className="w-4 h-4 text-[#10d990]" />
+            className="rounded-2xl border border-[#ececf3] bg-[#ffffff] overflow-hidden"
+            style={{ boxShadow: "0 4px 24px #16132e18" }}>
+            <div className="flex items-center gap-3 px-5 py-4 border-b border-[#ececf3]">
+              <div className="w-8 h-8 rounded-xl bg-[#f6796315] border border-[#f6796330] flex items-center justify-center">
+                <User className="w-4 h-4 text-[#e5604a]" />
               </div>
               <div>
-                <p className="text-xs font-bold text-[#e8f4ff] uppercase tracking-wide" style={{ fontFamily: "var(--font-display)" }}>Profile</p>
-                <p className="text-[10px] text-[#3d6080]" style={{ fontFamily: "var(--font-mono)" }}>Update your organization info</p>
+                <p className="text-xs font-bold text-[#16132e] tracking-wide" style={{ fontFamily: "var(--font-display)" }}>Profile</p>
+                <p className="text-[12.5px] text-[#64647d]" style={{ fontFamily: "var(--font-sans)" }}>Update your organization info</p>
               </div>
             </div>
             <div className="p-5 space-y-4">
               {/* Avatar */}
               <div className="flex items-center gap-4 mb-2">
-                <div className="w-14 h-14 rounded-2xl flex items-center justify-center text-xl font-black text-[#020408]"
-                  style={{ background: "linear-gradient(135deg,#10d990,#00e5ff)", fontFamily: "var(--font-display)", boxShadow: "0 0 20px #10d99044" }}>
+                <div className="w-14 h-14 rounded-2xl flex items-center justify-center text-xl font-extrabold text-white"
+                  style={{ background: "linear-gradient(135deg,#f67963,#3b2fa8)", fontFamily: "var(--font-display)", boxShadow: "0 0 20px #f6796344" }}>
                   {profile?.name?.charAt(0)}
                 </div>
                 <div>
-                  <p className="text-sm font-bold text-[#e8f4ff]">{profile?.name}</p>
-                  <p className="text-[10px] text-[#3d6080]" style={{ fontFamily: "var(--font-mono)" }}>{profile?.email}</p>
-                  <p className="text-[10px] text-[#10d990] mt-0.5 uppercase tracking-wider" style={{ fontFamily: "var(--font-mono)" }}>Organizer</p>
+                  <p className="text-sm font-bold text-[#16132e]">{profile?.name}</p>
+                  <p className="text-[12.5px] text-[#64647d]" style={{ fontFamily: "var(--font-sans)" }}>{profile?.email}</p>
+                  <p className="text-[12.5px] text-[#e5604a] mt-0.5" style={{ fontFamily: "var(--font-sans)" }}>Organizer</p>
                 </div>
               </div>
 
@@ -123,10 +123,10 @@ const OrgSettings = () => {
                 { name: "companyName", label: "Company Name",  placeholder: "Organization name" },
               ].map(({ name, label, placeholder }) => (
                 <div key={name}>
-                  <label className="block text-[10px] text-[#3d6080] uppercase tracking-widest mb-2" style={{ fontFamily: "var(--font-mono)" }}>{label}</label>
+                  <label className="block text-[12.5px] text-[#64647d] mb-2" style={{ fontFamily: "var(--font-sans)" }}>{label}</label>
                   <input
-                    className="w-full bg-[#04080f] border border-[#1a2a4a] rounded-xl px-4 py-3 text-[#e8f4ff] placeholder:text-[#1a3a6b] focus:outline-none focus:border-[#10d99044] text-sm"
-                    style={{ fontFamily: "var(--font-mono)" }}
+                    className="w-full bg-[#f7f6fb] border border-[#ececf3] rounded-xl px-4 py-3 text-[#16132e] placeholder:text-[#8d8da6] focus:outline-none focus:border-[#f6796344] text-sm"
+                    style={{ fontFamily: "var(--font-sans)" }}
                     placeholder={placeholder}
                     value={form[name]}
                     onChange={e => setForm(f => ({ ...f, [name]: e.target.value }))} />
@@ -135,18 +135,18 @@ const OrgSettings = () => {
 
               {/* Email (readonly) */}
               <div>
-                <label className="block text-[10px] text-[#3d6080] uppercase tracking-widest mb-2" style={{ fontFamily: "var(--font-mono)" }}>Email</label>
+                <label className="block text-[12.5px] text-[#64647d] mb-2" style={{ fontFamily: "var(--font-sans)" }}>Email</label>
                 <input
-                  className="w-full bg-[#04080f] border border-[#1a2a4a]/50 rounded-xl px-4 py-3 text-[#3d6080] text-sm cursor-not-allowed"
-                  style={{ fontFamily: "var(--font-mono)" }}
+                  className="w-full bg-[#f7f6fb] border border-[#ececf3]/50 rounded-xl px-4 py-3 text-[#64647d] text-sm cursor-not-allowed"
+                  style={{ fontFamily: "var(--font-sans)" }}
                   value={profile?.email || ""}
                   readOnly />
               </div>
 
               <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}
                 onClick={handleSave} disabled={saving || loading}
-                className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-widest text-[#020408] disabled:opacity-50"
-                style={{ background: "#10d990", fontFamily: "var(--font-mono)" }}>
+                className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs text-white disabled:opacity-50"
+                style={{ background: "#f67963", fontFamily: "var(--font-sans)" }}>
                 <Save className="w-3.5 h-3.5" />{saving ? "Saving..." : "Save Changes"}
               </motion.button>
             </div>
@@ -154,8 +154,8 @@ const OrgSettings = () => {
 
           {/* Info */}
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}
-            className="p-4 rounded-xl border border-[#1a2a4a] bg-[#060d18]">
-            <p className="text-[11px] text-[#3d6080] leading-relaxed" style={{ fontFamily: "var(--font-mono)" }}>
+            className="p-4 rounded-xl border border-[#ececf3] bg-[#ffffff]">
+            <p className="text-[12px] text-[#64647d] leading-relaxed" style={{ fontFamily: "var(--font-sans)" }}>
               Platform version: v2.0.0 · Backend: {import.meta.env.VITE_BACKEND_API_URL || "—"}
             </p>
           </motion.div>
