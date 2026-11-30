@@ -1,5 +1,5 @@
 <h1 align="center">
-  🚀 InsightFlow
+  🚀 InsightFlow Analytics
 </h1>
 
 <p align="center">
@@ -7,9 +7,9 @@
 </p>
 
 <p align="center">
-  <b>Built with ❤️ by Arpan Jain & Team</b>  
+  <b>Built with ❤️ by Arpan Jain &  Team</b>  
   <br/>
-  ⚡ Coming Soon – Industry Level SaaS Platform
+  ⚡ Coming soon – Industry Level SaaS Platform
 </p>
 
 
@@ -31,7 +31,7 @@
 
 We believe that **data should guide every decision.**
 
-InsightFlow is built with a clear vision:
+InsightFlow is built with a clear vision:-
 
 > “To empower businesses with AI-driven behavioural intelligence.”
 
