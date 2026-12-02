@@ -11,26 +11,26 @@ const UserSettings = () => {
     <UserLayout>
       <div className="max-w-xl mx-auto px-4 sm:px-6 py-8">
         <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-6">
-          <p className="text-[10px] text-[#00e5ff] uppercase tracking-[0.3em] mb-1"
-            style={{ fontFamily: "var(--font-mono)" }}>User / Settings</p>
-          <h1 className="text-2xl font-black text-[#e8f4ff] uppercase"
+          <p className="text-[12px] text-[#0b7f72] mb-1"
+            style={{ fontFamily: "var(--font-sans)" }}>User / Settings</p>
+          <h1 className="text-2xl font-extrabold text-[#16132e]"
             style={{ fontFamily: "var(--font-display)" }}>Settings</h1>
         </motion.div>
 
         <div className="space-y-4">
           {/* Account info */}
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
-            className="rounded-2xl border border-[#1a2a4a] bg-[#060d18] overflow-hidden"
-            style={{ boxShadow: "0 4px 24px #00000055" }}>
-            <div className="flex items-center gap-3 px-5 py-4 border-b border-[#1a2a4a]">
-              <div className="w-8 h-8 rounded-xl bg-[#00e5ff15] border border-[#00e5ff30] flex items-center justify-center">
-                <Shield className="w-4 h-4 text-[#00e5ff]" />
+            className="rounded-2xl border border-[#ececf3] bg-[#ffffff] overflow-hidden"
+            style={{ boxShadow: "0 4px 24px #16132e18" }}>
+            <div className="flex items-center gap-3 px-5 py-4 border-b border-[#ececf3]">
+              <div className="w-8 h-8 rounded-xl bg-[#0fa59415] border border-[#0fa59430] flex items-center justify-center">
+                <Shield className="w-4 h-4 text-[#0b7f72]" />
               </div>
               <div>
-                <p className="text-xs font-black text-[#e8f4ff] uppercase tracking-wide"
+                <p className="text-xs font-extrabold text-[#16132e] tracking-wide"
                   style={{ fontFamily: "var(--font-display)" }}>Account Info</p>
-                <p className="text-[10px] text-[#3d6080]"
-                  style={{ fontFamily: "var(--font-mono)" }}>Your account details</p>
+                <p className="text-[12px] text-[#64647d]"
+                  style={{ fontFamily: "var(--font-sans)" }}>Your account details</p>
               </div>
             </div>
             <div className="p-5 space-y-3">
@@ -40,11 +40,11 @@ const UserSettings = () => {
                 { label: "Role",   value: "USER"      },
                 { label: "Status", value: user?.status || "ACTIVE" },
               ].map(({ label, value }) => (
-                <div key={label} className="flex items-center justify-between py-2 border-b border-[#1a2a4a] last:border-0">
-                  <span className="text-[11px] text-[#3d6080] uppercase tracking-widest"
-                    style={{ fontFamily: "var(--font-mono)" }}>{label}</span>
-                  <span className="text-[11px] text-[#8ab4d4] font-bold"
-                    style={{ fontFamily: "var(--font-mono)" }}>{value}</span>
+                <div key={label} className="flex items-center justify-between py-2 border-b border-[#ececf3] last:border-0">
+                  <span className="text-[12px] text-[#64647d]"
+                    style={{ fontFamily: "var(--font-sans)" }}>{label}</span>
+                  <span className="text-[12px] text-[#4b4b66] font-bold"
+                    style={{ fontFamily: "var(--font-sans)" }}>{value}</span>
                 </div>
               ))}
             </div>
@@ -52,13 +52,13 @@ const UserSettings = () => {
 
           {/* Platform info */}
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
-            className="rounded-2xl border border-[#1a2a4a] bg-[#060d18] overflow-hidden"
-            style={{ boxShadow: "0 4px 24px #00000055" }}>
-            <div className="flex items-center gap-3 px-5 py-4 border-b border-[#1a2a4a]">
-              <div className="w-8 h-8 rounded-xl bg-[#a855f715] border border-[#a855f730] flex items-center justify-center">
-                <Globe className="w-4 h-4 text-[#a855f7]" />
+            className="rounded-2xl border border-[#ececf3] bg-[#ffffff] overflow-hidden"
+            style={{ boxShadow: "0 4px 24px #16132e18" }}>
+            <div className="flex items-center gap-3 px-5 py-4 border-b border-[#ececf3]">
+              <div className="w-8 h-8 rounded-xl bg-[#7b72d415] border border-[#7b72d430] flex items-center justify-center">
+                <Globe className="w-4 h-4 text-[#7b72d4]" />
               </div>
-              <p className="text-xs font-black text-[#e8f4ff] uppercase tracking-wide"
+              <p className="text-xs font-extrabold text-[#16132e] tracking-wide"
                 style={{ fontFamily: "var(--font-display)" }}>Platform</p>
             </div>
             <div className="p-5 space-y-3">
@@ -66,11 +66,11 @@ const UserSettings = () => {
                 { label: "Version",     value: "v2.0.0" },
                 { label: "Environment", value: import.meta.env.MODE || "production" },
               ].map(({ label, value }) => (
-                <div key={label} className="flex items-center justify-between py-2 border-b border-[#1a2a4a] last:border-0">
-                  <span className="text-[11px] text-[#3d6080] uppercase tracking-widest"
-                    style={{ fontFamily: "var(--font-mono)" }}>{label}</span>
-                  <span className="text-[11px] text-[#8ab4d4]"
-                    style={{ fontFamily: "var(--font-mono)" }}>{value}</span>
+                <div key={label} className="flex items-center justify-between py-2 border-b border-[#ececf3] last:border-0">
+                  <span className="text-[12px] text-[#64647d]"
+                    style={{ fontFamily: "var(--font-sans)" }}>{label}</span>
+                  <span className="text-[12px] text-[#4b4b66]"
+                    style={{ fontFamily: "var(--font-sans)" }}>{value}</span>
                 </div>
               ))}
             </div>
@@ -78,10 +78,10 @@ const UserSettings = () => {
 
           {/* Note */}
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}
-            className="flex items-start gap-3 p-4 rounded-xl border border-[#1a2a4a] bg-[#060d18]">
-            <Info className="w-4 h-4 text-[#3d6080] flex-shrink-0 mt-0.5" />
-            <p className="text-[11px] text-[#3d6080] leading-relaxed"
-              style={{ fontFamily: "var(--font-mono)" }}>
+            className="flex items-start gap-3 p-4 rounded-xl border border-[#ececf3] bg-[#ffffff]">
+            <Info className="w-4 h-4 text-[#64647d] flex-shrink-0 mt-0.5" />
+            <p className="text-[12px] text-[#64647d] leading-relaxed"
+              style={{ fontFamily: "var(--font-sans)" }}>
               To change your email or password, please contact support or use the forgot password flow.
             </p>
           </motion.div>

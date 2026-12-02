@@ -39,6 +39,10 @@ app.use(
 );
 
 app.use(morgan("combined"));
+app.use(rateLimiter);
+app.use(express.json({ limit: "10kb" }));
+app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
 
 /* CORS
    - /api/ingest must stay open: it is called from your customers' websites (protected by API key + allowed domains).
@@ -61,10 +65,6 @@ const ingestCors = cors({ origin: true, methods: ["POST", "OPTIONS"], allowedHea
 
 app.use("/api/ingest", ingestCors);
 app.use((req, res, next) => (req.path.startsWith("/api/ingest") ? next() : appCors(req, res, next)));
-app.use(rateLimiter);
-app.use(express.json({ limit: "10kb" }));
-app.use(express.urlencoded({ extended: true }));
-app.use(cookieParser());
 
 app.get("/", (req, res) => {
   res.send("InsightFlow API Running");

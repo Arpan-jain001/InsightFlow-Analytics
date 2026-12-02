@@ -1,5 +1,13 @@
-# Dependencies
+# Node.js dependencies
 node_modules/
+
+# Python / Machine Learning
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
 
 # Environment files and secrets
 .env

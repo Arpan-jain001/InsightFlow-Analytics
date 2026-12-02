@@ -118,7 +118,8 @@ const OrgLayout = ({ children }) => {
   }, [user?._id, pathname]);
 
   return (
-    <div className="org-console relative flex min-h-screen flex-col overflow-x-hidden bg-[#f4f3f8] text-[#16132e]">
+    <div className="org-console relative isolate flex min-h-screen flex-col overflow-x-hidden text-[#16132e]" style={{ background: "#f8f3ee" }}>
+      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[380px]" style={{ background: "linear-gradient(180deg, rgba(246,121,99,.13), transparent)" }} />
       {/* top bar */}
       <header className="fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-6 sm:pt-4">
         <motion.div initial={{ y: -30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.55, ease: "easeOut" }}
