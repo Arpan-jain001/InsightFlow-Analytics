@@ -8,6 +8,7 @@ import { useOrgApi } from "../hooks/useOrgApi";
 import { useAuth } from "../../hooks/useAuth";
 import RefreshButton from "../../components/ui/RefreshButton";
 import { OrbitSpinner } from "../../components/ui/InsightLoader";
+import ConfirmDialog from "../../components/ui/ConfirmDialog";
 
 const OrgNotifications = () => {
   const { getNotifications, markRead, markAllRead, clearNotifications, loading, error } = useOrgApi();
@@ -39,7 +40,7 @@ const OrgNotifications = () => {
       const response = await request();
       setNotifs((previous) => update(previous, response));
       setStatus(successMessage);
-      window.dispatchEvent(new Event("org:notifs-changed"));
+      window.dispatchEvent(new Event("org:notifs-changed")); window.dispatchEvent(new Event("notifs:changed"));
     } catch {
       // Keep the current list so the user can retry.
     }
@@ -62,10 +63,9 @@ const OrgNotifications = () => {
       "All notifications marked as read."
     );
 
-  const handleClearAll = () => {
-    if (!window.confirm("Clear all notifications from your inbox?")) return;
-    return updateInbox(clearNotifications, () => [], "Inbox cleared.");
-  };
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const handleClearAll = () => setConfirmOpen(true);
+  const doClear = () => { setConfirmOpen(false); return updateInbox(clearNotifications, () => [], "Inbox cleared."); };
 
   const unreadCount = notifs.filter(isUnread).length;
 
@@ -86,7 +86,7 @@ const OrgNotifications = () => {
             </div>
             <div className="flex flex-wrap gap-2">
               {notifs.length > 0 && (
-                <motion.button type="button" whileTap={{ scale: 0.95 }} onClick={handleMarkAllRead} disabled={loading || !userId}
+                <motion.button type="button" whileTap={{ scale: 0.95 }} onClick={handleMarkAllRead} disabled={loading || !userId || unreadCount === 0}
                   className="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#f6796330] text-[#e5604a] text-[12.5px] font-bold hover:bg-[#f6796310] transition-all disabled:opacity-50"
                   style={{ fontFamily: "var(--font-sans)" }}>
                   <CheckCheck className="w-3.5 h-3.5" /> Mark All Read
@@ -157,6 +157,7 @@ const OrgNotifications = () => {
           )}
         </div>}
       </div>
+      <ConfirmDialog open={confirmOpen} title="Clear all notifications?" text="They will be removed from your inbox. Other people keep theirs." confirmLabel="Clear all" onConfirm={doClear} onCancel={() => setConfirmOpen(false)} />
     </OrgLayout>
   );
 };

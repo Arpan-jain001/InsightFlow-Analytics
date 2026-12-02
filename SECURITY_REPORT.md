@@ -63,3 +63,19 @@ Design notes (not changed): the API key is public by nature (it sits in website 
 5. A normal user calling `/api/admin/users` gets 404.
 6. Your website, from another origin, can still POST `/api/ingest/event`; your frontend can still log in.
 7. Set `CORS_ORIGINS` (comma separated) on Render/your host.
+
+
+---
+# Update: notifications (backend_1236a0)
+
+I re-checked the new notification code. Your design is good: **Clear all** only hides notifications for that one user (`dismissedBy`), and **Mark all read** only touches that user. Your earlier patches (register role, login, CORS, ingest) are all intact.
+
+Three issues found in `src/routes/notification.routes.js` (all PATCHED in the file included here):
+1. **Anyone could read another workspace's notifications.** `GET /api/notifications?workspaceId=<id>` used the client's `workspaceId` without checking membership. Now it is only used if the user is an active member of that workspace.
+2. **`PATCH /:id/read` had no access check.** Any logged-in user could mark (and receive the content of) any notification by id. Now the notification must be one the user is allowed to see, and "not found" and "not yours" return the same 404.
+3. **User ids leaked through `readBy`.** A GLOBAL notification's `readBy` holds every user who read it, and the API returned it to everyone. Now each user only ever receives `[their own id]` or `[]`. The frontend still works because it only checks whether its own id is in the list.
+Also: `limit` now falls back to 50 when it is not a number.
+
+Not changed: `markInboxRead` / `clearInbox` only cover GLOBAL and USER notifications (same as the list endpoint). If you later show workspace notifications in the inbox, extend both.
+
+File to copy: `backend/src/routes/notification.routes.js`

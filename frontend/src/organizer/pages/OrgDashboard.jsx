@@ -274,7 +274,7 @@ const OrgDashboard = () => {
               <RefreshButton onClick={load} loading={loading} label="Refresh" title={lastUpdated ? `Auto refresh every 60s. Last sync ${lastUpdated.toLocaleTimeString()}` : "Refresh"} className="!rounded-full !py-1.5" />
             </div>
             <h1 className="mt-4 text-[38px] font-extrabold leading-[1.05] tracking-tight text-[#16132e] sm:text-[44px]">Welcome back,<br />{user?.name?.split(" ")[0]}!</h1>
-            <p className="mt-3 max-w-md text-[14.5px] leading-relaxed text-[#4b4b66]">Here is what is moving today: <b className="text-[#16132e]">{unread.length} unread</b> notifications across <b className="text-[#16132e]">{workspaces.length} workspaces</b> and <b className="text-[#16132e]">{projects.length} projects</b>.</p>
+            <p className="mt-3 max-w-md text-[14.5px] leading-relaxed text-[#4b4b66]">Here is what is moving today: <b className="text-[#16132e]">{unread.length} unread</b> notifications across <b className="text-[#16132e]">{workspaces.length} {workspaces.length === 1 ? "workspace" : "workspaces"}</b> and <b className="text-[#16132e]">{projects.length} {projects.length === 1 ? "project" : "projects"}</b>.</p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <Link to="/organizer-dashboard/projects?new=1" className="inline-flex items-center gap-2 rounded-full bg-[#f67963] px-5 py-3 text-[13.5px] font-bold text-white shadow-[0_14px_30px_-12px_#f67963] transition hover:bg-[#e5604a] active:scale-95">+ New project</Link>
               <Link to="/organizer-dashboard/members" className="inline-flex items-center gap-2 rounded-full border border-[#ececf3] bg-white px-5 py-3 text-[13.5px] font-bold text-[#16132e] transition hover:border-[#f67963]/50">Invite member</Link>
@@ -282,7 +282,7 @@ const OrgDashboard = () => {
           </motion.div>
           <KpiCard icon={Activity} label="Events, last 7 days" value={totalEvents} foot="From your first live project" tone="coral" spark={dauPreview} delay={0.08} to="/organizer-dashboard/analytics" />
           <KpiCard icon={Users} label="Active users today" value={dauToday} foot={`${uniqueUsers} unique this week`} tone="indigo" spark={dauPreview} delay={0.16} to="/organizer-dashboard/analytics" />
-          <KpiCard icon={FolderKanban} label="Projects live" value={projects.filter((p) => p.sdkVerified).length} suffix={`/ ${projects.length}`} foot={`${workspaces.length} workspaces`} tone="mint" delay={0.24} to="/organizer-dashboard/projects" />
+          <KpiCard icon={FolderKanban} label="Projects live" value={projects.filter((p) => p.sdkVerified).length} suffix={`/ ${projects.length}`} foot={`${workspaces.length} ${workspaces.length === 1 ? "workspace" : "workspaces"}`} tone="mint" delay={0.24} to="/organizer-dashboard/projects" />
         </div>
 
         {/* Verification banner */}

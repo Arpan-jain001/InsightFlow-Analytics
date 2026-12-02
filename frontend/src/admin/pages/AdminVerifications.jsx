@@ -7,11 +7,13 @@ import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle2, XCircle, Clock, Eye, RefreshCw, Building2, Mail, Calendar, FileText } from "lucide-react";
 import AdminLayout from "../components/AdminLayout";
 import { useAdminApi } from "../hooks/useAdminApi";
+import RefreshButton from "../../components/ui/RefreshButton";
+import { OrbitSpinner } from "../../components/ui/InsightLoader";
 
 const STATUS_CFG = {
-  VERIFIED: { color: "#10d990", icon: CheckCircle2, label: "Verified" },
-  PENDING:  { color: "#f59e0b", icon: Clock,        label: "Pending"  },
-  REJECTED: { color: "#f43f8e", icon: XCircle,      label: "Rejected" },
+  VERIFIED: { color: "#1f9d83", icon: CheckCircle2, label: "Verified" },
+  PENDING:  { color: "#e8912d", icon: Clock,        label: "Pending"  },
+  REJECTED: { color: "#4b3fd6", icon: XCircle,      label: "Rejected" },
 };
 
 const DetailModal = ({ item, onClose, onUpdate }) => {
@@ -22,22 +24,22 @@ const DetailModal = ({ item, onClose, onUpdate }) => {
   return (
     <motion.div className="fixed inset-0 z-[9999] flex items-center justify-center px-4"
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-      <div className="absolute inset-0 bg-black/75 backdrop-blur-sm" onClick={onClose} />
-      <motion.div className="relative w-full max-w-lg rounded-2xl border border-[#1a2a4a] bg-[#0a0f1a] p-6 overflow-hidden"
+      <div className="absolute inset-0 bg-[#16132e]/45" onClick={onClose} />
+      <motion.div className="relative w-full max-w-lg rounded-2xl border border-[#ececf3] bg-[#ffffff] p-6 overflow-hidden"
         initial={{ scale: 0.9, y: 20 }} animate={{ scale: 1, y: 0 }}
-        style={{ boxShadow: "0 0 80px #00000099" }}>
-        <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-[#f43f8e] via-[#7c3aed] to-[#00e5ff] opacity-60" />
+        style={{ boxShadow: "0 0 80px #16132e2b" }}>
+        <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-[#5b4be0] via-[#5a4fc4] to-[#0e9ec2] opacity-60" />
 
         <div className="flex items-center justify-between mb-5">
           <div>
-            <p className="text-[10px] text-[#f59e0b] uppercase tracking-[0.2em] mb-1" style={{ fontFamily: "var(--font-mono)" }}>
+            <p className="text-[12px] text-[#e8912d] mb-1" style={{ fontFamily: "var(--font-sans)" }}>
               Verification Review
             </p>
-            <h3 className="text-base font-black text-[#e8f4ff] uppercase" style={{ fontFamily: "var(--font-display)" }}>
+            <h3 className="text-base font-extrabold text-[#16132e]" style={{ fontFamily: "var(--font-display)" }}>
               {item.name || "Unknown"}
             </h3>
           </div>
-          <button onClick={onClose} className="w-8 h-8 rounded-xl border border-[#1a2a4a] flex items-center justify-center text-[#3d6080] hover:text-[#8ab4d4] transition-colors">
+          <button onClick={onClose} className="w-8 h-8 rounded-xl border border-[#ececf3] flex items-center justify-center text-[#64647d] hover:text-[#4b4b66] transition-colors">
             <XCircle className="w-4 h-4" />
           </button>
         </div>
@@ -49,26 +51,26 @@ const DetailModal = ({ item, onClose, onUpdate }) => {
             { icon: Calendar, label: "Joined",       value: item.createdAt ? new Date(item.createdAt).toLocaleDateString() : "—" },
             { icon: FileText, label: "Current Status",value: item.verificationStatus || "PENDING" },
           ].map(({ icon: Icon, label, value }) => (
-            <div key={label} className="p-3 rounded-xl bg-[#04080f] border border-[#1a2a4a]">
+            <div key={label} className="p-3 rounded-xl bg-[#f7f6fb] border border-[#ececf3]">
               <div className="flex items-center gap-1.5 mb-1">
-                <Icon className="w-3 h-3 text-[#3d6080]" />
-                <p className="text-[9px] text-[#3d6080] uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>{label}</p>
+                <Icon className="w-3 h-3 text-[#64647d]" />
+                <p className="text-[11.5px] text-[#64647d]" style={{ fontFamily: "var(--font-sans)" }}>{label}</p>
               </div>
-              <p className="text-xs text-[#e8f4ff] font-bold truncate" style={{ fontFamily: "var(--font-mono)" }}>{value}</p>
+              <p className="text-xs text-[#16132e] font-bold truncate" style={{ fontFamily: "var(--font-sans)" }}>{value}</p>
             </div>
           ))}
         </div>
 
         {/* Status selector */}
         <div className="mb-4">
-          <label className="block text-[10px] text-[#3d6080] uppercase tracking-widest mb-2" style={{ fontFamily: "var(--font-mono)" }}>
+          <label className="block text-[12px] text-[#64647d] mb-2" style={{ fontFamily: "var(--font-sans)" }}>
             Set Verification Status
           </label>
           <div className="flex gap-2">
             {Object.entries(STATUS_CFG).map(([key, { color, label }]) => (
               <button key={key} onClick={() => setStatus(key)}
-                className="flex-1 py-2.5 rounded-xl text-[10px] uppercase tracking-wider font-bold border transition-all"
-                style={{ borderColor: status === key ? `${color}60` : "#1a2a4a", background: status === key ? `${color}18` : "transparent", color: status === key ? color : "#3d6080", fontFamily: "var(--font-mono)" }}>
+                className="flex-1 py-2.5 rounded-xl text-[12px] font-bold border transition-all"
+                style={{ borderColor: status === key ? `${color}60` : "#ececf3", background: status === key ? `${color}18` : "transparent", color: status === key ? color : "#64647d", fontFamily: "var(--font-sans)" }}>
                 {label}
               </button>
             ))}
@@ -77,12 +79,12 @@ const DetailModal = ({ item, onClose, onUpdate }) => {
 
         {/* Note */}
         <div className="mb-5">
-          <label className="block text-[10px] text-[#3d6080] uppercase tracking-widest mb-2" style={{ fontFamily: "var(--font-mono)" }}>
+          <label className="block text-[12px] text-[#64647d] mb-2" style={{ fontFamily: "var(--font-sans)" }}>
             Note (optional)
           </label>
           <textarea
-            className="w-full bg-[#04080f] border border-[#1a2a4a] rounded-xl px-3 py-2.5 text-[#8ab4d4] placeholder:text-[#1a3a6b] focus:outline-none focus:border-[#f43f8e44] text-xs resize-none"
-            style={{ fontFamily: "var(--font-mono)" }}
+            className="w-full bg-[#f7f6fb] border border-[#ececf3] rounded-xl px-3 py-2.5 text-[#4b4b66] placeholder:text-[#dcdcea] focus:outline-none focus:border-[#5b4be044] text-xs resize-none"
+            style={{ fontFamily: "var(--font-sans)" }}
             rows={3}
             placeholder="Reason for rejection or approval note..."
             value={note}
@@ -92,13 +94,13 @@ const DetailModal = ({ item, onClose, onUpdate }) => {
 
         <div className="flex gap-3">
           <button onClick={onClose}
-            className="flex-1 py-2.5 rounded-xl border border-[#1a2a4a] text-[#8ab4d4] text-xs uppercase tracking-widest"
-            style={{ fontFamily: "var(--font-mono)" }}>Cancel</button>
+            className="flex-1 py-2.5 rounded-xl border border-[#ececf3] text-[#4b4b66] text-xs"
+            style={{ fontFamily: "var(--font-sans)" }}>Cancel</button>
           <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}
             onClick={async () => { setSaving(true); await onUpdate(item._id, status, note); setSaving(false); }}
             disabled={saving}
-            className="flex-1 py-2.5 rounded-xl font-bold text-xs uppercase tracking-widest disabled:opacity-50"
-            style={{ background: STATUS_CFG[status]?.color, color: "#020408", fontFamily: "var(--font-mono)" }}>
+            className="flex-1 py-2.5 rounded-xl font-bold text-xs disabled:opacity-50"
+            style={{ background: STATUS_CFG[status]?.color, color: "#ffffff", fontFamily: "var(--font-sans)" }}>
             {saving ? "Saving..." : `Mark ${STATUS_CFG[status]?.label}`}
           </motion.button>
         </div>
@@ -146,9 +148,9 @@ const AdminVerifications = () => {
     <AdminLayout>
       <AnimatePresence>
         {toast && (
-          <motion.div className="fixed top-20 right-6 z-[10000] px-4 py-3 rounded-xl border text-xs font-bold uppercase tracking-widest"
+          <motion.div className="fixed top-20 right-6 z-[10000] px-4 py-3 rounded-xl border text-xs font-bold"
             initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-            style={{ fontFamily: "var(--font-mono)", background: toast.type === "success" ? "#10d99015" : "#f43f8e15", borderColor: toast.type === "success" ? "#10d99030" : "#f43f8e30", color: toast.type === "success" ? "#10d990" : "#f43f8e" }}>
+            style={{ fontFamily: "var(--font-sans)", background: toast.type === "success" ? "#2bb89a15" : "#5b4be015", borderColor: toast.type === "success" ? "#2bb89a30" : "#5b4be030", color: toast.type === "success" ? "#2bb89a" : "#5b4be0" }}>
             {toast.type === "success" ? "✅" : "❌"} {toast.msg}
           </motion.div>
         )}
@@ -156,27 +158,24 @@ const AdminVerifications = () => {
 
       <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 py-8">
         <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-6">
-          <p className="text-[10px] text-[#f43f8e] uppercase tracking-[0.3em] mb-1" style={{ fontFamily: "var(--font-mono)" }}>Admin / Verifications</p>
+          <p className="text-[12px] text-[#4b3fd6] mb-1" style={{ fontFamily: "var(--font-sans)" }}>Admin / Verifications</p>
           <div className="flex items-center justify-between">
-            <h1 className="text-2xl font-black text-[#e8f4ff] uppercase" style={{ fontFamily: "var(--font-display)" }}>Organization Verifications</h1>
-            <motion.button whileTap={{ scale: 0.95 }} onClick={load}
-              className="px-3 py-2 rounded-xl border border-[#1a2a4a] text-[#3d6080] hover:text-[#00e5ff] hover:border-[#00e5ff33] transition-all">
-              <RefreshCw className="w-4 h-4" />
-            </motion.button>
+            <h1 className="text-2xl font-extrabold text-[#16132e]" style={{ fontFamily: "var(--font-display)" }}>Organization Verifications</h1>
+            <RefreshButton onClick={load} />
           </div>
         </motion.div>
 
         {/* Filter tabs */}
         <div className="flex gap-2 mb-6 flex-wrap">
           {[
-            { key: "PENDING",  color: "#f59e0b", label: `Pending (${counts.PENDING})` },
-            { key: "VERIFIED", color: "#10d990", label: `Verified (${counts.VERIFIED})` },
-            { key: "REJECTED", color: "#f43f8e", label: `Rejected (${counts.REJECTED})` },
-            { key: "",         color: "#8ab4d4", label: `All (${allUsers.length})` },
+            { key: "PENDING",  color: "#e8912d", label: `Pending (${counts.PENDING})` },
+            { key: "VERIFIED", color: "#1f9d83", label: `Verified (${counts.VERIFIED})` },
+            { key: "REJECTED", color: "#4b3fd6", label: `Rejected (${counts.REJECTED})` },
+            { key: "",         color: "#4b4b66", label: `All (${allUsers.length})` },
           ].map(({ key, color, label }) => (
             <button key={key} onClick={() => setFilter(key)}
-              className="px-4 py-2 rounded-xl text-[11px] uppercase tracking-wider font-bold border transition-all"
-              style={{ borderColor: filter === key ? `${color}50` : "#1a2a4a", background: filter === key ? `${color}15` : "transparent", color: filter === key ? color : "#3d6080", fontFamily: "var(--font-mono)" }}>
+              className="px-4 py-2 rounded-xl text-[12px] font-bold border transition-all"
+              style={{ borderColor: filter === key ? `${color}50` : "#ececf3", background: filter === key ? `${color}15` : "transparent", color: filter === key ? color : "#64647d", fontFamily: "var(--font-sans)" }}>
               {label}
             </button>
           ))}
@@ -184,21 +183,20 @@ const AdminVerifications = () => {
 
         {/* Table */}
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
-          className="rounded-2xl border border-[#1a2a4a] bg-[#060d18] overflow-hidden">
-          <div className="grid grid-cols-[2fr_2fr_1fr_1fr_auto] gap-4 px-5 py-3 border-b border-[#1a2a4a] text-[10px] text-[#3d6080] uppercase tracking-widest"
-            style={{ fontFamily: "var(--font-mono)" }}>
+          className="rounded-2xl border border-[#ececf3] bg-[#ffffff] overflow-hidden">
+          <div className="grid grid-cols-[2fr_2fr_1fr_1fr_auto] gap-4 px-5 py-3 border-b border-[#ececf3] text-[12px] text-[#64647d]"
+            style={{ fontFamily: "var(--font-sans)" }}>
             <span>Organization</span><span>Email</span><span>Joined</span><span>Status</span><span>Review</span>
           </div>
 
           {loading && filtered.length === 0 ? (
             <div className="flex items-center justify-center py-16">
-              <motion.div className="w-8 h-8 rounded-full border-2 border-[#f59e0b33] border-t-[#f59e0b]"
-                animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 0.9, ease: "linear" }} />
+              <OrbitSpinner size={44} />
             </div>
           ) : filtered.length === 0 ? (
             <div className="text-center py-16">
-              <CheckCircle2 className="w-8 h-8 text-[#10d990] mx-auto mb-3 opacity-40" />
-              <p className="text-[11px] text-[#3d6080] uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
+              <CheckCircle2 className="w-8 h-8 text-[#1f9d83] mx-auto mb-3 opacity-40" />
+              <p className="text-[12px] text-[#64647d]" style={{ fontFamily: "var(--font-sans)" }}>
                 No {filter || ""} verifications
               </p>
             </div>
@@ -208,25 +206,25 @@ const AdminVerifications = () => {
               const StatusIcon = cfg.icon;
               return (
                 <motion.div key={item._id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: i * 0.04 }}
-                  className="grid grid-cols-[2fr_2fr_1fr_1fr_auto] gap-4 items-center px-5 py-4 border-b border-[#1a2a4a]/50 last:border-0 hover:bg-[#ffffff04] transition-colors">
+                  className="grid grid-cols-[2fr_2fr_1fr_1fr_auto] gap-4 items-center px-5 py-4 border-b border-[#ececf3]/50 last:border-0 hover:bg-[#16132e04] transition-colors">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#a855f7] to-[#7c3aed] flex items-center justify-center text-[11px] font-black text-white flex-shrink-0"
+                    <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#7b72d4] to-[#5a4fc4] flex items-center justify-center text-[12px] font-extrabold text-white flex-shrink-0"
                       style={{ fontFamily: "var(--font-display)" }}>{item.name?.charAt(0) || "O"}</div>
                     <div className="min-w-0">
-                      <p className="text-xs font-bold text-[#e8f4ff] truncate">{item.name}</p>
-                      <p className="text-[10px] text-[#3d6080] truncate" style={{ fontFamily: "var(--font-mono)" }}>{item.companyName || "No company"}</p>
+                      <p className="text-xs font-bold text-[#16132e] truncate">{item.name}</p>
+                      <p className="text-[12px] text-[#64647d] truncate" style={{ fontFamily: "var(--font-sans)" }}>{item.companyName || "No company"}</p>
                     </div>
                   </div>
-                  <span className="text-[11px] text-[#3d6080] truncate" style={{ fontFamily: "var(--font-mono)" }}>{item.email}</span>
-                  <span className="text-[10px] text-[#1a3a6b]" style={{ fontFamily: "var(--font-mono)" }}>
+                  <span className="text-[12px] text-[#64647d] truncate" style={{ fontFamily: "var(--font-sans)" }}>{item.email}</span>
+                  <span className="text-[12px] text-[#dcdcea]" style={{ fontFamily: "var(--font-sans)" }}>
                     {item.createdAt ? new Date(item.createdAt).toLocaleDateString() : "—"}
                   </span>
                   <div className="flex items-center gap-1.5">
                     <StatusIcon className="w-3.5 h-3.5" style={{ color: cfg.color }} />
-                    <span className="text-[10px] font-bold uppercase tracking-wider" style={{ color: cfg.color, fontFamily: "var(--font-mono)" }}>{cfg.label}</span>
+                    <span className="text-[12px] font-bold" style={{ color: cfg.color, fontFamily: "var(--font-sans)" }}>{cfg.label}</span>
                   </div>
                   <motion.button whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }} onClick={() => setSelected(item)}
-                    className="w-8 h-8 rounded-xl border border-[#1a2a4a] flex items-center justify-center text-[#3d6080] hover:text-[#f59e0b] hover:border-[#f59e0b33] transition-all">
+                    className="w-8 h-8 rounded-xl border border-[#ececf3] flex items-center justify-center text-[#64647d] hover:text-[#e8912d] hover:border-[#e8912d33] transition-all">
                     <Eye className="w-3.5 h-3.5" />
                   </motion.button>
                 </motion.div>

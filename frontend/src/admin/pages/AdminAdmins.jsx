@@ -5,14 +5,16 @@ import { UserPlus, Trash2, Shield, Eye, EyeOff, X, RefreshCw, UserMinus, AlertTr
 import AdminLayout from "../components/AdminLayout";
 import { useAdminApi } from "../hooks/useAdminApi";
 import TypedDeleteModal from "../../components/TypedDeleteModal";
+import RefreshButton from "../../components/ui/RefreshButton";
+import { OrbitSpinner } from "../../components/ui/InsightLoader";
 
 /* ── Toast ── */
 const Toast = ({ toast }) => {
   if (!toast) return null;
   return (
-    <motion.div className="fixed top-20 right-6 z-[10000] px-4 py-3 rounded-xl border text-xs font-bold uppercase tracking-widest"
+    <motion.div className="fixed top-20 right-6 z-[10000] px-4 py-3 rounded-xl border text-xs font-bold"
       initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-      style={{ fontFamily: "var(--font-mono)", background: toast.type === "success" ? "#10d99015" : "#f43f8e15", borderColor: toast.type === "success" ? "#10d99030" : "#f43f8e30", color: toast.type === "success" ? "#10d990" : "#f43f8e" }}>
+      style={{ fontFamily: "var(--font-sans)", background: toast.type === "success" ? "#2bb89a15" : "#5b4be015", borderColor: toast.type === "success" ? "#2bb89a30" : "#5b4be030", color: toast.type === "success" ? "#2bb89a" : "#5b4be0" }}>
       {toast.type === "success" ? "✅" : "❌"} {toast.msg}
     </motion.div>
   );
@@ -37,31 +39,31 @@ const CreateAdminModal = ({ onClose, onCreate }) => {
   return (
     <motion.div className="fixed inset-0 z-[9999] flex items-center justify-center px-4"
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-      <div className="absolute inset-0 bg-black/75 backdrop-blur-sm" onClick={onClose} />
+      <div className="absolute inset-0 bg-[#16132e]/45" onClick={onClose} />
       <motion.div className="relative w-full max-w-md rounded-2xl overflow-hidden"
         initial={{ scale: 0.9, y: 20 }} animate={{ scale: 1, y: 0 }}
-        style={{ background: "linear-gradient(135deg,#0d1117,#161b22)", border: "1px solid #f43f8e22", boxShadow: "0 0 60px #f43f8e08, 0 20px 60px #00000099" }}>
-        <div className="h-[2px] bg-gradient-to-r from-[#f43f8e] via-[#7c3aed] to-transparent" />
+        style={{ background: "linear-gradient(135deg,#f7f6fb,#ffffff)", border: "1px solid #5b4be022", boxShadow: "0 0 60px #5b4be008, 0 20px 60px #16132e2b" }}>
+        <div className="h-[2px] bg-gradient-to-r from-[#5b4be0] via-[#5a4fc4] to-transparent" />
         <div className="p-6">
           <div className="flex items-center justify-between mb-5">
             <div>
-              <p className="text-[10px] text-[#f43f8e] uppercase tracking-[0.2em] mb-1" style={{ fontFamily: "var(--font-mono)" }}>Create New</p>
-              <h3 className="text-base font-black text-[#e8f4ff] uppercase" style={{ fontFamily: "var(--font-display)" }}>Admin Account</h3>
+              <p className="text-[12px] text-[#4b3fd6] mb-1" style={{ fontFamily: "var(--font-sans)" }}>Create New</p>
+              <h3 className="text-base font-extrabold text-[#16132e]" style={{ fontFamily: "var(--font-display)" }}>Admin Account</h3>
             </div>
-            <button onClick={onClose} className="w-8 h-8 rounded-xl border border-[#1a2a4a] flex items-center justify-center text-[#3d6080] hover:text-[#8ab4d4] transition-colors">
+            <button onClick={onClose} className="w-8 h-8 rounded-xl border border-[#ececf3] flex items-center justify-center text-[#64647d] hover:text-[#4b4b66] transition-colors">
               <X className="w-4 h-4" />
             </button>
           </div>
 
           {err && (
-            <div className="mb-4 px-3 py-2.5 rounded-xl border border-[#f43f8e30] bg-[#f43f8e08] text-[11px] text-[#f43f8e]"
-              style={{ fontFamily: "var(--font-mono)" }}>❌ {err}</div>
+            <div className="mb-4 px-3 py-2.5 rounded-xl border border-[#5b4be030] bg-[#5b4be008] text-[12px] text-[#4b3fd6]"
+              style={{ fontFamily: "var(--font-sans)" }}>❌ {err}</div>
           )}
 
           {/* Info note */}
-          <div className="mb-4 p-3 rounded-xl border border-[#10d99020] bg-[#10d99008] flex items-start gap-2">
-            <Shield className="w-3.5 h-3.5 text-[#10d990] flex-shrink-0 mt-0.5" />
-            <p className="text-[10px] text-[#3d6080]" style={{ fontFamily: "var(--font-mono)" }}>
+          <div className="mb-4 p-3 rounded-xl border border-[#2bb89a20] bg-[#2bb89a08] flex items-start gap-2">
+            <Shield className="w-3.5 h-3.5 text-[#1f9d83] flex-shrink-0 mt-0.5" />
+            <p className="text-[12px] text-[#64647d]" style={{ fontFamily: "var(--font-sans)" }}>
               Credentials will be emailed to the new admin automatically.
             </p>
           </div>
@@ -72,27 +74,27 @@ const CreateAdminModal = ({ onClose, onCreate }) => {
               { name: "email", label: "Email",     placeholder: "admin@email.com", type: "email" },
             ].map(({ name, label, placeholder, type }) => (
               <div key={name}>
-                <label className="block text-[10px] text-[#3d6080] uppercase tracking-widest mb-2"
-                  style={{ fontFamily: "var(--font-mono)" }}>{label}</label>
+                <label className="block text-[12px] text-[#64647d] mb-2"
+                  style={{ fontFamily: "var(--font-sans)" }}>{label}</label>
                 <input type={type} placeholder={placeholder}
-                  className="w-full bg-[#04080f] border border-[#1a2a4a] rounded-xl px-4 py-3 text-[#e8f4ff] placeholder:text-[#1a3a6b] focus:outline-none focus:border-[#f43f8e44] text-sm"
-                  style={{ fontFamily: "var(--font-mono)" }}
+                  className="w-full bg-[#f7f6fb] border border-[#ececf3] rounded-xl px-4 py-3 text-[#16132e] placeholder:text-[#dcdcea] focus:outline-none focus:border-[#5b4be044] text-sm"
+                  style={{ fontFamily: "var(--font-sans)" }}
                   value={form[name]}
                   onChange={e => { setForm(f => ({ ...f, [name]: e.target.value })); setErr(""); }} />
               </div>
             ))}
 
             <div>
-              <label className="block text-[10px] text-[#3d6080] uppercase tracking-widest mb-2"
-                style={{ fontFamily: "var(--font-mono)" }}>Password</label>
+              <label className="block text-[12px] text-[#64647d] mb-2"
+                style={{ fontFamily: "var(--font-sans)" }}>Password</label>
               <div className="relative">
                 <input type={showPass ? "text" : "password"} placeholder="Min 8 characters"
-                  className="w-full bg-[#04080f] border border-[#1a2a4a] rounded-xl px-4 py-3 text-[#e8f4ff] placeholder:text-[#1a3a6b] focus:outline-none focus:border-[#f43f8e44] text-sm pr-10"
-                  style={{ fontFamily: "var(--font-mono)" }}
+                  className="w-full bg-[#f7f6fb] border border-[#ececf3] rounded-xl px-4 py-3 text-[#16132e] placeholder:text-[#dcdcea] focus:outline-none focus:border-[#5b4be044] text-sm pr-10"
+                  style={{ fontFamily: "var(--font-sans)" }}
                   value={form.password}
                   onChange={e => { setForm(f => ({ ...f, password: e.target.value })); setErr(""); }} />
                 <button type="button" onClick={() => setShowPass(p => !p)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#3d6080] hover:text-[#8ab4d4] transition-colors">
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#64647d] hover:text-[#4b4b66] transition-colors">
                   {showPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
@@ -101,12 +103,12 @@ const CreateAdminModal = ({ onClose, onCreate }) => {
 
           <div className="flex gap-3 mt-6">
             <button onClick={onClose}
-              className="flex-1 py-2.5 rounded-xl border border-[#1a2a4a] text-[#8ab4d4] text-xs uppercase tracking-widest"
-              style={{ fontFamily: "var(--font-mono)" }}>Cancel</button>
+              className="flex-1 py-2.5 rounded-xl border border-[#ececf3] text-[#4b4b66] text-xs"
+              style={{ fontFamily: "var(--font-sans)" }}>Cancel</button>
             <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}
               onClick={handleCreate} disabled={saving}
-              className="flex-1 py-2.5 rounded-xl font-bold text-xs uppercase tracking-widest text-white disabled:opacity-50"
-              style={{ background: "#f43f8e", fontFamily: "var(--font-mono)" }}>
+              className="flex-1 py-2.5 rounded-xl font-bold text-xs text-white disabled:opacity-50"
+              style={{ background: "#5b4be0", fontFamily: "var(--font-sans)" }}>
               {saving ? "Creating..." : "Create & Send Email"}
             </motion.button>
           </div>
@@ -131,32 +133,32 @@ const RemoveAdminModal = ({ admin, onClose, onConfirm }) => {
   return (
     <motion.div className="fixed inset-0 z-[9999] flex items-center justify-center px-4"
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-      <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={onClose} />
+      <div className="absolute inset-0 bg-[#16132e]/45" onClick={onClose} />
       <motion.div className="relative w-full max-w-sm rounded-2xl overflow-hidden"
         initial={{ scale: 0.9, y: 20 }} animate={{ scale: 1, y: 0 }}
-        style={{ background: "linear-gradient(135deg,#0d1117,#161b22)", border: "1px solid #f59e0b22", boxShadow: "0 0 60px #00000099" }}>
-        <div className="h-[2px] bg-gradient-to-r from-[#f59e0b] via-[#f43f8e] to-transparent" />
+        style={{ background: "linear-gradient(135deg,#f7f6fb,#ffffff)", border: "1px solid #e8912d22", boxShadow: "0 0 60px #16132e2b" }}>
+        <div className="h-[2px] bg-gradient-to-r from-[#e8912d] via-[#5b4be0] to-transparent" />
         <div className="p-6">
-          <div className="w-12 h-12 rounded-2xl bg-[#f59e0b0a] border border-[#f59e0b30] flex items-center justify-center mx-auto mb-4">
-            <UserMinus className="w-5 h-5 text-[#f59e0b]" />
+          <div className="w-12 h-12 rounded-2xl bg-[#e8912d0a] border border-[#e8912d30] flex items-center justify-center mx-auto mb-4">
+            <UserMinus className="w-5 h-5 text-[#e8912d]" />
           </div>
-          <h3 className="text-sm font-black text-[#e8f4ff] mb-1 uppercase text-center"
+          <h3 className="text-sm font-extrabold text-[#16132e] mb-1 text-center"
             style={{ fontFamily: "var(--font-display)" }}>Remove Admin</h3>
-          <p className="text-[11px] text-[#3d6080] text-center mb-4"
-            style={{ fontFamily: "var(--font-mono)" }}>
-            Remove admin privileges from <span className="text-[#f59e0b]">"{admin.name}"</span>?
+          <p className="text-[12px] text-[#64647d] text-center mb-4"
+            style={{ fontFamily: "var(--font-sans)" }}>
+            Remove admin privileges from <span className="text-[#e8912d]">"{admin.name}"</span>?
             They'll become a regular USER and receive an email notification.
           </p>
 
           {/* Reason box */}
           <div className="mb-4">
-            <label className="block text-[10px] text-[#3d6080] uppercase tracking-widest mb-2"
-              style={{ fontFamily: "var(--font-mono)" }}>
-              Reason <span className="text-[#1a3a6b]">(optional — included in email)</span>
+            <label className="block text-[12px] text-[#64647d] mb-2"
+              style={{ fontFamily: "var(--font-sans)" }}>
+              Reason <span className="text-[#dcdcea]">(optional — included in email)</span>
             </label>
             <textarea rows={3}
-              className="w-full bg-[#04080f] border border-[#1a2a4a] rounded-xl px-3 py-2.5 text-[#e8f4ff] placeholder:text-[#1a3a6b] focus:outline-none focus:border-[#f59e0b44] text-xs resize-none"
-              style={{ fontFamily: "var(--font-mono)" }}
+              className="w-full bg-[#f7f6fb] border border-[#ececf3] rounded-xl px-3 py-2.5 text-[#16132e] placeholder:text-[#dcdcea] focus:outline-none focus:border-[#e8912d44] text-xs resize-none"
+              style={{ fontFamily: "var(--font-sans)" }}
               placeholder="e.g. Role restructuring, inactive account, policy violation..."
               value={reason}
               onChange={e => setReason(e.target.value)}
@@ -164,21 +166,21 @@ const RemoveAdminModal = ({ admin, onClose, onConfirm }) => {
           </div>
 
           {/* Warning */}
-          <div className="flex items-start gap-2 p-2.5 rounded-xl bg-[#f59e0b08] border border-[#f59e0b20] mb-5">
-            <AlertTriangle className="w-3.5 h-3.5 text-[#f59e0b] flex-shrink-0 mt-0.5" />
-            <p className="text-[10px] text-[#f59e0b]" style={{ fontFamily: "var(--font-mono)" }}>
+          <div className="flex items-start gap-2 p-2.5 rounded-xl bg-[#e8912d08] border border-[#e8912d20] mb-5">
+            <AlertTriangle className="w-3.5 h-3.5 text-[#e8912d] flex-shrink-0 mt-0.5" />
+            <p className="text-[12px] text-[#e8912d]" style={{ fontFamily: "var(--font-sans)" }}>
               Account will not be deleted — only admin role removed.
             </p>
           </div>
 
           <div className="flex gap-3">
             <button onClick={onClose}
-              className="flex-1 py-2.5 rounded-xl border border-[#1a2a4a] text-[#8ab4d4] text-xs uppercase tracking-widest"
-              style={{ fontFamily: "var(--font-mono)" }}>Cancel</button>
+              className="flex-1 py-2.5 rounded-xl border border-[#ececf3] text-[#4b4b66] text-xs"
+              style={{ fontFamily: "var(--font-sans)" }}>Cancel</button>
             <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}
               onClick={handleRemove} disabled={removing}
-              className="flex-1 py-2.5 rounded-xl font-bold text-xs uppercase tracking-widest text-[#020408] disabled:opacity-50"
-              style={{ background: "#f59e0b", fontFamily: "var(--font-mono)" }}>
+              className="flex-1 py-2.5 rounded-xl font-bold text-xs text-white disabled:opacity-50"
+              style={{ background: "#e8912d", fontFamily: "var(--font-sans)" }}>
               {removing ? "Removing..." : "Remove Admin"}
             </motion.button>
           </div>
@@ -241,20 +243,17 @@ const AdminAdmins = () => {
 
         {/* Header */}
         <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-6">
-          <p className="text-[10px] text-[#f43f8e] uppercase tracking-[0.3em] mb-1"
-            style={{ fontFamily: "var(--font-mono)" }}>Admin / Admins</p>
+          <p className="text-[12px] text-[#4b3fd6] mb-1"
+            style={{ fontFamily: "var(--font-sans)" }}>Admin / Admins</p>
           <div className="flex items-center justify-between">
-            <h1 className="text-2xl font-black text-[#e8f4ff] uppercase"
+            <h1 className="text-2xl font-extrabold text-[#16132e]"
               style={{ fontFamily: "var(--font-display)" }}>Admin Management</h1>
             <div className="flex gap-2">
-              <motion.button whileTap={{ scale: 0.95 }} onClick={load}
-                className="px-3 py-2 rounded-xl border border-[#1a2a4a] text-[#3d6080] hover:text-[#00e5ff] hover:border-[#00e5ff33] transition-all">
-                <RefreshCw className="w-4 h-4" />
-              </motion.button>
+              <RefreshButton onClick={load} />
               <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}
                 onClick={() => setShowCreate(true)}
-                className="flex items-center gap-2 px-4 py-2 rounded-xl text-white font-bold text-xs uppercase tracking-widest"
-                style={{ background: "#f43f8e", fontFamily: "var(--font-mono)" }}>
+                className="flex items-center gap-2 px-4 py-2 rounded-xl text-white font-bold text-xs"
+                style={{ background: "#5b4be0", fontFamily: "var(--font-sans)" }}>
                 <UserPlus className="w-3.5 h-3.5" /> New Admin
               </motion.button>
             </div>
@@ -263,65 +262,64 @@ const AdminAdmins = () => {
 
         {/* Info banner */}
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }}
-          className="mb-6 p-4 rounded-xl border border-[#f59e0b30] bg-[#f59e0b08] flex items-start gap-3">
-          <Shield className="w-4 h-4 text-[#f59e0b] flex-shrink-0 mt-0.5" />
-          <p className="text-[11px] text-[#8ab4d4] leading-relaxed" style={{ fontFamily: "var(--font-mono)" }}>
+          className="mb-6 p-4 rounded-xl border border-[#e8912d30] bg-[#e8912d08] flex items-start gap-3">
+          <Shield className="w-4 h-4 text-[#e8912d] flex-shrink-0 mt-0.5" />
+          <p className="text-[12px] text-[#4b4b66] leading-relaxed" style={{ fontFamily: "var(--font-sans)" }}>
             Admin accounts have full platform access. New admin receives credentials via email automatically.
-            Use <span className="text-[#f59e0b]">Remove Admin</span> to revoke privileges (keeps account) or
-            <span className="text-[#f43f8e]"> Delete</span> to permanently remove the account.
+            Use <span className="text-[#e8912d]">Remove Admin</span> to revoke privileges (keeps account) or
+            <span className="text-[#4b3fd6]"> Delete</span> to permanently remove the account.
           </p>
         </motion.div>
 
         {/* Table */}
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}
-          className="rounded-2xl border border-[#1a2a4a] bg-[#060d18] overflow-hidden"
-          style={{ boxShadow: "0 4px 24px #00000055" }}>
-          <div className="h-[1.5px]" style={{ background: "linear-gradient(90deg,#f43f8e,#7c3aed,transparent)" }} />
+          className="rounded-2xl border border-[#ececf3] bg-[#ffffff] overflow-hidden"
+          style={{ boxShadow: "0 4px 24px #16132e18" }}>
+          <div className="h-[1.5px]" style={{ background: "linear-gradient(90deg,#5b4be0,#5a4fc4,transparent)" }} />
 
-          <div className="grid grid-cols-[2fr_2fr_1fr_auto] gap-4 px-5 py-3 border-b border-[#1a2a4a] text-[10px] text-[#3d6080] uppercase tracking-widest"
-            style={{ fontFamily: "var(--font-mono)" }}>
+          <div className="grid grid-cols-[2fr_2fr_1fr_auto] gap-4 px-5 py-3 border-b border-[#ececf3] text-[12px] text-[#64647d]"
+            style={{ fontFamily: "var(--font-sans)" }}>
             <span>Admin</span><span>Email</span><span>Created</span><span>Actions</span>
           </div>
 
           {loading && admins.length === 0 ? (
             <div className="flex items-center justify-center py-16">
-              <motion.div className="w-8 h-8 rounded-full border-2 border-[#f43f8e33] border-t-[#f43f8e]"
-                animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 0.9, ease: "linear" }} />
+              <OrbitSpinner size={44} />
             </div>
           ) : admins.length === 0 ? (
             <div className="text-center py-16">
-              <p className="text-[11px] text-[#3d6080] uppercase tracking-widest"
-                style={{ fontFamily: "var(--font-mono)" }}>No admins found</p>
+              <p className="text-[12px] text-[#64647d]"
+                style={{ fontFamily: "var(--font-sans)" }}>No admins found</p>
             </div>
           ) : (
             admins.map((admin, i) => (
               <motion.div key={admin._id}
                 initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: i * 0.04 }}
-                className="grid grid-cols-[2fr_2fr_1fr_auto] gap-4 items-center px-5 py-4 border-b border-[#1a2a4a]/50 last:border-0 hover:bg-[#ffffff04] transition-colors">
+                className="grid grid-cols-[2fr_2fr_1fr_auto] gap-4 items-center px-5 py-4 border-b border-[#ececf3]/50 last:border-0 hover:bg-[#16132e04] transition-colors">
 
                 {/* Name */}
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#f43f8e] to-[#7c3aed] flex items-center justify-center text-[11px] font-black text-white flex-shrink-0"
-                    style={{ fontFamily: "var(--font-display)", boxShadow: "0 0 12px #f43f8e33" }}>
+                  <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#5b4be0] to-[#5a4fc4] flex items-center justify-center text-[12px] font-extrabold text-white flex-shrink-0"
+                    style={{ fontFamily: "var(--font-display)", boxShadow: "0 0 12px #5b4be033" }}>
                     {admin.name?.charAt(0)}
                   </div>
                   <div className="min-w-0">
-                    <p className="text-xs font-bold text-[#e8f4ff] truncate">{admin.name}</p>
+                    <p className="text-xs font-bold text-[#16132e] truncate">{admin.name}</p>
                     <div className="flex items-center gap-1 mt-0.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#f43f8e]" />
-                      <span className="text-[9px] text-[#f43f8e] uppercase tracking-wider"
-                        style={{ fontFamily: "var(--font-mono)" }}>Super Admin</span>
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#5b4be0]" />
+                      <span className="text-[11.5px] text-[#4b3fd6]"
+                        style={{ fontFamily: "var(--font-sans)" }}>Super Admin</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Email */}
-                <span className="text-[11px] text-[#3d6080] truncate"
-                  style={{ fontFamily: "var(--font-mono)" }}>{admin.email}</span>
+                <span className="text-[12px] text-[#64647d] truncate"
+                  style={{ fontFamily: "var(--font-sans)" }}>{admin.email}</span>
 
                 {/* Date */}
-                <span className="text-[10px] text-[#1a3a6b]"
-                  style={{ fontFamily: "var(--font-mono)" }}>
+                <span className="text-[12px] text-[#dcdcea]"
+                  style={{ fontFamily: "var(--font-sans)" }}>
                   {admin.createdAt ? new Date(admin.createdAt).toLocaleDateString() : "—"}
                 </span>
 
@@ -331,8 +329,8 @@ const AdminAdmins = () => {
                   <motion.button whileHover={{ scale: 1.08 }} whileTap={{ scale: 0.92 }}
                     onClick={() => setRemoveModal(admin)}
                     title="Remove admin privileges"
-                    className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-[#f59e0b30] text-[#f59e0b] hover:bg-[#f59e0b10] transition-all text-[9px] uppercase tracking-wider font-bold"
-                    style={{ fontFamily: "var(--font-mono)" }}>
+                    className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-[#e8912d30] text-[#e8912d] hover:bg-[#e8912d10] transition-all text-[11.5px] font-bold"
+                    style={{ fontFamily: "var(--font-sans)" }}>
                     <UserMinus className="w-3 h-3" /> Remove
                   </motion.button>
 
@@ -340,7 +338,7 @@ const AdminAdmins = () => {
                   <motion.button whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}
                     onClick={() => setDeleteModal(admin)}
                     title="Delete account permanently"
-                    className="w-7 h-7 rounded-xl border border-[#1a2a4a] flex items-center justify-center text-[#3d6080] hover:text-[#f43f8e] hover:border-[#f43f8e33] transition-all">
+                    className="w-7 h-7 rounded-xl border border-[#ececf3] flex items-center justify-center text-[#64647d] hover:text-[#4b3fd6] hover:border-[#5b4be033] transition-all">
                     <Trash2 className="w-3.5 h-3.5" />
                   </motion.button>
                 </div>
