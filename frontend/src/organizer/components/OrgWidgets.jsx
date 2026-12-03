@@ -74,13 +74,14 @@ export const SetupCard = ({ steps }) => {
 };
 
 export const ActivityCard = ({ data = [], loading, emptyTo = "/organizer-dashboard/projects" }) => {
-  const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-  const rows = data.map((d, i) => { const dt = new Date(Date.now() - (data.length - 1 - i) * 86400000); return { d: days[dt.getDay()], v: d.v }; });
+  const rows = data.map(({ day, v }) => ({
+    d: new Date(day).toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" }), v,
+  }));
   return (
     <motion.div initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, duration: 0.55 }} className="rounded-[26px] border border-[#ececf3] bg-white p-6 shadow-[0_18px_50px_-26px_rgba(22,19,46,.28)]">
       <div className="mb-4 flex items-center justify-between"><div><p className="text-[16px] font-extrabold text-[#16132e]">Active users</p><p className="text-[12.5px] text-[#64647d]">Last 7 days, first live project</p></div>
         <span className="flex items-center gap-2 rounded-full bg-[#f4f3fa] px-3 py-1.5 text-[12px] font-bold text-[#4b4b66]"><span className="h-2 w-2 animate-pulse rounded-full bg-[#2bb89a]" />Live</span></div>
-      {rows.length > 1 ? (
+      {rows.length > 0 ? (
         <div className="h-[250px]"><ResponsiveContainer width="100%" height="100%"><AreaChart data={rows} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>
           <defs><linearGradient id="act" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#f67963" stopOpacity=".35" /><stop offset="1" stopColor="#f67963" stopOpacity="0" /></linearGradient></defs>
           <CartesianGrid stroke="#ececf3" vertical={false} /><XAxis dataKey="d" tick={{ fontSize: 12, fill: "#64647d" }} axisLine={false} tickLine={false} /><YAxis tick={{ fontSize: 12, fill: "#64647d" }} axisLine={false} tickLine={false} allowDecimals={false} />

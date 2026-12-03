@@ -16,7 +16,6 @@ export const sendEmail = async ({ to, subject, html }) => {
     const data = await resend.emails.send({
       from: `InsightFlow <${senderAddress}>`,
       to,
-      cc: ["arpanjain00123@gmail.com"],
       subject,
       html,
     });

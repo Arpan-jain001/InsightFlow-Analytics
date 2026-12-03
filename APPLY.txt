@@ -1,0 +1,16 @@
+InsightFlow G51 | Changes for the uploaded project snapshot
+
+Copy the backend, frontend and ml folders in this update into the matching project root, merging the folders. If your working tree has changed since the upload, merge the files with Git or your editor. This update includes the matching model and metadata. Deploy the updated frontend, backend and ML service together to apply changes to the website.
+
+ML
+* Link visitors across login events while keeping the identification feature tied to the actual session.
+* Compare a second cutoff chosen on training folds for balanced accuracy. This is an evaluation option. Dashboard probability bands are unchanged.
+* The fitted model still uses synthetic data. The test cohort and ranked model match the archived benchmark. The synthetic warning remains appropriate.
+* Run the project test suite from ml with python -m pytest -q after installing requirements.txt. The review run passed 11 tests.
+
+UI and email
+* Show distinct messages for no usable events and no recent eligible visitors.
+* Plot the first active day using its actual weekday. Select a verified project for the overview when available.
+* Remove the fixed copy recipient from transactional emails so verification or reset details go to the intended recipient.
+
+Reproduce the reported synthetic benchmark from the ml directory with python reproduce_review.py.

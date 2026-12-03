@@ -85,6 +85,9 @@ def train_model(vt: pd.DataFrame, data_source: str, out_dir=C.ARTIFACT_DIR, seed
         cvs = cross_validate(pipe, Xtr, ytr, cv=cv, scoring=["roc_auc", "average_precision"])
         oof = cross_val_predict(pipe, Xtr, ytr, cv=cv, method="predict_proba")[:, 1]
         thr = _best_f1_threshold(ytr, oof)            # tuned on train folds only
+        # Compare operating points on identical test visitors. Choose both cutoffs on training folds.
+        grid = np.linspace(0.05, 0.95, 91)
+        balanced_thr = float(grid[np.argmax([balanced_accuracy_score(ytr, oof >= t) for t in grid])])
         pipe.fit(Xtr, ytr)
         p = pipe.predict_proba(Xte)[:, 1]
         idx, aucs = _boot_auc(yte, p, rng)
@@ -92,6 +95,7 @@ def train_model(vt: pd.DataFrame, data_source: str, out_dir=C.ARTIFACT_DIR, seed
             "cv_roc_auc_mean": float(cvs["test_roc_auc"].mean()), "cv_roc_auc_std": float(cvs["test_roc_auc"].std()),
             "cv_pr_auc_mean": float(cvs["test_average_precision"].mean()),
             "test": _metrics(yte, p, thr),
+            "balanced_operating_point": _metrics(yte, p, balanced_thr),
             "test_roc_auc_ci95": [float(np.nanpercentile(aucs, 2.5)), float(np.nanpercentile(aucs, 97.5))],
         }
         fitted[name], test_probs[name] = pipe, (p, idx)
