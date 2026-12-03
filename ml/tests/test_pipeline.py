@@ -98,3 +98,10 @@ def test_api_end_to_end(trained, monkeypatch):
                json={"events": raw.replace({np.nan: None}).to_dict("records")})
     assert r.status_code == 200, r.text
     assert r.json()["status"] == "ok" and sum(r.json()["buckets"].values()) > 0
+
+
+def test_later_login_does_not_mark_first_session_as_identified():
+    vt = build([ev("anon"), ev("anon", days=2, user="member")],
+               as_of=T0 + pd.Timedelta(days=10))
+    assert vt.loc["member", C.TARGET] == 1
+    assert vt.loc["member", "is_identified"] == 0

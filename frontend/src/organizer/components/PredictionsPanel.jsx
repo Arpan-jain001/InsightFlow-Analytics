@@ -52,7 +52,13 @@ const PredictionsPanel = ({ projectId }) => {
       )}
 
       {data.status !== "ok" ? (
-        <p className="text-sm text-[#8aa4c0]">Not enough recent visitors to score yet.</p>
+        <p className="text-sm text-[#524f65]" role="status">
+          {data.status === "no_data"
+            ? "No usable events for this project. Open the tracked site and check Verify SDK."
+            : data.status === "no_recent_visitors"
+              ? "All observed visitors have completed their seven-day window. A new visitor’s first session can receive a score."
+              : "Visitor predictions are currently unavailable."}
+        </p>
       ) : (
         <>
           {data.counts.pending_scored < 30 && (

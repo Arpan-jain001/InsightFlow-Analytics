@@ -22,7 +22,7 @@ def resolve_identity(df: pd.DataFrame) -> pd.DataFrame:
     mapped = df["anonymous_id"].map(linked).fillna("")
     uid = df["user_id"].where(df["user_id"] != "", mapped)
     df["visitor_id"] = uid.where(uid != "", df["anonymous_id"])
-    df["user_id"] = uid
+    # Use the linked identity for grouping only. Features must see login state at event time.
     return df
 
 

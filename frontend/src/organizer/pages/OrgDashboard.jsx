@@ -224,8 +224,9 @@ const OrgDashboard = () => {
       setLastUpdated(new Date());
 
       // Load analytics preview for first project
-      if (pList.length > 0 && pList[0].sdkVerified) {
-        const pid  = pList[0]._id;
+      const liveProject = pList.find((project) => project.sdkVerified);
+      if (liveProject) {
+        const pid = liveProject._id;
         const from = new Date(Date.now() - 7 * 86400000).toISOString();
         const to   = new Date().toISOString();
         try {
@@ -234,8 +235,11 @@ const OrgDashboard = () => {
             fetch(`${BASE}/api/analytics/dau?projectId=${pid}&from=${from}&to=${to}`,      { headers: authHdr() }).then(r => r.json()),
           ]);
           setAnalyticsPreview(ov?.data);
-          setDauPreview((dau?.data || []).map(d => ({ v: d.activeUsers || 0 })));
+          setDauPreview((dau?.data || []).map(d => ({ day: d._id, v: d.activeUsers || 0 })));
         } catch {}
+      } else {
+        setAnalyticsPreview(null);
+        setDauPreview([]);
       }
     } catch {}
   }, []);
